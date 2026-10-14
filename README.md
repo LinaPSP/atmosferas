@@ -26,4 +26,4 @@ Nada se publica al hacer merge. Para desplegar:
 
 El workflow comprueba que la versión es nueva, corre el CI, despliega en Cloudflare Pages, verifica que el preview siga sin indexarse y crea el tag.
 
-Necesita dos secretos del repo, `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`, y opcionalmente la variable `PAGES_PROJECT` (por defecto `atmosferas`). Para mover el sitio a otra cuenta de Cloudflare basta con cambiar esos valores.
+Necesita dos secretos en el environment `production` del repo (que solo acepta `main`), `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`, y opcionalmente la variable `PAGES_PROJECT` (por defecto `atmosferas`). Para mover el sitio a otra cuenta de Cloudflare basta con cambiar esos valores.

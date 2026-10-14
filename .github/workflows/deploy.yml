@@ -4,7 +4,8 @@ name: Deploy
 # version check -> CI on main -> deploy to Cloudflare Pages -> tag, so a tag
 # always names something that is really live.
 #
-# Secrets: CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID. The
+# Secrets (in the `production` environment): CLOUDFLARE_API_TOKEN (Pages:
+# Edit) and CLOUDFLARE_ACCOUNT_ID. The
 # Pages project name comes from the PAGES_PROJECT variable (default
 # `atmosferas`), so the repo can move to another Cloudflare account by
 # changing secrets and that one variable.
@@ -56,6 +57,10 @@ jobs:
   deploy:
     name: Deploy to Cloudflare Pages
     needs: [version, ci]
+    # Secrets live in this environment, which only accepts main. A private
+    # repo on this plan cannot require a reviewer, so the gate is that only a
+    # maintainer can run this workflow by hand.
+    environment: production
     runs-on: ubuntu-latest
     defaults:
       run:
