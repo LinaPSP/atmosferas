@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Atmósferas">
+  <main class="portada">
+    <h1>Atmósferas</h1>
+    <p class="estado">Preview privado · en construcción</p>
+  </main>
+</Base>
+
+<style>
+  .portada {
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    gap: 0.5rem;
+    padding: 0 16px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .estado {
+    margin: 0;
+    font: 0.85rem/1.4 var(--mono);
+    color: var(--tinta-3);
+  }
+</style>

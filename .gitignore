@@ -1,0 +1,12 @@
+node_modules/
+site/dist/
+site/.astro/
+.DS_Store
+*.log
+.env*
+# Copias del material fuente: pesadas y privadas. Solo el inventario se versiona.
+source/*
+!source/INVENTARIO.md
+!source/.gitkeep
+__pycache__/
+.venv/

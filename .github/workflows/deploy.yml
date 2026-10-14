@@ -1,0 +1,131 @@
+name: Deploy
+
+# Nothing deploys on merge. A release is this workflow run by hand on main:
+# version check -> CI on main -> deploy to Cloudflare Pages -> tag, so a tag
+# always names something that is really live.
+#
+# Secrets: CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID. The
+# Pages project name comes from the PAGES_PROJECT variable (default
+# `atmosferas`), so the repo can move to another Cloudflare account by
+# changing secrets and that one variable.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'atmosferas' }}
+
+jobs:
+  version:
+    name: Check Version Bump
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Release from main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Deploys run from main only (this run is on ${{ github.ref }})."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get version from site/package.json
+        id: version
+        run: echo "tag=v$(node -p "require('./site/package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Check the version was bumped
+        run: |
+          if git rev-parse "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "::error::${{ steps.version.outputs.tag }} is already deployed. Bump the version in site/package.json (and npm install --package-lock-only) first."
+            exit 1
+          fi
+
+  ci:
+    name: CI on main
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: [version, ci]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+      # First deploy on a new Cloudflare account creates the Pages project.
+      # On every later run it already exists and wrangler refuses; that
+      # refusal is expected, and a real problem surfaces in Publish below.
+      - name: Create the Pages project if missing
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site
+          command: pages project create ${{ env.PAGES_PROJECT }} --production-branch main
+
+      - name: Publish
+        id: pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site
+          command: pages deploy dist --project-name=${{ env.PAGES_PROJECT }} --branch main
+
+      # Against the deployment's own *.pages.dev URL: it serves exactly what
+      # was uploaded. The preview must stay out of search engines.
+      - name: Verify the preview is not indexable
+        env:
+          DEPLOYMENT_URL: ${{ steps.pages.outputs.deployment-url }}
+        run: |
+          base="${DEPLOYMENT_URL%/}"
+          for attempt in $(seq 1 10); do
+            headers=$(curl -sS -D - -o /dev/null "$base/" || true)
+            if echo "$headers" | grep -qi '^x-robots-tag: noindex'; then
+              echo "ok: $base/ sends X-Robots-Tag: noindex"
+              curl -sS "$base/robots.txt" | grep -q '^Disallow: /' && echo "ok: robots.txt disallows /" && exit 0
+            fi
+            echo "attempt $attempt: waiting for $base"
+            sleep 15
+          done
+          echo "::error::$base is missing X-Robots-Tag: noindex or robots.txt Disallow"
+          echo "$headers"
+          exit 1
+
+  tag:
+    name: Create Release Tag
+    needs: [version, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create and push tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ needs.version.outputs.tag }}" -m "Release ${{ needs.version.outputs.tag }}"
+          git push origin "${{ needs.version.outputs.tag }}"

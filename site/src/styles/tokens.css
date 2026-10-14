@@ -1,0 +1,28 @@
+/* Valores iniciales del BLUEPRINT §6.1; ajustables. */
+:root {
+  --papel: #fbf9f4;
+  --papel-2: #f4f1ea;
+  --tinta: #1d1c1a;
+  --tinta-2: #4a4743;
+  --tinta-3: #8a857e;
+  --plumilla-013: 0.5px;
+  --plumilla-025: 1px;
+  --plumilla-050: 2px;
+  --ladrillo: #b0603f;
+  --eje-verde: #6f8a5b;
+  --cielo-bog: #7f93a3;
+  --acento: var(--ladrillo);
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 18px/1.55 var(--serif);
+}
