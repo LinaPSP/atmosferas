@@ -55,11 +55,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { color-scheme: light; }
+/* The paper lives on html so the drafting background (FondoTrazos, a fixed
+   canvas at z-index -1) shows between the sheet and the content. */
+html { color-scheme: light; background: var(--papel); }
 
 body {
   margin: 0;
-  background: var(--papel);
+  background: transparent;
   color: var(--tinta);
   font: 18px/1.55 var(--serif);
 }
