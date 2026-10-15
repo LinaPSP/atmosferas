@@ -55,7 +55,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* The paper lives on html so the drafting background (FondoTrazos, a fixed
+/* The paper lives on html so the orbit background (FondoOrbita, a fixed
    canvas at z-index -1) shows between the sheet and the content. */
 html { color-scheme: light; background: var(--papel); }
 
