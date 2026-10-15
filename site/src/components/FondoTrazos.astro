@@ -1,0 +1,151 @@
+---
+/* Fondo de trazos: líneas, arcos, curvas y cotas que se dibujan solas sobre la
+   hoja y se desvanecen, como un plano que se está trazando. Es el fondo
+   "primitives" de cadSpec en univerlab.org (src/scripts/backgrounds.ts),
+   adaptado a la tinta de atmósferas. Sin animación atada al scroll (§6.4);
+   con prefers-reduced-motion no dibuja nada. */
+---
+<canvas class="fondo-trazos" aria-hidden="true"></canvas>
+
+<style>
+  .fondo-trazos {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.fondo-trazos');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !reduce) {
+    const c = canvas.getContext('2d')!;
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--tinta-3').trim() || '#8a857e';
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+    let w = 0;
+    let h = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // Near the pointer for a second after it moves; otherwise anywhere.
+    let px = -1;
+    let py = -1;
+    let lastMove = -Infinity;
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      px = e.clientX;
+      py = e.clientY;
+      lastMove = performance.now();
+    }, { passive: true });
+
+    type P = { kind: number; x: number; y: number; r: number; a0: number; bend: number; t: number; life: number };
+    const items: P[] = [];
+    const add = (t: number) => {
+      let x = rand(0.06, 0.94) * w;
+      let y = rand(0.08, 0.92) * h;
+      if (t - lastMove < 1000 && px >= 0) {
+        const a = rand(0, Math.PI * 2);
+        const d = 160 * Math.sqrt(Math.random());
+        x = Math.min(Math.max(px + Math.cos(a) * d, 0.06 * w), 0.94 * w);
+        y = Math.min(Math.max(py + Math.sin(a) * d, 0.08 * h), 0.92 * h);
+      }
+      // Mostly straight lines and dimension lines: it is a plan, not a doodle.
+      const roll = Math.random();
+      const kind = roll < 0.4 ? 0 : roll < 0.75 ? 3 : roll < 0.9 ? 1 : 2;
+      // Lines snap to the sheet's grid directions, like a drafting square.
+      const a0 = kind === 0 || kind === 3 ? (Math.floor(rand(0, 4)) * Math.PI) / 2 : rand(0, Math.PI * 2);
+      items.push({ kind, x, y, r: rand(50, 170), a0, bend: rand(0.35, 0.85) * (Math.random() < 0.5 ? -1 : 1), t: 0, life: rand(3200, 5200) });
+    };
+
+    let prev = 0;
+    let spawn = 0;
+    const tick = (t: number) => {
+      const dt = prev ? Math.min(t - prev, 64) : 16;
+      prev = t;
+      spawn += dt;
+      if (spawn > 700 && items.length < 9) {
+        spawn = 0;
+        add(t);
+      }
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = color;
+      c.fillStyle = color;
+      c.lineWidth = 1;
+      c.font = '10px "IBM Plex Mono", ui-monospace, monospace';
+      for (let i = items.length - 1; i >= 0; i--) {
+        const p = items[i];
+        p.t += dt;
+        const k = p.t / p.life;
+        if (k >= 1) {
+          items.splice(i, 1);
+          continue;
+        }
+        const grow = Math.min(1, k * 3);
+        const fade = k > 0.72 ? 1 - (k - 0.72) / 0.28 : 1;
+        c.globalAlpha = 0.45 * fade;
+        const ca = Math.cos(p.a0);
+        const sa = Math.sin(p.a0);
+        const nx = -sa;
+        const ny = ca;
+        c.beginPath();
+        if (p.kind === 0) {
+          c.moveTo(p.x, p.y);
+          c.lineTo(p.x + ca * p.r * grow, p.y + sa * p.r * grow);
+          c.stroke();
+        } else if (p.kind === 1) {
+          c.arc(p.x, p.y, p.r * 0.6, p.a0, p.a0 + (Math.PI / 2) * grow);
+          c.stroke();
+        } else if (p.kind === 2) {
+          const ex = p.x + ca * p.r;
+          const ey = p.y + sa * p.r;
+          const cx = (p.x + ex) / 2 + nx * p.r * p.bend;
+          const cy = (p.y + ey) / 2 + ny * p.r * p.bend;
+          const steps = 26;
+          c.moveTo(p.x, p.y);
+          for (let s = 1; s <= Math.max(1, Math.ceil(steps * grow)); s++) {
+            const tt = s / steps;
+            const u = 1 - tt;
+            c.lineTo(u * u * p.x + 2 * u * tt * cx + tt * tt * ex, u * u * p.y + 2 * u * tt * cy + tt * tt * ey);
+          }
+          c.stroke();
+        } else {
+          // Dimension line: extension, oblique ticks (architect style) and the value.
+          const ex = p.x + ca * p.r * grow;
+          const ey = p.y + sa * p.r * grow;
+          const tk = 5;
+          c.moveTo(p.x, p.y);
+          c.lineTo(ex, ey);
+          c.moveTo(p.x - (nx + ca) * tk, p.y - (ny + sa) * tk);
+          c.lineTo(p.x + (nx + ca) * tk, p.y + (ny + sa) * tk);
+          c.moveTo(ex - (nx + ca) * tk, ey - (ny + sa) * tk);
+          c.lineTo(ex + (nx + ca) * tk, ey + (ny + sa) * tk);
+          c.stroke();
+          if (grow > 0.35) {
+            c.globalAlpha = 0.55 * fade;
+            c.fillText(((p.r * grow) / 20).toFixed(2), (p.x + ex) / 2 + nx * 9, (p.y + ey) / 2 + ny * 9);
+          }
+        }
+      }
+      c.globalAlpha = 1;
+      if (!document.hidden) requestAnimationFrame(tick);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        prev = 0;
+        requestAnimationFrame(tick);
+      }
+    });
+    requestAnimationFrame(tick);
+  }
+</script>
