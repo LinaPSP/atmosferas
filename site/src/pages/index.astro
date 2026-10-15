@@ -75,10 +75,12 @@ import heroPlanta from '../assets/laminas/19-acuarela.webp';
   }
   .entradas {
     max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--espacio-5) var(--gutter) var(--espacio-6);
+    margin: var(--espacio-5) auto var(--espacio-6);
+    padding: var(--espacio-3) var(--gutter);
     display: grid;
     gap: 0 var(--espacio-4);
+    /* Ruled entries over the drafting grid clash with it: a solid sheet. */
+    background: var(--papel);
   }
   .entrada {
     display: grid;

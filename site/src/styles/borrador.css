@@ -3,7 +3,9 @@
 [data-borrador] {
   max-width: var(--medida-linea);
   border-left: var(--plumilla-025) dashed var(--tinta-3);
-  padding-left: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  /* Solid, so the drafting grid never runs through the text. */
+  background: var(--papel);
 }
 [data-borrador]::before {
   content: 'borrador';

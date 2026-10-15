@@ -165,6 +165,11 @@ const capasFig6 = [
     gap: var(--espacio-3);
     padding: var(--espacio-5) 0;
     border-top: var(--plumilla-025) solid var(--tinta);
+    /* A ruled section is a sheet: solid paper, the grid stays in the margins. */
+    background: var(--papel);
+  }
+  @media (min-width: 768px) {
+    .momento { padding-inline: var(--espacio-4); }
   }
   h2 {
     margin: 0;
@@ -202,6 +207,7 @@ const capasFig6 = [
     max-width: var(--medida-linea);
     padding: var(--espacio-2) var(--espacio-3);
     border: var(--plumilla-025) dotted var(--tinta-2);
+    background: var(--papel);
     font-family: var(--mono);
     font-size: var(--tipo-1);
     color: var(--tinta-2);
