@@ -102,7 +102,7 @@ const { capas, activa = 0 } = Astro.props;
 
 <style>
   .figura-capas {
-    max-width: var(--medida-linea);
+    max-width: var(--lamina-max, var(--medida-linea));
   }
   .segmentado {
     display: inline-flex;
