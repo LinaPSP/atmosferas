@@ -2,17 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Lamina from '../components/Lamina.astro';
 import { Image } from 'astro:assets';
-import heroPlanta from '../assets/laminas/19.webp';
+import heroPlanta from '../assets/laminas/19-acuarela.webp';
 ---
 <Base
   title="Atmósferas · Lina Paola Solórzano Prieto"
   description="Preview privado del portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta."
 >
   <section class="hero">
-    <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Fuente: portafolio de planos, lámina 19">
+    <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Fuente: portafolio de planos, lámina 19" herramienta="Acuarela procedural">
       <Image
         src={heroPlanta}
-        alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34."
+        alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34, con manchas de acuarela procedural en ladrillo sobre los bloques nuevos, verde en el eje y gris azul en el cerro."
         widths={[375, 768, 1200, 2400]}
         sizes="(max-width: 768px) 100vw, 72rem"
         loading="eager"
@@ -26,11 +26,21 @@ import heroPlanta from '../assets/laminas/19.webp';
     <p class="bajada">La mejor versión del espacio que tu presupuesto puede pagar.</p>
   </section>
   <nav class="entradas" aria-label="Secciones">
-    <ul>
-      <li><a href="/obra/san-bernardo">Obra</a></li>
-      <li><a href="/lab">Lab</a></li>
-      <li><a href="/sobre">Sobre</a></li>
-    </ul>
+    <a class="entrada" href="/obra/san-bernardo">
+      <span class="num">01 · Obra</span>
+      <span class="titulo">Revitalización San Bernardo</span>
+      <span class="nota">Nueve figuras, de la norma al espacio</span>
+    </a>
+    <a class="entrada" href="/lab">
+      <span class="num">02 · Lab</span>
+      <span class="titulo">Diseño y creación con IA</span>
+      <span class="nota">Preguntas abiertas</span>
+    </a>
+    <a class="entrada" href="/sobre">
+      <span class="num">03 · Sobre</span>
+      <span class="titulo">Lina Paola Solórzano Prieto</span>
+      <span class="nota">Arquitecta y topógrafa</span>
+    </a>
   </nav>
 </Base>
 
@@ -64,28 +74,45 @@ import heroPlanta from '../assets/laminas/19.webp';
     color: var(--tinta-2);
   }
   .entradas {
-    max-width: var(--medida-linea);
+    max-width: 72rem;
     margin: 0 auto;
-    padding: var(--espacio-4) var(--gutter) var(--espacio-6);
-  }
-  .entradas ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    padding: var(--espacio-5) var(--gutter) var(--espacio-6);
     display: grid;
-    gap: var(--espacio-2);
+    gap: 0 var(--espacio-4);
   }
-  .entradas a {
-    font-family: var(--mono);
-    font-size: var(--tipo-3);
+  .entrada {
+    display: grid;
+    gap: 0.35rem;
+    padding: var(--espacio-3) 0;
+    border-top: var(--plumilla-025) solid var(--tinta);
     color: var(--tinta);
+    text-decoration: none;
   }
-  .entradas a:hover {
+  .num {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+  }
+  .titulo {
+    font-size: var(--tipo-4);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .nota {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-3);
+  }
+  .entrada:hover .titulo,
+  .entrada:focus-visible .titulo {
+    text-decoration: underline;
+    text-decoration-thickness: var(--plumilla-025);
+    text-underline-offset: 0.18em;
     text-decoration-color: var(--acento);
   }
   @media (min-width: 768px) {
-    .entradas ul {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .entradas { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
