@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "name": "manzana-sintetica",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"id": "bloque-sintetico-1", "name": "bloque-sintetico-1"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[0, 0], [40, 0], [40, 25], [0, 25], [0, 0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"id": "bloque-sintetico-2", "name": "bloque-sintetico-2"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[50, 5], [75, 5], [75, 20], [62, 20], [62, 35], [50, 35], [50, 5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"id": "bloque-sintetico-3", "name": "bloque-sintetico-3"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[10, 35], [38, 38], [45, 55], [15, 58], [10, 35]]]
+      }
+    }
+  ]
+}

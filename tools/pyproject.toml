@@ -1,0 +1,25 @@
+[project]
+name = "acuarela"
+version = "0.1.0"
+description = "Generador procedural y determinista de acuarela (fase 3)"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2",
+  "shapely>=2.2",
+  "skia-python>=138",
+  "Pillow>=10.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["acuarela*"]

@@ -10,3 +10,4 @@ source/*
 !source/.gitkeep
 __pycache__/
 .venv/
+*.egg-info/
