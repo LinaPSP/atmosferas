@@ -1,0 +1,162 @@
+---
+/* Fondo de órbita: motas grises atadas a un pozo de gravedad, orbitando con
+   enlaces tenues entre vecinas. Es el fondo "cosmic" de /archive en
+   univerlab.org (src/scripts/orbit.ts), donde vive cadSpec, adaptado a la
+   tinta de atmósferas. El cursor es una lente: no mueve ninguna mota, solo
+   curva su luz (las desplaza al dibujarlas y las aclara). Sin animación atada
+   al scroll (§6.4); con prefers-reduced-motion no dibuja nada. */
+---
+<canvas class="fondo-orbita" aria-hidden="true"></canvas>
+
+<style>
+  .fondo-orbita {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.fondo-orbita');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !reduce) {
+    const c = canvas.getContext('2d')!;
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--tinta-3').trim() || '#8a857e';
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+    // Gravity well and lens, as in univerlab's orbit.ts.
+    const G = 14;
+    const SOFT = 2000;
+    const WELLY = 0.42;
+    const LINK2 = 9000;
+    const RIN = 90;
+    const ROUT = 220;
+    const LENS_A = 18;
+    const lensF = (d: number) => {
+      if (d >= ROUT) return 0;
+      if (d <= RIN) return Math.sin((Math.PI / 2) * (d / RIN));
+      const s = Math.sin((Math.PI / 2) * ((ROUT - d) / (ROUT - RIN)));
+      return s * s;
+    };
+
+    let w = 0;
+    let h = 0;
+    type Mote = { x: number; y: number; vx: number; vy: number; s: number };
+    let motes: Mote[] = [];
+    const spawn = (): Mote => {
+      const a = rand(0, Math.PI * 2);
+      const r = rand(40, Math.min(w, h) * 0.5);
+      return { x: w / 2 + Math.cos(a) * r, y: h / 2 + Math.sin(a) * r, vx: Math.sin(a) * 0.25, vy: -Math.cos(a) * 0.25, s: rand(0.6, 1.6) };
+    };
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(90, Math.floor((w * h) / 16000));
+      motes = Array.from({ length: n }, spawn);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let px = -9999;
+    let py = -9999;
+    let hasPointer = false;
+    let lastMove = -Infinity;
+    let lx = -9999;
+    let ly = -9999;
+    let strength = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      px = e.clientX;
+      py = e.clientY;
+      hasPointer = true;
+      lastMove = performance.now();
+    }, { passive: true });
+    document.addEventListener('pointerout', (e) => {
+      if (!e.relatedTarget) hasPointer = false;
+    }, { passive: true });
+
+    let prev = 0;
+    const frame = (t: number) => {
+      if (document.hidden) return;
+      requestAnimationFrame(frame);
+      // ~30 fps: the per-frame step is the timestep, as in the original.
+      if (prev && t - prev < 30) return;
+      const dt = prev ? t - prev : 33;
+      prev = t;
+      if (hasPointer && strength === 0) { lx = px; ly = py; }
+      strength = hasPointer && t - lastMove < 1500 ? Math.min(1, strength + dt / 120) : Math.max(0, strength - dt / 800);
+      if (strength > 0) {
+        const k = 1 - Math.exp(-dt / 120);
+        lx += (px - lx) * k;
+        ly += (py - ly) * k;
+      }
+      const cx = w * 0.5;
+      const cy = h * WELLY;
+      for (const p of motes) {
+        const dx = cx - p.x;
+        const dy = cy - p.y;
+        const f = G / (dx * dx + dy * dy + SOFT);
+        p.vx += dx * f;
+        p.vy += dy * f;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) Object.assign(p, spawn());
+      }
+      const n = motes.length;
+      const dsx = new Float64Array(n);
+      const dsy = new Float64Array(n);
+      const fs = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const p = motes[i];
+        dsx[i] = p.x;
+        dsy[i] = p.y;
+        if (strength > 0) {
+          const ex = p.x - lx;
+          const ey = p.y - ly;
+          const e = Math.hypot(ex, ey);
+          const fi = lensF(e);
+          if (fi > 0) {
+            fs[i] = fi;
+            const k = (LENS_A * strength * fi) / e;
+            dsx[i] = p.x + ex * k;
+            dsy[i] = p.y + ey * k;
+          }
+        }
+      }
+      c.clearRect(0, 0, w, h);
+      c.strokeStyle = color;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const dx = motes[i].x - motes[j].x;
+          const dy = motes[i].y - motes[j].y;
+          if (dx * dx + dy * dy < LINK2) {
+            c.globalAlpha = 0.08 + 0.08 * strength * fs[i] * fs[j];
+            c.beginPath();
+            c.moveTo(dsx[i], dsy[i]);
+            c.lineTo(dsx[j], dsy[j]);
+            c.stroke();
+          }
+        }
+      }
+      c.fillStyle = color;
+      for (let i = 0; i < n; i++) {
+        c.globalAlpha = 0.6 + 0.25 * strength * fs[i];
+        c.beginPath();
+        c.arc(dsx[i], dsy[i], motes[i].s, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) { prev = 0; requestAnimationFrame(frame); }
+    });
+    requestAnimationFrame(frame);
+  }
+</script>

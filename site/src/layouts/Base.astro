@@ -4,7 +4,7 @@ import '../styles/fonts.css';
 import '../styles/borrador.css';
 import Nav from '../components/Nav.astro';
 import Colofon from '../components/Colofon.astro';
-import FondoTrazos from '../components/FondoTrazos.astro';
+import FondoOrbita from '../components/FondoOrbita.astro';
 
 interface Props {
   title: string;
@@ -26,7 +26,7 @@ const { title, description = '', lang = 'es' } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <FondoTrazos />
+    <FondoOrbita />
     <Nav />
     <main>
       <slot />
