@@ -7,6 +7,8 @@ so the footer reads as the same plan seen after dark. Deterministic; offline.
     cd tools && uv run --with scipy python hero/pie_plano.py \
         ../source/laminas/19/img01.png ../site/src/assets/laminas/19-acuarela.webp \
         ../site/src/assets/pie-plano.webp
+
+With --recorte 0,0,1,1 --ancho 4000 it renders the whole sheet (LinkedIn banner).
 """
 import argparse
 
@@ -20,11 +22,11 @@ PAPEL = np.array([251, 249, 244], dtype=np.float32) / 255
 RECORTE = (0.08, 0.10, 0.72, 0.92)  # y0, x0, y1, x1
 
 
-def nocturno(plano_path, acuarela_path, salida, ancho):
+def nocturno(plano_path, acuarela_path, salida, ancho, recorte=RECORTE):
     acuarela = Image.open(acuarela_path).convert("RGB")
     plano = Image.open(plano_path).convert("RGBA").resize(acuarela.size, Image.LANCZOS)
     h, w = acuarela.height, acuarela.width
-    y0, x0, y1, x1 = (int(RECORTE[0] * h), int(RECORTE[1] * w), int(RECORTE[2] * h), int(RECORTE[3] * w))
+    y0, x0, y1, x1 = (int(recorte[0] * h), int(recorte[1] * w), int(recorte[2] * h), int(recorte[3] * w))
     color = np.asarray(acuarela.crop((x0, y0, x1, y1)), np.float32) / 255
     linea = np.asarray(plano.crop((x0, y0, x1, y1)), np.float32) / 255
 
@@ -50,5 +52,8 @@ if __name__ == "__main__":
     ap.add_argument("acuarela")
     ap.add_argument("salida")
     ap.add_argument("--ancho", type=int, default=2000)
+    ap.add_argument("--recorte", default=",".join(map(str, RECORTE)),
+                    help="y0,x0,y1,x1 as fractions of the sheet; 0,0,1,1 keeps it whole")
     args = ap.parse_args()
-    nocturno(args.plano, args.acuarela, args.salida, args.ancho)
+    recorte = tuple(float(v) for v in args.recorte.split(","))
+    nocturno(args.plano, args.acuarela, args.salida, args.ancho, recorte)
