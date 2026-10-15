@@ -1,0 +1,59 @@
+---
+/* Fondo de plano: una cuadrícula de dibujo a dos pasos (140 px y 28 px) en
+   tinta muy tenue, que el cursor empuja unos píxeles como papel sobre la mesa,
+   con un halo de pigmento bajo el puntero. Es el fondo de la página de cadSpec
+   en univerlab.org hasta la v1.15.0 (src/views/experiments/Cadspec.astro),
+   con el halo en ladrillo en lugar del azul cobalto. Sin animación atada al
+   scroll (§6.4); con prefers-reduced-motion y en pantallas táctiles la
+   cuadrícula queda quieta. */
+---
+<div class="fondo-plano" aria-hidden="true"></div>
+
+<style>
+  .fondo-plano {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(420px circle at var(--stir-x, 50%) var(--stir-y, 40%),
+        color-mix(in srgb, var(--acento) 7%, transparent), transparent 72%),
+      linear-gradient(90deg, color-mix(in srgb, var(--tinta) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(0deg, color-mix(in srgb, var(--tinta) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--tinta) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(0deg, color-mix(in srgb, var(--tinta) 4%, transparent) 1px, transparent 1px);
+    background-size: auto, 140px 140px, 140px 140px, 28px 28px, 28px 28px;
+    background-position: 0 0,
+      var(--stir-gx, 0px) var(--stir-gy, 0px), var(--stir-gx, 0px) var(--stir-gy, 0px),
+      var(--stir-gx, 0px) var(--stir-gy, 0px), var(--stir-gx, 0px) var(--stir-gy, 0px);
+    background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+  }
+</style>
+
+<script>
+  // The grid drifts a few pixels behind the pointer (lerped, so it reads as
+  // paper being nudged) and a faint bloom follows it. Touch never moves it:
+  // the pointer is the finger, which would shake the page while scrolling.
+  const fondo = document.querySelector<HTMLElement>('.fondo-plano');
+  if (fondo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let tx = 0, ty = 0, gx = 0, gy = 0, seen = false, running = false;
+    const ease = () => {
+      gx += (tx - gx) * 0.06;
+      gy += (ty - gy) * 0.06;
+      fondo.style.setProperty('--stir-gx', gx.toFixed(2) + 'px');
+      fondo.style.setProperty('--stir-gy', gy.toFixed(2) + 'px');
+      // Stop once it has settled; the next move starts it again.
+      if (Math.abs(tx - gx) > 0.05 || Math.abs(ty - gy) > 0.05) requestAnimationFrame(ease);
+      else running = false;
+    };
+    addEventListener('pointermove', (ev) => {
+      if (ev.pointerType === 'touch') return;
+      if (!seen) { gx = tx; gy = ty; seen = true; }
+      tx = (ev.clientX / innerWidth - 0.5) * -14; // ±7 px of parallax
+      ty = (ev.clientY / innerHeight - 0.5) * -14;
+      fondo.style.setProperty('--stir-x', ev.clientX + 'px');
+      fondo.style.setProperty('--stir-y', ev.clientY + 'px');
+      if (!running) { running = true; requestAnimationFrame(ease); }
+    }, { passive: true });
+  }
+</script>
