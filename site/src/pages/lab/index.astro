@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import HuecoLina from '../../components/HuecoLina.astro';
+import { getCollection } from 'astro:content';
+
+const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
+entradas.sort((a, b) => {
+  if (!a.data.fecha && !b.data.fecha) return 0;
+  if (!a.data.fecha) return 1;
+  if (!b.data.fecha) return -1;
+  return b.data.fecha.getTime() - a.data.fecha.getTime();
+});
+---
+<Base title="Lab · Atmósferas" description="Laboratorio: principio, pregunta abierta y bitácora de experimentos. Preview privado.">
+  <div class="pagina">
+    <h1>La restricción también es materia de diseño.</h1>
+
+    <section>
+      <h2>La pregunta</h2>
+      <HuecoLina pregunta="¿Qué quieres averiguar en la especialización? Escribe aquí, en tus palabras, la pregunta que quieres perseguir." />
+    </section>
+
+    <section>
+      <h2>Las dos capas</h2>
+      <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de las dos capas de declaración">
+      <table>
+        <caption>Dos capas de declaración: intención y geometría</caption>
+        <thead>
+          <tr><th scope="col">Capa</th><th scope="col">Quién declara</th><th scope="col">Lenguaje</th><th scope="col">Naturaleza</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Intención</td><td>La arquitecta</td><td>Natural, con argot arquitectónico</td><td>Ambigua</td></tr>
+          <tr><td>2. Geometría</td><td>El agente</td><td>Python → CAD</td><td>Determinista</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Preguntas abiertas</h2>
+      <ol>
+        <li>¿Un agente de IA reduce el costo de entrada del paradigma declarativo, o solo lo desplaza?</li>
+        <li>¿Qué palabras del oficio entiende el agente como lo haría un arquitecto y cuáles malinterpreta? (ej. "prototipo")</li>
+        <li>¿Cómo se le comunica a un agente la fase de diseño y su nivel de fidelidad?</li>
+        <li>¿Puede un patrón arquitectónico escribirse como una instrucción para un agente? (Alexander, <cite>A Pattern Language</cite>)</li>
+        <li>¿Cómo se mide la fricción de diseñar declarando? (tiempo, iteraciones, NASA-TLX, SUS, percepción)</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Bitácora</h2>
+      <ul class="bitacora">
+        {entradas.map((e) => (
+          <li>
+            <span class="titulo">{e.data.titulo || '(sin título)'}</span>
+            <span class="meta">{e.data.estado} · {e.data.fecha ? e.data.fecha.toISOString().slice(0, 10) : '—'}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="nota-dato">1 entrada · plantilla vacía, sin datos (BLUEPRINT §7.2)</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-5); }
+  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
+  section { display: grid; gap: var(--espacio-2); align-content: start; }
+  /* La tabla tiene un ancho mínimo de contenido (~430px) que no cabe a 375px:
+     se desplaza dentro de su contenedor, sin scroll horizontal de página (§7.3).
+     tabindex + role="region" para que el teclado pueda desplazarla. */
+  .tabla-desborde {
+    overflow-x: auto;
+    max-width: 100%;
+    outline: none;
+  }
+  .tabla-desborde:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: var(--tipo-2); }
+  caption { text-align: left; font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); padding-bottom: var(--espacio-1); }
+  th, td { text-align: left; padding: 0.5rem 0.75rem; border: var(--plumilla-025) solid var(--tinta-2); vertical-align: top; }
+  th { font-family: var(--mono); font-size: var(--tipo-1); font-weight: 500; }
+  ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-2); }
+  .bitacora { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
+  .bitacora li { border: var(--plumilla-025) solid var(--tinta-2); padding: var(--espacio-2); display: grid; gap: 0.25rem; }
+  .titulo { font-size: var(--tipo-3); }
+  .meta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+</style>

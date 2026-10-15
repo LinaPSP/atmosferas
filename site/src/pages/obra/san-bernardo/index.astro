@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Lamina from '../../../components/Lamina.astro';
+import FiguraEnCapas from '../../../components/FiguraEnCapas.astro';
+import Cifra from '../../../components/Cifra.astro';
+import { placa } from '../../../lib/placa';
+
+const img = 'width:100%;height:100%;object-fit:cover;display:block';
+const capasFig6 = [
+  { src: placa('Láminas 29–40', 'MZ1 · ocupación 1/500'), alt: 'Ocupación de la manzana MZ1 a escala 1/500.', etiqueta: '1/500' },
+  { src: placa('Lámina 50', 'MZ1 · zonificación 1/250'), alt: 'Zonificación de la manzana MZ1 a escala 1/250.', etiqueta: '1/250' },
+  { src: placa('Lámina 50', 'MZ1 · volumetría 3D'), alt: 'Volumetría de la manzana MZ1.', etiqueta: '3D' },
+];
+---
+<Base title="San Bernardo · Obra · Atmósferas" description="Revitalización San Bernardo: secuencia editorial de las 9 figuras. Preview privado en construcción.">
+  <div class="pagina">
+    <p class="kicker">Obra</p>
+    <h1>Revitalización San Bernardo</h1>
+    <p data-borrador>Plan de mejoramiento integral del hábitat en San Bernardo, contado en nueve figuras pendientes de las láminas fuente.</p>
+
+    <section>
+      <Lamina numero="1" titulo="Lugar" fuente="Láminas 2, 4, 7, 9">
+        <img src={placa('Láminas 2, 4, 7, 9', 'Fig. 1 · imagen pendiente')} alt="Línea de tiempo de San Bernardo 1900–2015 y contexto macro y meso de la UPZ 95 Las Cruces." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>San Bernardo se lee primero como tiempo: una línea que va de 1900 a 2015, y un contexto que baja de la escala macro al barrio, en la UPZ 95 Las Cruces.</p>
+    </section>
+
+    <section>
+      <Lamina numero="2" titulo="Deterioro" fuente="Láminas 10, 11">
+        <img src={placa('Láminas 10, 11', 'Fig. 2 · imagen pendiente')} alt="Componentes territoriales del deterioro y jerarquía del deterioro barrial." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>El deterioro se descompone en componentes territoriales y en una jerarquía que ordena el barrio.</p>
+    </section>
+
+    <section>
+      <Lamina numero="3" titulo="Norma" fuente="Láminas 12–15">
+        <img src={placa('Láminas 12–15', 'Fig. 3 · imagen pendiente')} alt="Zonificación de usos y áreas de la norma: 10,4 ha brutas, 7,3 ha netas urbanizables y 40 % de ocupación." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>La norma fija el marco del barrio y su zonificación de usos.</p>
+      <div class="cifras" data-borrador>
+        <Cifra valor="10,4" unidad="ha" etiqueta="área bruta" />
+        <Cifra valor="7,3" unidad="ha" etiqueta="neta urbanizable" />
+        <Cifra valor="40" unidad="%" etiqueta="ocupación" />
+        <p class="nota-dato">verificar contra lámina</p>
+      </div>
+    </section>
+
+    <section>
+      <Lamina numero="4" titulo="Concepto" fuente="Láminas 16–18">
+        <img src={placa('Láminas 16–18', 'Fig. 4 · imagen pendiente')} alt="Marco conceptual y estrategias proyectuales del proyecto." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>El proyecto declara su marco conceptual y las estrategias proyectuales que salen de él.</p>
+    </section>
+
+    <section>
+      <Lamina numero="5" titulo="Planta urbana" fuente="Lámina 19">
+        <img src={placa('Lámina 19', 'Fig. 5 · imagen pendiente')} alt="Planta general de la manzana a 1/1500 con los 34 bloques H1–H34." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>Una planta general a 1/1500 que ubica 34 bloques, de H1 a H34.</p>
+    </section>
+
+    <section>
+      {/* R3 del plan: FiguraEnCapas anidada en el .marco de Lamina se recortaba
+          39px (17 % de la imagen a 375px) por el aspect-ratio + overflow:hidden
+          del componente. Salida permitida: la pila fuera del marco, con el
+          rótulo como bloque mono de la página (mismo texto, Lamina intacta). */}
+      <figure class="figura-capas-fig6">
+        <FiguraEnCapas capas={capasFig6} />
+        <figcaption class="rotulo-fig">Fig. 6 · Una manzana, tres fidelidades · — · Láminas 29 → 40 → 50 · — · —</figcaption>
+      </figure>
+      <p data-borrador>La manzana MZ1 se cuenta tres veces: ocupación, zonificación y volumetría.</p>
+    </section>
+
+    <section>
+      <Lamina numero="7" titulo="Vivienda progresiva" fuente="Láminas 51–55">
+        <img src={placa('Láminas 51–55', 'Fig. 7 · imagen pendiente')} alt="Cinco tipologías de vivienda progresiva: A1, A2, B1, B2 y C." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>Cinco tipologías de vivienda progresiva: A1, A2, B1, B2 y C.</p>
+    </section>
+
+    <section>
+      <Lamina numero="8" titulo="Costo" fuente="Láminas 57–59">
+        <img src={placa('Láminas 57–59', 'Fig. 8 · imagen pendiente')} alt="Ajuste de cuantía y presupuesto del proyecto." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>El ajuste de cuantía y presupuesto traduce el proyecto a costo.</p>
+    </section>
+
+    <section>
+      <Lamina numero="9" titulo="Espacio" fuente="Lámina 61">
+        <img src={placa('Lámina 61', 'Fig. 9 · imagen pendiente')} alt="Vistas a nivel de calle del espacio resultante." width="900" height="600" style={img} />
+      </Lamina>
+      <p data-borrador>Las vistas a nivel de calle muestran el espacio que resulta del plan.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: 72rem; margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-5); }
+  .pagina section { display: grid; gap: var(--espacio-2); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { margin: var(--espacio-1) 0 0; font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  /* Rótulo de la Fig. 6 con el mismo texto y formato que Lamina (§6.3). */
+  .figura-capas-fig6 {
+    margin: 0;
+    max-width: var(--medida-linea);
+  }
+  .rotulo-fig {
+    margin-top: var(--espacio-1);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+</style>

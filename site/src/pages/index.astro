@@ -1,33 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
+import Lamina from '../components/Lamina.astro';
+import { placa } from '../lib/placa';
 ---
-<Base title="Atmósferas">
-  <div class="portada">
-    <h1>Atmósferas</h1>
-    <p class="estado">Preview privado · en construcción</p>
-  </div>
+<Base
+  title="Atmósferas · Lina Paola Solórzano Prieto"
+  description="Preview privado del portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta."
+>
+  <section class="hero">
+    <Lamina numero="5" titulo="Planta urbana de San Bernardo" fuente="Lámina 19">
+      <img
+        src={placa('Lámina 19', 'Fig. 5 · acuarela procedural · pendiente')}
+        alt="Planta urbana de San Bernardo a 1/1500: 34 bloques (H1–H34) sobre la mancha de acuarela procedural, pendiente de la fase 2."
+        width="900"
+        height="600"
+        style="width:100%;height:100%;object-fit:cover;display:block"
+      />
+    </Lamina>
+  </section>
+  <section class="firma">
+    <h1>Misma norma. Mismo costo. Mejor espacio.</h1>
+    <p class="bajada">La mejor versión del espacio que tu presupuesto puede pagar.</p>
+  </section>
+  <nav class="entradas" aria-label="Secciones">
+    <ul>
+      <li><a href="/obra/san-bernardo">Obra</a></li>
+      <li><a href="/lab">Lab</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+    </ul>
+  </nav>
 </Base>
 
 <style>
-  .portada {
-    min-height: 100svh;
-    display: grid;
-    place-content: center;
-    gap: 0.5rem;
-    padding: 0 16px;
-    text-align: center;
+  .hero {
+    --medida-linea: 72rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--espacio-4) var(--gutter) 0;
+  }
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .firma {
+    max-width: var(--medida-linea);
+    margin: 0 auto;
+    padding: var(--espacio-5) var(--gutter) 0;
   }
   h1 {
     margin: 0;
     font-weight: 400;
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-size: clamp(2rem, 7vw, 3.5rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
-  .estado {
-    margin: 0;
-    font: 0.85rem/1.4 var(--mono);
-    /* --tinta-3 (3.48:1) falla AA a este tamaño; metadatos pequeños van en --tinta-2. */
+  .bajada {
+    margin: var(--espacio-2) 0 0;
     color: var(--tinta-2);
+  }
+  .entradas {
+    max-width: var(--medida-linea);
+    margin: 0 auto;
+    padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  }
+  .entradas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--espacio-2);
+  }
+  .entradas a {
+    font-family: var(--mono);
+    font-size: var(--tipo-3);
+    color: var(--tinta);
+  }
+  .entradas a:hover {
+    text-decoration-color: var(--acento);
+  }
+  @media (min-width: 768px) {
+    .entradas ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>
