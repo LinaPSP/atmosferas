@@ -15,7 +15,7 @@ export const contacto: Contacto = {
   // Número internacional sin `+` ni espacios cuando se llene, ej. "57300...".
   whatsapp: '573223751502',
   whatsappMensaje: 'Hola Lina, vi tu portafolio y me gustaría conversar.',
-  email: null,
+  email: 'lipaso.lpsp@gmail.com',
   // Cuando exista: importar la imagen aquí y asignarla, ej.
   // import retrato from '../assets/retrato.webp'; foto: retrato
   foto: null,
