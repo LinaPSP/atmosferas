@@ -13,7 +13,28 @@ interface Props {
 }
 
 const { numero, titulo, escala, fuente, herramienta, fecha, alt = '' } = Astro.props;
-const v = (x?: string | number) => (x === undefined || x === null || x === '' ? '—' : String(x));
+
+// Plate titles come in capitals from the portfolio; the caption reads them in
+// sentence case. Acronyms (UPZ, MZ1, UAU) and known proper nouns keep their
+// form; nothing is added or reworded (BLUEPRINT §1.3).
+const PROPIOS: Record<string, string> = { 'bogotá': 'Bogotá', 'cruces': 'Cruces', 'bernardo': 'Bernardo', 'san': 'San' };
+const PEQUENAS = new Set(['DE', 'LA', 'EL', 'Y', 'EN', 'A', 'DEL', 'LAS', 'LOS']);
+const oracion = (t: string) => {
+  if (t !== t.toUpperCase()) return t;
+  const out = t
+    .split(/(\s+)/)
+    .map((w) => {
+      const core = w.replace(/[()#–-]/g, '');
+      if (/^[A-ZÁÉÍÓÚÑ]{2,3}\d*$/.test(core) && !PEQUENAS.has(core)) return w;
+      const low = w.toLowerCase();
+      return PROPIOS[low.replace(/[()]/g, '')] ? low.replace(low.replace(/[()]/g, ''), PROPIOS[low.replace(/[()]/g, '')]) : low;
+    })
+    .join('')
+    .replace('las Cruces', 'Las Cruces');
+  return out.charAt(0).toUpperCase() + out.slice(1);
+};
+// Empty fields are left out of the caption instead of printing "—".
+const campos = [titulo && oracion(titulo), escala, fuente, herramienta, fecha].filter(Boolean);
 const num = numero === undefined || numero === null || numero === '' ? '—' : String(numero);
 ---
 <figure class="lamina">
@@ -21,14 +42,14 @@ const num = numero === undefined || numero === null || numero === '' ? '—' : S
     <slot><span class="pendiente">Imagen pendiente</span></slot>
   </div>
   <figcaption class="rotulo">
-    Fig. {num} · {v(titulo)} · {v(escala)} · {v(fuente)} · {v(herramienta)} · {v(fecha)}
+    <span class="fig">Fig. {num}</span>{campos.map((c) => <span> · {c}</span>)}
   </figcaption>
 </figure>
 
 <style>
   .lamina {
     margin: 0;
-    max-width: var(--medida-linea);
+    max-width: var(--lamina-max, var(--medida-linea));
   }
   .marco {
     border: var(--plumilla-025) solid var(--tinta-2);
@@ -56,6 +77,7 @@ const num = numero === undefined || numero === null || numero === '' ? '—' : S
     font-size: var(--tipo-1);
     color: var(--tinta-2);
   }
+  .fig { color: var(--tinta); }
   .rotulo {
     margin-top: var(--espacio-1);
     font-family: var(--mono);
