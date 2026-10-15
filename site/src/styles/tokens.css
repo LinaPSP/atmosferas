@@ -63,3 +63,6 @@ body {
   color: var(--tinta);
   font: 18px/1.55 var(--serif);
 }
+
+/* No media wider than its column (mobile first, BLUEPRINT §7.3). */
+img, svg, video { max-width: 100%; height: auto; }

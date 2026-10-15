@@ -44,7 +44,9 @@ const num = numero === undefined || numero === null || numero === '' ? '—' : S
     aspect-ratio: auto;
     place-content: initial;
   }
-  .marco img {
+  /* :global: the image arrives through the slot from the page, so the
+     scoped selector would not reach it. */
+  .marco :global(img) {
     width: 100%;
     height: auto;
     display: block;
