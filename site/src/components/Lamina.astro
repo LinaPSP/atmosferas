@@ -1,0 +1,66 @@
+---
+/* Figura con rótulo como pie (BLUEPRINT §6.3).
+   Campo ausente → "—" (BLUEPRINT §1.3: no inventar datos). */
+
+interface Props {
+  numero?: string | number;
+  titulo?: string;
+  escala?: string;
+  fuente?: string;
+  herramienta?: string;
+  fecha?: string;
+  alt?: string;
+}
+
+const { numero, titulo, escala, fuente, herramienta, fecha, alt = '' } = Astro.props;
+const v = (x?: string | number) => (x === undefined || x === null || x === '' ? '—' : String(x));
+const num = numero === undefined || numero === null || numero === '' ? '—' : String(numero);
+---
+<figure class="lamina">
+  <div class="marco">
+    <slot><span class="pendiente">Imagen pendiente</span></slot>
+  </div>
+  <figcaption class="rotulo">
+    Fig. {num} · {v(titulo)} · {v(escala)} · {v(fuente)} · {v(herramienta)} · {v(fecha)}
+  </figcaption>
+</figure>
+
+<style>
+  .lamina {
+    margin: 0;
+    max-width: var(--medida-linea);
+  }
+  .marco {
+    border: var(--plumilla-025) solid var(--tinta-2);
+    background: var(--papel-2);
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+  }
+  /* Con imagen real la proporción la da la lámina: sin recorte.
+     El placeholder (data URI) conserva el ratio 3/2 del marco. */
+  .marco:has(img:not([src^="data:"])) {
+    aspect-ratio: auto;
+    place-content: initial;
+  }
+  /* :global: the image arrives through the slot from the page, so the
+     scoped selector would not reach it. */
+  .marco :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .pendiente {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+  .rotulo {
+    margin-top: var(--espacio-1);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+</style>

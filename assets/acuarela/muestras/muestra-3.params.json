@@ -1,0 +1,46 @@
+{
+  "geo": "acuarela/ejemplos/manzana-sintetica.geojson",
+  "paleta": "sanbernardo",
+  "papel": "#fbf9f4",
+  "pigmentos": {
+    "ladrillo": "#b0603f",
+    "eje-verde": "#6f8a5b",
+    "cielo-bog": "#7f93a3"
+  },
+  "pigmento_base": "#b0603f",
+  "tinta": "#1d1c1a",
+  "seed": 3,
+  "canvas": [
+    1200,
+    1200
+  ],
+  "dpi": 300,
+  "capas": 45,
+  "opacidad_min": 0.02,
+  "opacidad_max": 0.05,
+  "niveles": 4,
+  "var_min": 0.3,
+  "var_max": 1.8,
+  "amp_base": 21.599999999999998,
+  "pen_mm": [
+    0.13,
+    0.25,
+    0.5
+  ],
+  "escala_grano": 30,
+  "borde_oscuro": true,
+  "scales": [
+    1,
+    2
+  ],
+  "runtime": {
+    "python": "3.12.8",
+    "numpy": "2.5.4",
+    "shapely": "2.2.0",
+    "pillow": "12.3.0",
+    "skia-python": "144.0.post2"
+  },
+  "metodo_2x": "wash 1x remuestreado (bilineal) + línea a 2x",
+  "avif": true,
+  "segundos": 6.12
+}

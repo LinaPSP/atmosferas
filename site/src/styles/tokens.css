@@ -1,19 +1,56 @@
 /* Valores iniciales del BLUEPRINT §6.1; ajustables. */
 :root {
+  /* Papel */
   --papel: #fbf9f4;
   --papel-2: #f4f1ea;
+  /* Tinta */
   --tinta: #1d1c1a;
   --tinta-2: #4a4743;
   --tinta-3: #8a857e;
+  /* Plumillas (grosores de línea como sistema de bordes) */
   --plumilla-013: 0.5px;
   --plumilla-025: 1px;
   --plumilla-050: 2px;
+  /* Pigmentos (solo para acuarelas y acentos mínimos) */
   --ladrillo: #b0603f;
   --eje-verde: #6f8a5b;
   --cielo-bog: #7f93a3;
+  /* Un solo color de acento en la interfaz (BLUEPRINT §6.4) */
   --acento: var(--ladrillo);
-  --serif: Georgia, 'Times New Roman', serif;
-  --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fuentes auto-hospedadas (ver styles/fonts.css) */
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Espaciado (base 4px) */
+  --paso: 4px;
+  --espacio-1: 0.5rem;
+  --espacio-2: 1rem;
+  --espacio-3: 1.5rem;
+  --espacio-4: 2rem;
+  --espacio-5: 3rem;
+  --espacio-6: 4.5rem;
+  --espacio-7: 6rem;
+  /* Gutter móvil (BLUEPRINT §7.3) */
+  --gutter: 16px;
+
+  /* Escala de tipo (base 18px) */
+  --tipo-0: 0.75rem;
+  --tipo-1: 0.875rem;
+  --tipo-2: 1rem;
+  --tipo-3: 1.125rem;
+  --tipo-4: 1.5rem;
+  --tipo-5: 2rem;
+  --tipo-6: 3rem;
+  --tipo-7: 4.5rem;
+  /* Medida: longitud máxima de línea */
+  --medida-linea: 65ch;
+
+  /* Breakpoints (documentación; los @media usan los px literales) */
+  --bp-movil: 480px;
+  --bp-tablet: 768px;
+  --bp-escritorio: 1024px;
+  --bp-ancho: 1440px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,3 +63,6 @@ body {
   color: var(--tinta);
   font: 18px/1.55 var(--serif);
 }
+
+/* No media wider than its column (mobile first, BLUEPRINT §7.3). */
+img, svg, video { max-width: 100%; height: auto; }

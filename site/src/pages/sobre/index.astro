@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import HuecoLina from '../../components/HuecoLina.astro';
+---
+<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta. Preview privado.">
+  <div class="pagina">
+    <h1>Lina Paola Solórzano Prieto</h1>
+    <p data-borrador>Arquitectura; especialización en curso en la Universidad Jorge Tadeo Lozano.</p>
+
+    <section data-borrador>
+      <h2>Postura</h2>
+      <HuecoLina pregunta="¿Cuál es tu postura profesional en una línea? La firma ya está escrita; falta la frase que la sostiene." />
+    </section>
+
+    <section data-borrador>
+      <h2>CV</h2>
+      <HuecoLina pregunta="¿Qué entra en tu CV? Trayectoria, obras, premios y fechas: nada de esto se publica sin tu versión." />
+    </section>
+
+    <section data-borrador>
+      <h2>Contacto</h2>
+      <p>Los canales de contacto están en <a href="/contacto">/contacto</a>.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
+  section { display: grid; gap: var(--espacio-2); }
+</style>

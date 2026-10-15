@@ -1,0 +1,215 @@
+---
+/* Página de estilo del preview (BLUEPRINT §6, fase 4): muestra los tokens,
+   la escala tipográfica, las plumillas y una instancia de cada componente
+   con contenido placeholder. Sin datos reales (BLUEPRINT §1.3).
+   Hereda Base → lleva el noindex del preview privado.
+   El nombre de archivo es ruta dinámica porque Astro ignora en `pages/`
+   todo lo que empieza por `_`: con getStaticPaths solo se genera `/_estilo`. */
+import Base from '../layouts/Base.astro';
+import Lamina from '../components/Lamina.astro';
+import FiguraEnCapas from '../components/FiguraEnCapas.astro';
+import Cifra from '../components/Cifra.astro';
+import HuecoLina from '../components/HuecoLina.astro';
+
+export async function getStaticPaths() {
+  return [{ params: { _estilo: '_estilo' } }];
+}
+
+const gris = (texto: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#e4e0d8"/><rect x="24" y="24" width="852" height="552" fill="none" stroke="#4a4743" stroke-width="2"/><text x="450" y="310" font-family="monospace" font-size="28" fill="#4a4743" text-anchor="middle">${texto}</text></svg>`
+  )}`;
+
+const capas = [
+  { src: gris('Capa 1/500 · placeholder'), alt: 'Placeholder gris de la capa 1/500', etiqueta: '1/500' },
+  { src: gris('Capa 1/250 · placeholder'), alt: 'Placeholder gris de la capa 1/250', etiqueta: '1/250' },
+  { src: gris('Capa 3D · placeholder'), alt: 'Placeholder gris de la capa 3D', etiqueta: '3D' },
+];
+
+const muestras = [
+  { token: '--papel', valor: '#fbf9f4' },
+  { token: '--papel-2', valor: '#f4f1ea' },
+  { token: '--tinta', valor: '#1d1c1a' },
+  { token: '--tinta-2', valor: '#4a4743' },
+  { token: '--tinta-3', valor: '#8a857e' },
+  { token: '--ladrillo', valor: '#b0603f' },
+  { token: '--eje-verde', valor: '#6f8a5b' },
+  { token: '--cielo-bog', valor: '#7f93a3' },
+];
+
+const tipos = ['--tipo-0', '--tipo-1', '--tipo-2', '--tipo-3', '--tipo-4', '--tipo-5', '--tipo-6', '--tipo-7'];
+const plumillas = ['--plumilla-013', '--plumilla-025', '--plumilla-050'];
+---
+<Base title="Estilo · Atmósferas">
+  <div class="estilo">
+    <header>
+      <p class="kicker">Atmósferas · sistema visual</p>
+      <h1>Papel y tinta</h1>
+      <p class="bajada">Tokens, tipo, plumillas y componentes. Todo lo de esta página es placeholder.</p>
+    </header>
+
+    <section aria-labelledby="t-paleta">
+      <h2 id="t-paleta">Paleta</h2>
+      <ul class="muestras">
+        {muestras.map((m) => (
+          <li class="muestra" style={`--color: ${m.valor}`}>
+            <span class="color" aria-hidden="true"></span>
+            <span class="nombre">{m.token}</span>
+            <span class="valor">{m.valor}</span>
+          </li>
+        ))}
+        <li class="muestra" style="--color: var(--ladrillo)">
+          <span class="color" aria-hidden="true"></span>
+          <span class="nombre">--acento</span>
+          <span class="valor">var(--ladrillo)</span>
+        </li>
+      </ul>
+      <p class="nota">--tinta-3 solo en texto de 18px o más; el texto pequeño usa --tinta-2.</p>
+    </section>
+
+    <section aria-labelledby="t-tipo">
+      <h2 id="t-tipo">Tipo</h2>
+      <p class="display">Display Newsreader 400 · −0.02em · 1.1</p>
+      <p class="texto">Texto a 18px/1.55: la misma serif para leer largo, con medida de 65ch.</p>
+      <p class="datos">Datos y cotas en IBM Plex Mono 400/500 · Fig. 0 · 1/500 · Aa 0123456789</p>
+      <ul class="escala">
+        {tipos.map((t) => (
+          <li><span class="nombre">{t}</span> <span class="ejemplo" style={`font-size: var(${t})`}>Ag</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-plumilla">
+      <h2 id="t-plumilla">Plumillas</h2>
+      <ul class="plumas">
+        {plumillas.map((p) => (
+          <li><span class="nombre">{p}</span> <span class="linea" style={`border-top-width: var(${p})`} aria-hidden="true"></span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-componentes">
+      <h2 id="t-componentes">Componentes</h2>
+
+      <h3>Lamina</h3>
+      <Lamina numero="0" titulo="Lámina de ejemplo">
+        <img src={gris('Imagen pendiente')} alt="Placeholder gris de lámina" width="900" height="600" />
+      </Lamina>
+
+      <h3>FiguraEnCapas</h3>
+      <FiguraEnCapas capas={capas} />
+
+      <h3>Cifra</h3>
+      <Cifra valor="00" etiqueta="Cifra de ejemplo — dato real pendiente" />
+
+      <h3>HuecoLina</h3>
+      <HuecoLina pregunta="¿Qué pregunta quieres hacer aquí?" />
+
+      <h3>Nav y Colofon</h3>
+      <p class="nota">En el marco de esta página: la barra de arriba y el pie de abajo.</p>
+    </section>
+
+    <section aria-labelledby="t-otros">
+      <h2 id="t-otros">Otros tokens</h2>
+      <ul class="lista">
+        <li><span class="nombre">Espaciado</span> --paso 4px · --espacio-1…7 · --gutter 16px</li>
+        <li><span class="nombre">Medida</span> --medida-linea: 65ch</li>
+        <li><span class="nombre">Breakpoints</span> --bp-movil 480px · --bp-tablet 768px · --bp-escritorio 1024px · --bp-ancho 1440px</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .estilo {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--espacio-4) var(--gutter) var(--espacio-7);
+  }
+  header { margin-bottom: var(--espacio-5); }
+  .kicker {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+    margin: 0 0 var(--espacio-1);
+  }
+  h1 {
+    margin: 0 0 var(--espacio-1);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-size: var(--tipo-7);
+  }
+  .bajada {
+    margin: 0;
+    max-width: var(--medida-linea);
+    font-size: var(--tipo-3);
+    color: var(--tinta-2);
+  }
+  section { margin-bottom: var(--espacio-6); }
+  h2 {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-size: var(--tipo-5);
+    border-bottom: var(--plumilla-025) solid var(--tinta-2);
+    padding-bottom: var(--espacio-1);
+  }
+  h3 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+    margin: var(--espacio-4) 0 var(--espacio-2);
+  }
+  .muestras {
+    list-style: none;
+    margin: 0 0 var(--espacio-2);
+    padding: 0;
+    display: grid;
+    gap: var(--espacio-1);
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+  .muestra .color {
+    display: block;
+    height: 4rem;
+    background: var(--color);
+    border: var(--plumilla-025) solid var(--tinta-2);
+  }
+  .nombre {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+  .valor {
+    display: block;
+    font-family: var(--mono);
+    font-size: var(--tipo-0);
+    color: var(--tinta-2);
+  }
+  .nota { font-size: var(--tipo-3); color: var(--tinta-2); }
+  .display {
+    font-size: var(--tipo-6);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 var(--espacio-2);
+  }
+  .texto { font-size: var(--tipo-3); max-width: var(--medida-linea); }
+  .datos { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .escala, .plumas, .lista {
+    list-style: none;
+    margin: var(--espacio-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--espacio-1);
+  }
+  .escala li { display: flex; align-items: baseline; gap: var(--espacio-2); }
+  .escala .ejemplo { line-height: 1.1; letter-spacing: -0.02em; }
+  .plumas li { display: grid; gap: 0.25rem; }
+  .linea { display: block; border-top-style: solid; border-top-color: var(--tinta); }
+  .lista li { font-size: var(--tipo-2); color: var(--tinta-2); max-width: var(--medida-linea); }
+  img { max-width: 100%; height: auto; display: block; }
+  @media (min-width: 768px) {
+    .estilo { padding-left: var(--espacio-4); padding-right: var(--espacio-4); }
+  }
+</style>

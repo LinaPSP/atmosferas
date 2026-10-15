@@ -1,0 +1,41 @@
+---
+/* Número grande en mono + unidad + etiqueta (BLUEPRINT §6.3). */
+
+interface Props {
+  valor: string;
+  unidad?: string;
+  etiqueta?: string;
+}
+
+const { valor, unidad = '', etiqueta = '' } = Astro.props;
+---
+<p class="cifra">
+  <span class="numero">{valor}{unidad && <span class="unidad"> {unidad}</span>}</span>
+  {etiqueta && <span class="etiqueta">{etiqueta}</span>}
+</p>
+
+<style>
+  .cifra {
+    margin: 0;
+    max-width: var(--medida-linea);
+  }
+  .numero {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: var(--tipo-6);
+    line-height: 1.1;
+    color: var(--tinta);
+  }
+  .unidad {
+    font-size: var(--tipo-4);
+    color: var(--tinta-2);
+  }
+  .etiqueta {
+    display: block;
+    margin-top: var(--espacio-1);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+</style>
