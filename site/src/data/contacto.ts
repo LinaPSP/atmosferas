@@ -13,7 +13,7 @@ export interface Contacto {
 export const contacto: Contacto = {
   linkedin: 'https://www.linkedin.com/in/lina-paola-solórzano-prieto-910ab7270',
   // Número internacional sin `+` ni espacios cuando se llene, ej. "57300...".
-  whatsapp: null,
+  whatsapp: '573223751502',
   whatsappMensaje: 'Hola Lina, vi tu portafolio y me gustaría conversar.',
   email: null,
   // Cuando exista: importar la imagen aquí y asignarla, ej.

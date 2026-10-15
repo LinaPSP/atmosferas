@@ -38,6 +38,17 @@ const num = numero === undefined || numero === null || numero === '' ? '—' : S
     place-content: center;
     overflow: hidden;
   }
+  /* Con imagen real la proporción la da la lámina: sin recorte.
+     El placeholder (data URI) conserva el ratio 3/2 del marco. */
+  .marco:has(img:not([src^="data:"])) {
+    aspect-ratio: auto;
+    place-content: initial;
+  }
+  .marco img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
   .pendiente {
     font-family: var(--mono);
     font-size: var(--tipo-1);

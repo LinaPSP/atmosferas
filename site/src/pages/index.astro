@@ -1,20 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Lamina from '../components/Lamina.astro';
-import { placa } from '../lib/placa';
+import { Image } from 'astro:assets';
+import heroPlanta from '../assets/laminas/19.webp';
 ---
 <Base
   title="Atmósferas · Lina Paola Solórzano Prieto"
   description="Preview privado del portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta."
 >
   <section class="hero">
-    <Lamina numero="5" titulo="Planta urbana de San Bernardo" fuente="Lámina 19">
-      <img
-        src={placa('Lámina 19', 'Fig. 5 · acuarela procedural · pendiente')}
-        alt="Planta urbana de San Bernardo a 1/1500: 34 bloques (H1–H34) sobre la mancha de acuarela procedural, pendiente de la fase 2."
-        width="900"
-        height="600"
-        style="width:100%;height:100%;object-fit:cover;display:block"
+    <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Fuente: portafolio de planos, lámina 19">
+      <Image
+        src={heroPlanta}
+        alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34."
+        widths={[375, 768, 1200, 2400]}
+        sizes="(max-width: 768px) 100vw, 72rem"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
       />
     </Lamina>
   </section>
