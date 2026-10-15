@@ -1,0 +1,40 @@
+---
+/* Hueco de Lina (BLUEPRINT §1.1, §6.3): borde punteado, etiqueta "Por escribir"
+   y pregunta guía. Emite <!-- LINA: <pregunta> --> en el HTML. */
+
+interface Props {
+  pregunta: string;
+}
+
+const { pregunta } = Astro.props;
+// set:html porque Astro no evalúa expresiones dentro de <!-- -->.
+const comentario = `<!-- LINA: ${pregunta.replaceAll('--', '—')} -->`;
+---
+<Fragment set:html={comentario} />
+<aside class="hueco" aria-label="Por escribir">
+  <p class="etiqueta">Por escribir</p>
+  <p class="pregunta">{pregunta}</p>
+</aside>
+
+<style>
+  .hueco {
+    border: var(--plumilla-025) dotted var(--tinta-2);
+    padding: var(--espacio-3);
+    max-width: var(--medida-linea);
+  }
+  .etiqueta {
+    margin: 0 0 var(--espacio-1);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    font-weight: 500;
+    /* --acento (4,35:1) no pasa AA para texto pequeño: el acento se reserva
+       a subrayados y contornos de foco (≥3:1), nunca a texto (§6.4: un acento). */
+    color: var(--tinta);
+  }
+  .pregunta {
+    margin: 0;
+    font-size: var(--tipo-3);
+    line-height: 1.4;
+    color: var(--tinta-2);
+  }
+</style>

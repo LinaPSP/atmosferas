@@ -1,0 +1,151 @@
+---
+/* Pila de imágenes del mismo encuadre con control segmentado (BLUEPRINT §6.3).
+   Sin animación atada al scroll (§6.4). En desktop (≥1024px), pista con
+   scroll-snap nativo: los botones desplazan a la capa y el scroll sincroniza
+   el botón activo (sin transformaciones ni opacidad). En móvil se muestra
+   solo la capa activa. Teclado: roving tabindex + flechas. */
+
+interface Capa {
+  src: string;
+  alt: string;
+  etiqueta: string;
+}
+
+interface Props {
+  capas: Capa[];
+  activa?: number;
+}
+
+const { capas, activa = 0 } = Astro.props;
+---
+<div class="figura-capas" data-figura-capas>
+  <div class="segmentado" role="group" aria-label="Capas de la figura">
+    {capas.map((capa, i) => (
+      <button
+        type="button"
+        aria-pressed={i === activa ? 'true' : 'false'}
+        tabindex={i === activa ? '0' : '-1'}
+        data-indice={i}
+      >{capa.etiqueta}</button>
+    ))}
+  </div>
+  <div class="pista" data-pista>
+    {capas.map((capa, i) => (
+      <img
+        src={capa.src}
+        alt={capa.alt}
+        data-indice={i}
+        hidden={i === activa ? undefined : true}
+      />
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-figura-capas]').forEach((root) => {
+    const pista = root.querySelector<HTMLElement>('[data-pista]');
+    const botones = [...root.querySelectorAll<HTMLButtonElement>('.segmentado button')];
+    const imagenes = [...root.querySelectorAll<HTMLImageElement>('.pista img')];
+    const escritorio = window.matchMedia('(min-width: 1024px)');
+    if (botones.length === 0 || !pista) return;
+
+    const pintar = (i: number) => {
+      botones.forEach((b, j) => {
+        b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+        b.tabIndex = j === i ? 0 : -1;
+      });
+    };
+    const mostrar = (n: number, desplazar = false) => {
+      const i = ((n % botones.length) + botones.length) % botones.length;
+      pintar(i);
+      if (escritorio.matches) {
+        if (desplazar) imagenes[i]?.scrollIntoView({ block: 'nearest', inline: 'start' });
+      } else {
+        imagenes.forEach((img, j) => { img.hidden = j !== i; });
+      }
+    };
+    // En desktop todas las capas son visibles en la pista; en móvil solo la activa.
+    const sincronizarVisibilidad = () => {
+      const activa = botones.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+      imagenes.forEach((img, j) => { img.hidden = !escritorio.matches && j !== (activa < 0 ? 0 : activa); });
+    };
+    botones.forEach((b, i) => {
+      b.addEventListener('click', () => { mostrar(i, true); });
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const siguiente = e.key === 'ArrowRight' ? i + 1 : i - 1;
+        mostrar(siguiente, true);
+        botones[((siguiente % botones.length) + botones.length) % botones.length].focus();
+      });
+    });
+    // Solo sincroniza el botón activo con la posición del scroll nativo.
+    pista.addEventListener('scroll', () => {
+      if (!escritorio.matches || pista.clientWidth === 0) return;
+      pintar(Math.min(botones.length - 1, Math.round(pista.scrollLeft / pista.clientWidth)));
+    }, { passive: true });
+    escritorio.addEventListener('change', sincronizarVisibilidad);
+    sincronizarVisibilidad();
+  });
+</script>
+
+<style>
+  .figura-capas {
+    max-width: var(--medida-linea);
+  }
+  .segmentado {
+    display: inline-flex;
+    border: var(--plumilla-025) solid var(--tinta-2);
+    margin-bottom: var(--espacio-1);
+  }
+  .segmentado button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-left: var(--plumilla-025) solid var(--tinta-2);
+    padding: 0.4rem 0.9rem;
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+    cursor: pointer;
+  }
+  .segmentado button:first-child { border-left: 0; }
+  .segmentado button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+  .segmentado button:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+  .pista {
+    border: var(--plumilla-025) solid var(--tinta-2);
+    background: var(--papel-2);
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+  }
+  .pista img {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (min-width: 1024px) {
+    .pista {
+      display: flex;
+      place-content: initial;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .pista img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scroll-snap-align: start;
+    }
+    .pista img[hidden] {
+      display: block;
+    }
+  }
+</style>

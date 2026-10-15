@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Atmósferas">
-  <main class="portada">
+  <div class="portada">
     <h1>Atmósferas</h1>
     <p class="estado">Preview privado · en construcción</p>
-  </main>
+  </div>
 </Base>
 
 <style>
@@ -27,6 +27,7 @@ import Base from '../layouts/Base.astro';
   .estado {
     margin: 0;
     font: 0.85rem/1.4 var(--mono);
-    color: var(--tinta-3);
+    /* --tinta-3 (3.48:1) falla AA a este tamaño; metadatos pequeños van en --tinta-2. */
+    color: var(--tinta-2);
   }
 </style>
