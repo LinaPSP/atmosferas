@@ -1,11 +1,22 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import HuecoLina from '../../components/HuecoLina.astro';
+import { contacto } from '../../data/contacto';
+
+// La URL de LinkedIn lleva `ó`: se conserva tal cual en el data file y se
+// percent-encodea aquí para que el href sea una URL válida.
+const linkedinHref = encodeURI(contacto.linkedin);
+const whatsappHref = contacto.whatsapp
+  ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
+  : null;
 ---
-<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta. Preview privado.">
+<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta, y cómo contactarla. Preview privado.">
   <div class="pagina">
-    <h1>Lina Paola Solórzano Prieto</h1>
-    <p data-borrador>Arquitectura; especialización en curso en la Universidad Jorge Tadeo Lozano.</p>
+    <header class="cabeza">
+      <h1>Lina Paola Solórzano Prieto</h1>
+      <p data-borrador>Arquitectura; especialización en curso en la Universidad Jorge Tadeo Lozano.</p>
+    </header>
 
     <section data-borrador>
       <h2>Postura</h2>
@@ -17,16 +28,93 @@ import HuecoLina from '../../components/HuecoLina.astro';
       <HuecoLina pregunta="¿Qué entra en tu CV? Trayectoria, obras, premios y fechas: nada de esto se publica sin tu versión." />
     </section>
 
-    <section data-borrador>
+    <section id="contacto" class="contacto">
       <h2>Contacto</h2>
-      <p>Los canales de contacto están en <a href="/contacto">/contacto</a>.</p>
+      <div class="ficha">
+        {
+          contacto.foto ? (
+            <Image
+              src={contacto.foto}
+              alt="Lina Paola Solórzano Prieto"
+              widths={[320, 640]}
+              sizes="(max-width: 480px) calc(100vw - 32px), 320px"
+            />
+          ) : (
+            <HuecoLina pregunta="¿Qué foto quieres usar?" />
+          )
+        }
+        <ul class="canales">
+          <li>
+            {
+              whatsappHref ? (
+                <a class="boton" href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+              ) : (
+                <HuecoLina pregunta="¿Qué número de WhatsApp quieres publicar?" />
+              )
+            }
+          </li>
+          <li>
+            {
+              contacto.email ? (
+                <a class="enlace" href={`mailto:${contacto.email}`}>{contacto.email}</a>
+              ) : (
+                <HuecoLina pregunta="¿Qué correo de contacto quieres publicar?" />
+              )
+            }
+          </li>
+          <li>
+            <a class="enlace" href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
+          </li>
+        </ul>
+      </div>
     </section>
   </div>
 </Base>
 
 <style>
   .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  .cabeza { display: grid; gap: var(--espacio-2); }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
   section { display: grid; gap: var(--espacio-2); }
+  .contacto {
+    scroll-margin-top: var(--espacio-4);
+    padding: var(--espacio-3);
+    background: var(--papel);
+    border-top: var(--plumilla-050) solid var(--tinta);
+  }
+  .ficha { display: grid; gap: var(--espacio-3); }
+  .canales {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--espacio-2);
+  }
+  /* Acción principal: botón sólido en el único acento (BLUEPRINT §6.4).
+     Sin gradiente de marca ni sombra. Blanco sobre --acento ≈ 4,6:1 (AA). */
+  .boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+    background: var(--acento);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: var(--tipo-3);
+    text-decoration: none;
+  }
+  .boton:hover { text-decoration: underline; }
+  .enlace {
+    font-family: var(--mono);
+    font-size: var(--tipo-3);
+    color: var(--tinta);
+    overflow-wrap: anywhere;
+  }
+  .enlace:hover { text-decoration-color: var(--acento); }
+  @media (min-width: 768px) {
+    .ficha { grid-template-columns: minmax(12rem, 1fr) 1.4fr; align-items: start; }
+  }
 </style>

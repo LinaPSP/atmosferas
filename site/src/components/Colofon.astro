@@ -1,32 +1,90 @@
 ---
-/* Pie como colofón: firma en serif grande + créditos técnicos (BLUEPRINT §6.3).
-   Solo hechos (BLUEPRINT §0, §7.1); nada en voz de Lina. */
+/* Pie en contraste: la planta 19 vista de noche (tools/hero/pie_plano.py), con
+   la acuarela del hero encendida en las celdas. Navegación, contacto y
+   créditos; solo hechos (BLUEPRINT §0, §7.1), nada en voz de Lina. */
+import { Image } from 'astro:assets';
+import piePlano from '../assets/pie-plano.webp';
+import { contacto } from '../data/contacto';
+
+const linkedinHref = encodeURI(contacto.linkedin);
 ---
 <footer class="colofon">
-  <p class="firma">Lina Paola Solórzano Prieto, arquitecta</p>
-  <p class="creditos">Preview privado · Hecho en <a href="https://univerlab.org">UniverLab</a></p>
+  <Image class="plano" src={piePlano} alt="" widths={[768, 1400, 2000]} sizes="100vw" loading="lazy" decoding="async" />
+  <div class="contenido">
+    <div class="marca">
+      <p class="titulo">Atmósferas</p>
+      <p class="sub">Portafolio-laboratorio · arquitectura en Bogotá</p>
+    </div>
+    <nav class="columna" aria-label="Secciones">
+      <p class="rotulo">Secciones</p>
+      <a href="/obra/san-bernardo">Obra</a>
+      <a href="/lab">Lab</a>
+      <a href="/sobre">Sobre</a>
+    </nav>
+    <div class="columna">
+      <p class="rotulo">Contacto</p>
+      {contacto.email && <a href={`mailto:${contacto.email}`}>Correo</a>}
+      <a href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/sobre#contacto">Más en Sobre</a>
+    </div>
+    <p class="creditos">Preview privado · Fondo: planta urbana 1/1500, lámina 19 · Hecho en <a href="https://univerlab.org">UniverLab</a></p>
+  </div>
 </footer>
 
 <style>
   .colofon {
+    position: relative;
+    overflow: hidden;
+    background: var(--tinta);
+    color: var(--papel);
+  }
+  .plano {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    object-fit: cover;
+    height: 16rem;
+    object-position: 60% 35%;
+    opacity: 0.8;
+    /* A band of the plan at the top that sinks into the ink before the text. */
+    mask-image: linear-gradient(180deg, #000 10%, transparent 78%);
+  }
+  .contenido {
+    position: relative;
     max-width: 72rem;
     margin: 0 auto;
-    padding: var(--espacio-6) var(--gutter) var(--espacio-4);
-    border-top: var(--plumilla-050) solid var(--tinta);
+    padding: 12rem var(--gutter) var(--espacio-4);
+    display: grid;
+    gap: var(--espacio-4);
   }
-  .firma {
-    margin: 0 0 var(--espacio-1);
+  .marca { display: grid; gap: var(--espacio-1); }
+  .titulo {
+    margin: 0;
     font-size: var(--tipo-5);
     line-height: 1.1;
     letter-spacing: -0.02em;
-    font-weight: 400;
-    max-width: var(--medida-linea);
   }
-  .creditos a { color: inherit; text-decoration-color: var(--tinta-3); }
-  .creditos {
+  .sub, .rotulo, .creditos {
     margin: 0;
     font-family: var(--mono);
     font-size: var(--tipo-1);
-    color: var(--tinta-2);
+    color: #cfc9bf;
+  }
+  .rotulo { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--tipo-0); }
+  .columna { display: grid; gap: 0.35rem; align-content: start; }
+  .columna a, .creditos a {
+    color: var(--papel);
+    text-decoration-color: color-mix(in srgb, var(--papel) 40%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .columna a { font-size: var(--tipo-3); width: fit-content; min-height: 32px; display: flex; align-items: center; }
+  .columna a:hover, .creditos a:hover { text-decoration-color: var(--acento); }
+  .creditos { padding-top: var(--espacio-3); border-top: var(--plumilla-025) solid color-mix(in srgb, var(--papel) 25%, transparent); }
+  @media (min-width: 768px) {
+    .contenido { grid-template-columns: 2fr 1fr 1fr; padding-top: 16rem; }
+    .plano { height: 21rem; }
+    .creditos { grid-column: 1 / -1; }
   }
 </style>
