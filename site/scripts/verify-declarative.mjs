@@ -9,6 +9,9 @@ const requiredFiles = [
   'lab/index.html',
   'lab/arquitectura-declarativa/index.html',
   'manual/index.html',
+  'manual/laminas/index.html',
+  'manual/arranque/index.html',
+  'manual/practicar/index.html',
   'sesiones/index.html',
   'sesiones/s01/index.html',
   'sesiones/s02/index.html',
@@ -38,19 +41,30 @@ const skill = readHtml('skills/sesion-declarada/index.html');
 const english = readHtml('en/lab/declarative-architecture/index.html');
 
 const sinCajetin = (page) => page.replace(/<nav class="titulo-dossier"[\s\S]*?<\/nav>/, '');
+const sinSubnav = (page) => page.replace(/<ol class="herramientas"[\s\S]*?<\/ol>/, '');
+const laminas = readHtml('manual/laminas/index.html');
+const arranque = readHtml('manual/arranque/index.html');
+const practicar = readHtml('manual/practicar/index.html');
 for (const [page, name] of [
-  [uno, '01'], [manual, '02'], [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'],
+  [uno, '01'], [manual, '02'], [laminas, '02/laminas'], [arranque, '02/arranque'], [practicar, '02/practicar'],
+  [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'],
   [cuatro, '04'], [skill, 'sesion-declarada'],
   [readHtml('skills/registro-grafico/index.html'), 'registro-grafico'],
   [readHtml('skills/corregir-sobre-el-dibujo/index.html'), 'corregir-sobre-el-dibujo'],
   [readHtml('skills/reparar-el-malentendido/index.html'), 'reparar-el-malentendido'], [english, 'en'],
 ]) {
-  const corrientes = (page.match(/aria-current="page"/g) ?? []).length;
+  // 1 celda actual del cajetín principal; las páginas 02 suman la subcelda de herramienta.
+  const corrientes = (sinSubnav(page).match(/aria-current="page"/g) ?? []).length;
   if (corrientes !== 1) throw new Error(`declarative: ${name} debe marcar una sola celda actual (${corrientes})`);
   if (!page.includes('aria-label="Partes del dossier"')) throw new Error(`declarative: ${name} sin cajetín`);
   for (const href of ['/lab/arquitectura-declarativa/', '/manual/', '/sesiones/', '/skills/']) {
     if (!page.includes(`href="${href}"`)) throw new Error(`declarative: ${name} sin enlace a ${href}`);
   }
+}
+for (const [page, name] of [[manual, '02'], [laminas, '02/laminas'], [arranque, '02/arranque'], [practicar, '02/practicar']]) {
+  const herramientas = (page.match(/<ol class="herramientas"[\s\S]*?<\/ol>/) ?? [''])[0].match(/aria-current="page"/g) ?? [];
+  if (herramientas.length !== 1) throw new Error(`declarative: ${name} debe marcar una sola herramienta actual (${herramientas.length})`);
+  if (!page.includes('aria-label="Herramientas de 02 Practicar"')) throw new Error(`declarative: ${name} sin subnav de herramientas`);
 }
 if (lab.includes('titulo-dossier')) throw new Error('declarative: /lab/ es índice y no lleva cajetín');
 
@@ -67,6 +81,10 @@ const assertions = [
   [uno, 'Contrastar las combinaciones de modelo, herramienta y', 'specific objective 4'],
   [uno, 'Sistematizar los hallazgos en un manual de lenguaje, un paquete de', 'specific objective 5'],
   [uno, 'Quedan fuera el cálculo estructural, la radicación ante curaduría y la comparación entre marcas.', 'scope line'],
+  [uno, 'aria-labelledby="practicar"', '02 tools section'],
+  [uno, 'href="/manual/arranque/"', '02 arranque tool link'],
+  [uno, 'href="/manual/practicar/"', '02 practicar tool link'],
+  [uno, 'href="/manual/laminas/"', '02 laminas link'],
   [uno, 'Línea de las cinco sesiones frente a los cinco momentos', 'timeline caption'],
   [uno, 'Tubo del registro de cada sesión', 'pipeline caption'],
   [uno, 'Cómo funciona el servicio', 'blueprint section'],
@@ -100,11 +118,11 @@ const assertions = [
   [uno, 'propuesta', 'failure state'],
   [uno, 'viewBox="0 0 1180 748"', 'blueprint viewBox'],
   [uno, '<svg', 'blueprint inline drawing'],
-  [manual, 'Índice de láminas', 'sheet index'],
-  [manual, 'aria-pressed', 'accessible overlay control'],
-  [manual, 'Calcar la propuesta', 'overlay action'],
-  [manual, 'Copiar ficha', 'template copy action'],
-  [manual, 'propuesta · por curar', 'proposal stamp'],
+  [laminas, 'Índice de láminas', 'sheet index'],
+  [laminas, 'aria-pressed', 'accessible overlay control'],
+  [laminas, 'Calcar la propuesta', 'overlay action'],
+  [laminas, 'Copiar ficha', 'template copy action'],
+  [laminas, 'propuesta · por curar', 'proposal stamp'],
   [english, 'in Spanish', 'English language note'],
   [english, '/lab/arquitectura-declarativa/', 'English research link'],
   [english, '/manual/', 'English manual link'],
@@ -147,7 +165,7 @@ for (const [html, expected, label] of assertions) {
   if (!html.includes(expected)) throw new Error(`declarative: missing ${label} (${expected})`);
 }
 
-const sinMovimientos = sinCajetin(uno);
+const sinMovimientos = sinCajetin(uno).replace(/<section aria-labelledby="practicar"[\s\S]*?<\/section>/, '');
 for (const href of ['href="/manual/"', 'href="/sesiones/"', 'href="/skills/"']) {
   if (sinMovimientos.includes(href)) throw new Error(`declarative: 01 mueve fuera del cajetín (${href})`);
 }
@@ -212,11 +230,14 @@ if (walkSrc(dist).some((f) => /blueprint.*\.pdf$/i.test(f))) {
   throw new Error('declarative: blueprint PDF must not be copied into dist');
 }
 for (const entrada of entradas) {
-  if (!manual.includes(entrada.titulo)) {
+  if (!laminas.includes(entrada.titulo)) {
     throw new Error(`declarative: missing manual entry ${entrada.numero} (${entrada.titulo})`);
   }
-  if (!manual.includes(`id="${entrada.slug}"`)) {
+  if (!laminas.includes(`id="${entrada.slug}"`)) {
     throw new Error(`declarative: missing sheet anchor #${entrada.slug}`);
+  }
+  if (!manual.includes(`id="${entrada.slug}"`)) {
+    throw new Error(`declarative: missing answer anchor #${entrada.slug} on landing`);
   }
 }
 console.log(`declarative: ${requiredFiles.length} routes and ${entradas.length} manual entries verified`);

@@ -22,6 +22,43 @@ mkdirSync(dirname(destino), { recursive: true });
 cpSync(origen, destino);
 console.log(`sync:declarar: ${origen} → ${destino}`);
 
+// Situaciones: copia verbatim de SITUACIONES desde declarar/manual/build.py
+// (lista literal JSON dentro del script Python) a situaciones.json.
+// El build solo consume la copia versionada.
+const buildPy = resolve(declararDir, 'manual', 'build.py');
+if (!existsSync(buildPy)) {
+  throw new Error(`sync:declarar: no se encontró ${buildPy}`);
+}
+const fuentePy = readFileSync(buildPy, 'utf8');
+const bloque = fuentePy.match(/SITUACIONES\s*=\s*(\[[\s\S]*?\n\])/);
+if (!bloque) {
+  throw new Error('sync:declarar: SITUACIONES no encontrado en declarar/manual/build.py');
+}
+// La lista Python trae coma final; el JSON no la admite.
+const situaciones = JSON.parse(bloque[1].replace(/,(\s*[}\]])/g, '$1'));
+const destinoSit = resolve(siteDir, 'src', 'data', 'declarar', 'situaciones.json');
+writeFileSync(destinoSit, `${JSON.stringify(situaciones, null, 2)}\n`, 'utf8');
+console.log(`sync:declarar: SITUACIONES (build.py) → ${destinoSit}`);
+
+// Validaciones: nada se inventa; si falta un dato, el sync falla.
+const SIT_IDS = situaciones.map((s) => s.id);
+const manual = JSON.parse(readFileSync(destino, 'utf8'));
+for (const e of manual) {
+  if (!SIT_IDS.includes(e.situacion)) {
+    throw new Error(`sync:declarar: entrada ${e.numero} con situacion desconocida (${e.situacion})`);
+  }
+  if (!e.pregunta || !e.pregunta.trim()) {
+    throw new Error(`sync:declarar: entrada ${e.numero} sin pregunta`);
+  }
+}
+for (const num of ['09', '10']) {
+  const plantilla = manual.find((e) => e.numero === num);
+  const mejor = plantilla.secciones.find((s) => s.titulo === 'Así se entiende mejor');
+  if (!mejor || !/<pre>/.test(mejor.html)) {
+    throw new Error(`sync:declarar: la plantilla ${num} no trae bloque copiable (<pre>) en "Así se entiende mejor"`);
+  }
+}
+
 // Skills: copia cada skills/<slug>/SKILL.md a src/content/skills/<slug>.md
 // con su frontmatter intacto más los campos calculados hasAssets y assetFiles.
 const skillsOrigen = resolve(declararDir, 'skills');

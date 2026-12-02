@@ -5,9 +5,18 @@ import { getCollection } from 'astro:content';
 import manual from '../data/declarar/manual.json';
 import { sesionesRegistradas, totalSesiones } from '../data/declarar/sesiones';
 
-interface Props { actual: '01' | '02' | '03' | '04'; }
+interface Props {
+  actual: '01' | '02' | '03' | '04';
+  herramientaActual?: 'manual' | 'arranque' | 'practicar' | 'laminas';
+}
 
-const { actual } = Astro.props;
+const { actual, herramientaActual } = Astro.props;
+const herramientas = [
+  { id: 'manual', nombre: '¿Qué digo cuando…?', href: '/manual/' },
+  { id: 'arranque', nombre: 'Componer el arranque', href: '/manual/arranque/' },
+  { id: 'practicar', nombre: 'Practicar la reformulación', href: '/manual/practicar/' },
+  { id: 'laminas', nombre: 'Láminas', href: '/manual/laminas/' },
+] as const;
 const skills = await getCollection('skills');
 const celdas = [
   { num: '01', nombre: 'Investigación', proposito: 'La pregunta, los objetivos y el servicio.', estado: 'en curso', href: '/lab/arquitectura-declarativa/' },
@@ -34,6 +43,15 @@ const celdas = [
       </li>
     ))}
   </ol>
+  {actual === '02' && (
+    <ol class="herramientas" aria-label="Herramientas de 02 Practicar">
+      {herramientas.map((h) => (
+        <li>
+          <a href={h.href} aria-current={h.id === herramientaActual ? 'page' : undefined}>{h.nombre}</a>
+        </li>
+      ))}
+    </ol>
+  )}
 </nav>
 
 <style>
@@ -42,14 +60,16 @@ const celdas = [
   }
   .cabecera {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--espacio-2);
+    gap: 0.25rem var(--espacio-2);
     padding: var(--espacio-1) var(--espacio-2);
     border-bottom: var(--plumilla-025) solid var(--tinta-3);
     font-family: var(--mono);
     font-size: var(--tipo-1);
     color: var(--tinta-2);
   }
+  .cabecera > * { min-width: 0; overflow-wrap: anywhere; }
   .cabecera .lab { color: var(--tinta); }
   .celdas {
     list-style: none;
@@ -96,4 +116,18 @@ const celdas = [
     text-underline-offset: 0.2em;
   }
   .celda:focus-visible { outline: 2px solid var(--acento); outline-offset: -3px; }
+  .herramientas {
+    list-style: none;
+    margin: 0;
+    padding: var(--espacio-1) var(--espacio-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    border-top: var(--plumilla-025) solid var(--tinta-3);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+  }
+  .herramientas li { min-width: 0; }
+  .herramientas a { color: var(--tinta-2); overflow-wrap: anywhere; }
+  .herramientas a[aria-current="page"] { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: var(--plumilla-025); text-underline-offset: 0.2em; }
 </style>

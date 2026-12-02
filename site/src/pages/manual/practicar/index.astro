@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TituloDossier from '../../../components/TituloDossier.astro';
+import '../../../styles/manual-arquitectura.css';
+import { entradasConCita, seccion } from '../../../lib/manual';
+
+const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const tarjetas = entradasConCita();
+---
+<Base title="Practicar la reformulación · Manual de arquitectura declarativa" description="Entrena tu frase: lee lo dicho, escribe tu versión y revela la propuesta con su porqué. Nada se envía a ningún servidor.">
+  <div class="manual dossier">
+    <TituloDossier actual="02" herramientaActual="practicar" />
+    <header>
+      <p class="kicker">Lab · Dossier · 02 Practicar · Entrenador</p>
+      <h1>Practicar la reformulación</h1>
+      <p class="lead">Lee lo dicho, escribe tu versión y revela la propuesta. Una tarjeta a la vez; tus intentos no salen de tu navegador.</p>
+    </header>
+
+    <p class="controles-practica">
+      <button type="button" class="calco-btn" id="modo-una" aria-pressed="true">Mostrando 1 de {tarjetas.length} · ver todas</button>
+    </p>
+
+    {tarjetas.map((e, i) => {
+      const dicho = seccion(e, 'Así se dijo')!;
+      const mejor = seccion(e, 'Así se entiende mejor');
+      const porque = seccion(e, 'Por qué');
+      const anterior = tarjetas[i - 1];
+      const siguiente = tarjetas[i + 1];
+      return (
+        <article class="practica" id={e.slug} aria-labelledby={`${e.slug}-t`}>
+          <p class="practica-cuenta">Tarjeta {i + 1} de {tarjetas.length} · Lámina {e.numero}</p>
+          <h2 id={`${e.slug}-t`}>{e.titulo}</h2>
+          <section class="seccion" aria-label="Así se dijo, palabras de Lina">
+            <h3>Así se dijo <span class="etiqueta">· palabras de Lina</span></h3>
+            <div set:html={dicho.html} />
+          </section>
+          <div class="campo">
+            <label for={`intento-${e.slug}`}>Tu versión</label>
+            <textarea id={`intento-${e.slug}`} rows="4" placeholder="Escribe aquí cómo lo dirías mejor…"></textarea>
+          </div>
+          {(mejor || porque) && (
+            <details class="revelado">
+              <summary>Revelar la propuesta y el porqué</summary>
+              {mejor && (
+                <section class="seccion" aria-label="Así se entiende mejor, propuesta">
+                  <h3>Así se entiende mejor <span class="etiqueta">· propuesta</span></h3>
+                  <div set:html={mejor.html} />
+                </section>
+              )}
+              {porque && (
+                <section class="seccion" aria-label="Por qué">
+                  <h3>Por qué</h3>
+                  <div set:html={porque.html} />
+                </section>
+              )}
+              <p class="ver-lamina"><a href={`/manual/laminas/#${e.slug}`}>Ver lámina {e.numero} completa →</a></p>
+            </details>
+          )}
+          <nav class="practica-nav" aria-label={`Moverse desde la tarjeta ${i + 1}`}>
+            {anterior
+              ? <a href={`#${anterior.slug}`}>← Anterior: {anterior.titulo}</a>
+              : <span aria-hidden="true"></span>}
+            {siguiente
+              ? <a href={`#${siguiente.slug}`}>Siguiente: {siguiente.titulo} →</a>
+              : <a href="/manual/laminas/">Terminar: ir a las láminas →</a>}
+          </nav>
+        </article>
+      );
+    })}
+
+    <p class="nota-construccion">{NOTA}</p>
+  </div>
+</Base>
+
+<script>
+const btn = document.querySelector('#modo-una');
+const tarjetas = [...document.querySelectorAll('.practica')];
+let una = true;
+const hash = location.hash.slice(1);
+let actual = Math.max(0, tarjetas.findIndex((t) => t.id === hash));
+const mostrar = () => {
+  tarjetas.forEach((t, i) => { t.hidden = una && i !== actual; });
+  btn.setAttribute('aria-pressed', String(una));
+  btn.textContent = una ? `Mostrando ${actual + 1} de ${tarjetas.length} · ver todas` : 'Practicar de una en una';
+};
+mostrar();
+btn.addEventListener('click', () => {
+  if (!una) {
+    const visible = tarjetas.findIndex((t) => {
+      const r = t.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0;
+    });
+    actual = visible === -1 ? 0 : visible;
+  }
+  una = !una;
+  mostrar();
+  if (una) tarjetas[actual].querySelector('textarea').focus({ preventScroll: true });
+});
+document.querySelectorAll('.practica-nav a[href^="#"]').forEach((a) => a.addEventListener('click', () => {
+  if (!una) return;
+  const idx = tarjetas.findIndex((t) => `#${t.id}` === a.getAttribute('href'));
+  if (idx !== -1) { actual = idx; mostrar(); }
+}));
+</script>
