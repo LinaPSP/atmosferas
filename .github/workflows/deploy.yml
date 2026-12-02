@@ -100,23 +100,25 @@ jobs:
           command: pages deploy dist --project-name=${{ env.PAGES_PROJECT }} --branch main
 
       # Against the deployment's own *.pages.dev URL: it serves exactly what
-      # was uploaded. The preview must stay out of search engines.
-      - name: Verify the preview is not indexable
+      # was uploaded. Cloudflare marks *.pages.dev deployment URLs noindex by
+      # itself, so this checks that the site answers and robots.txt is open.
+      - name: Verify the site answers and robots.txt is open
         env:
           DEPLOYMENT_URL: ${{ steps.pages.outputs.deployment-url }}
         run: |
           base="${DEPLOYMENT_URL%/}"
           for attempt in $(seq 1 10); do
-            headers=$(curl -sS -D - -o /dev/null "$base/" || true)
-            if echo "$headers" | grep -qi '^x-robots-tag: noindex'; then
-              echo "ok: $base/ sends X-Robots-Tag: noindex"
-              curl -sS "$base/robots.txt" | grep -q '^Disallow: /' && echo "ok: robots.txt disallows /" && exit 0
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$base/" || true)
+            if [ "$code" = "200" ]; then
+              if curl -sS "$base/robots.txt" | grep -q '^Disallow: /[[:space:]]*$'; then
+                echo "::error::robots.txt still disallows the whole site"; exit 1
+              fi
+              echo "ok: $base/ answers 200 and robots.txt is open"; exit 0
             fi
-            echo "attempt $attempt: waiting for $base"
+            echo "attempt $attempt: waiting for $base ($code)"
             sleep 15
           done
-          echo "::error::$base is missing X-Robots-Tag: noindex or robots.txt Disallow"
-          echo "$headers"
+          echo "::error::$base did not answer 200"
           exit 1
 
   tag:

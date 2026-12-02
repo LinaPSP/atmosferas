@@ -1,6 +1,6 @@
 # Atmósferas
 
-Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta. Hoy es un **preview privado**: no se indexa y no tiene dominio propio.
+Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta. Es público e indexable; el dominio propio llega con el despliegue.
 
 - `BLUEPRINT.md`: contexto, reglas y fases del proyecto. Léelo antes de tocar nada.
 - `site/`: sitio Astro estático.
@@ -14,7 +14,7 @@ Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta. Hoy es un **
 cd site
 npm install
 npm run dev      # http://localhost:4321
-npm run build && npm test   # build + verificación de noindex
+npm run build && npm test   # build + verificación de que el sitio es indexable
 ```
 
 ## Publicar
