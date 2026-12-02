@@ -3,10 +3,26 @@ import Base from '../layouts/Base.astro';
 import Lamina from '../components/Lamina.astro';
 import { Image } from 'astro:assets';
 import heroPlanta from '../assets/laminas/19-acuarela.webp';
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Lina Paola Solórzano Prieto',
+  jobTitle: 'Arquitecta',
+  url: 'https://atmosferas.xyz/',
+  sameAs: ['https://github.com/LinaPSP'],
+};
+const sitio = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Atmósferas',
+  url: 'https://atmosferas.xyz/',
+  inLanguage: 'es-CO',
+};
 ---
 <Base
   title="Atmósferas · Lina Paola Solórzano Prieto"
   description="Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta."
+  jsonLd={[persona, sitio]}
 >
   <section class="hero">
     <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Fuente: portafolio de planos, lámina 19" herramienta="Acuarela procedural">
@@ -29,12 +45,12 @@ import heroPlanta from '../assets/laminas/19-acuarela.webp';
     <a class="entrada" href="/obra/san-bernardo">
       <span class="num">01 · Obra</span>
       <span class="titulo">Revitalización San Bernardo</span>
-      <span class="nota">Nueve figuras, de la norma al espacio</span>
+      <span class="nota">Nueve figuras. De la norma al espacio.</span>
     </a>
     <a class="entrada" href="/lab">
       <span class="num">02 · Lab</span>
       <span class="titulo">Diseño y creación con IA</span>
-      <span class="nota">Una línea de investigación: arquitectura declarativa</span>
+      <span class="nota">Una línea de investigación. Arquitectura declarativa.</span>
     </a>
     <a class="entrada" href="/sobre">
       <span class="num">03 · Sobre</span>

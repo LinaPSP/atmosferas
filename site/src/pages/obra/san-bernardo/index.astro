@@ -9,10 +9,27 @@ import { secciones, cifras, paneles } from '../../../data/san-bernardo/galeria';
 const ancha = '(max-width: 768px) 100vw, 72rem';
 const SUBTITULO =
   'Propuesta de mejoramiento integral del hábitat, en territorios de profunda violencia, desplazamiento y zonas en conflicto';
+const obra = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: 'Renovación San Bernardo',
+  url: 'https://atmosferas.xyz/obra/san-bernardo/',
+  inLanguage: 'es-CO',
+  description:
+    'Renovación San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller.',
+  author: {
+    '@type': 'Person',
+    name: 'Lina Paola Solórzano Prieto',
+    jobTitle: 'Arquitecta',
+    url: 'https://atmosferas.xyz/',
+  },
+};
 ---
 <Base
   title="Renovación San Bernardo · Obra · Atmósferas"
   description="Renovación San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller."
+  ogImage="obra"
+  jsonLd={[obra]}
 >
   <div class="pagina">
     <header class="cabeza">

@@ -31,10 +31,23 @@ if (contacto.linkedin) {
       <h1>Lina Paola Solórzano Prieto</h1>
       <p>Arquitecta.</p>
       <p>
-        Esta investigación es su proyecto de grado de la Especialización en
-        diseño y creación con IA (Colombia). <a href="/lab/">Ver el lab</a>.
+        El lab reúne las preguntas abiertas de su investigación declarativa
+        con IA. <a href="/lab/">Ver el lab</a>.
       </p>
     </header>
+
+    <section class="presentacion">
+      <p>
+        Lina Paola Solórzano Prieto es arquitecta. Su proyecto de grado en la
+        Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
+        un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
+        resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
+        Hoy investiga la arquitectura declarativa asistida por IA, una práctica en
+        la que la arquitecta declara intenciones en lenguaje natural y un agente
+        las traduce en código y geometría, manteniendo el juicio de diseño del
+        lado humano.
+      </p>
+    </section>
 
     {contacto.postura && (
       <section>
@@ -56,6 +69,51 @@ if (contacto.linkedin) {
         </ul>
       </section>
     )}
+
+    <section class="lecturas">
+      <h2>Lecturas</h2>
+      <ul class="lecturas-lista">
+        <li>
+          <span class="titulo"><em>La arquitectura de la felicidad</em></span>
+          <span class="detalle">Alain de Botton · 2006</span>
+          <p>
+            Los edificios no son neutrales: hablan de las cualidades y de la vida
+            que quienes los habitan esperan alcanzar. La arquitectura puede
+            enunciar —o contradecir— la clase de vida que se desea vivir.
+          </p>
+        </li>
+      </ul>
+      <h3>En su investigación</h3>
+      <ul class="lecturas-lista">
+        <li>
+          <span class="titulo">Understanding Design Rationale and Intent through Natural Language Processing analysis: A search for Consensus</span>
+          <span class="detalle">Simon Wyke y Søren Munch Lindhard · 2025 · <a href="https://doi.org/10.36680/j.itcon.2025.026" target="_blank" rel="noopener">doi.org</a></span>
+          <p>
+            Examina cómo el procesamiento de lenguaje natural puede capturar la
+            intención de diseño y el razonamiento que la sostiene, base de
+            cualquier sistema que traduzca lenguaje a geometría.
+          </p>
+        </li>
+        <li>
+          <span class="titulo">Design rationale documentation and exchange in the Danish AEC industry</span>
+          <span class="detalle">Simon Wyke, Rasmus Lund Jensen y Kjeld Svidt · 2021 · <a href="https://eres.scix.net/pdfs/w78-2021-paper-055.pdf" target="_blank" rel="noopener">eres.scix.net</a></span>
+          <p>
+            Estudia cómo los profesionales documentan e intercambian el
+            razonamiento detrás de cada decisión de diseño, señalando la brecha
+            entre la intención y su registro formal.
+          </p>
+        </li>
+        <li>
+          <span class="titulo">RIBA Artificial Intelligence Report 2025</span>
+          <span class="detalle">Royal Institute of British Architects · 2025 · <a href="https://www.riba.org/work/insights-and-resources/ai-report/riba-ai-report-2025/" target="_blank" rel="noopener">riba.org</a></span>
+          <p>
+            Panorama de la adopción de la IA en la práctica arquitectónica
+            británica: documenta qué herramientas entran en flujos de trabajo
+            reales y qué decisiones retienen los arquitectos.
+          </p>
+        </li>
+      </ul>
+    </section>
 
     {(contacto.foto || canales.length > 0) && (
       <section id="contacto" class="contacto">
@@ -100,6 +158,13 @@ if (contacto.linkedin) {
   .cv li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
   .cv .titulo { font-size: var(--tipo-3); }
   .cv .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .presentacion p { margin: 0; }
+  .lecturas h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
+  .lecturas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
+  .lecturas-lista li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
+  .lecturas-lista .titulo { font-size: var(--tipo-3); }
+  .lecturas-lista .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .lecturas-lista p { margin: 0; }
   .contacto {
     scroll-margin-top: var(--espacio-4);
     padding: var(--espacio-3);

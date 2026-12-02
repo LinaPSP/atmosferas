@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Página no encontrada · Atmósferas"
+  description="Esta página no existe en atmosferas.xyz: revisa la dirección o vuelve al inicio, a la obra o al lab."
+  canonicalPath="/404.html"
+>
+  <div class="pagina">
+    <p class="kicker">Error 404</p>
+    <h1>Esta página no existe.</h1>
+    <p>La dirección cambió o nunca existió. Nada se perdió: la obra y el lab siguen en su sitio.</p>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/obra/san-bernardo">Obra · Revitalización San Bernardo</a></li>
+      <li><a href="/lab">Lab</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-5) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-3); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { margin: 0; font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  p { margin: 0; max-width: 38rem; line-height: 1.6; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+  a { color: var(--tinta); text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+</style>
