@@ -74,7 +74,7 @@ const assertions = [
   [s01, 'Eres mi codibujante arquitectónico', 'S01 opening prompt'],
   [s01, 'Recapitula esta conversación para verificarla', 'S01 recap prompt'],
   [s01, 'Según el recap del modelo', 'S01 neutral account'],
-  [s01, 'Láminas retenidas', 'S01 held-back notice'],
+  [s01, 'S01-1', 'S01 produced sheet'],
   [s01, 'Copiar', 'S01 copy control'],
   [s01, 'aria-live', 'S01 copy status'],
   [s02, 'Claude Opus 5.5', 'S02 model'],
@@ -126,9 +126,8 @@ for (const [html, name] of [[lab, 'lab'], [spanish, 'research'], [sesiones, 'ind
     if (html.includes(token)) throw new Error(`declarative: ${name} references forbidden material (${token})`);
   }
 }
-// S01 publishes no sheet image and no session asset reference (the footer
-// colophon image appears on every page and is not a sheet).
-for (const stem of ['s01-p', 's02-p', 's03-p', '_astro/s0']) {
+// S01 shows only its own sheet, never another session's.
+for (const stem of ['s02-p', 's03-p']) {
   if (s01.includes(stem)) throw new Error(`declarative: S01 must not reference session sheets (${stem})`);
 }
 // Session assets: one WebP per sheet page for S02/S03, no PDFs in the site,
@@ -141,7 +140,6 @@ for (const [files, tag] of [[s02Files, 's02'], [s03Files, 's03']]) {
     throw new Error(`declarative: expected one WebP in sesiones/${tag}, found: ${files.join(', ')}`);
   }
 }
-if (existsSync(join(sesionesDir, 's01'))) throw new Error('declarative: sesiones/s01 assets must not exist');
 const walkSrc = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walkSrc(join(dir, e.name)) : [join(dir, e.name)],
