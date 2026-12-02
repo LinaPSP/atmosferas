@@ -43,7 +43,7 @@ const { capas, activa = 0 } = Astro.props;
             alt={capa.alt}
             widths={[375, 768, 1200, 2400]}
             sizes="(max-width: 768px) 100vw, 72rem"
-            loading={i === activa ? 'eager' : 'lazy'}
+            loading="lazy"
             decoding="async"
           />
         )}
