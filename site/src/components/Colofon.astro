@@ -6,7 +6,14 @@ import { Image } from 'astro:assets';
 import piePlano from '../assets/pie-plano.webp';
 import { contacto } from '../data/contacto';
 
-const linkedinHref = encodeURI(contacto.linkedin);
+const canales: { etiqueta: string; href: string }[] = [];
+if (contacto.email) {
+  canales.push({ etiqueta: 'Correo', href: `mailto:${contacto.email}` });
+}
+if (contacto.linkedin) {
+  // La URL de LinkedIn lleva `ó`: se percent-encodea para un href válido.
+  canales.push({ etiqueta: 'LinkedIn', href: encodeURI(contacto.linkedin) });
+}
 ---
 <footer class="colofon">
   <Image class="plano" src={piePlano} alt="" widths={[768, 1400, 2000]} sizes="100vw" loading="lazy" decoding="async" />
@@ -21,12 +28,16 @@ const linkedinHref = encodeURI(contacto.linkedin);
       <a href="/lab">Lab</a>
       <a href="/sobre">Sobre</a>
     </nav>
-    <div class="columna">
-      <p class="rotulo">Contacto</p>
-      {contacto.email && <a href={`mailto:${contacto.email}`}>Correo</a>}
-      <a href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
-      <a href="/sobre#contacto">Más en Sobre</a>
-    </div>
+    {canales.length > 0 && (
+      <div class="columna">
+        <p class="rotulo">Contacto</p>
+        {canales.map((canal) => (
+          canal.etiqueta === 'Correo'
+            ? <a href={canal.href}>{canal.etiqueta}</a>
+            : <a href={canal.href} target="_blank" rel="noopener">{canal.etiqueta}</a>
+        ))}
+      </div>
+    )}
     <p class="creditos">Fondo: planta urbana 1/1500, lámina 19 · Hecho en <a href="https://univerlab.org">UniverLab</a></p>
   </div>
 </footer>

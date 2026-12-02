@@ -2,3 +2,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# El host pages.dev queda fuera de los buscadores; cualquier dominio propio
+# sigue indexable porque esta regla solo aplica a ese host.
+https://atmosferas.pages.dev/*
+  X-Robots-Tag: noindex

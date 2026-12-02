@@ -1,32 +1,32 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import HuecoLina from '../../../components/HuecoLina.astro';
 ---
-<Base title="Arquitectura declarativa asistida por IA · Lab" description="Investigación: de dibujar a declarar. Sesiones registradas y manual de lenguaje como juego de láminas.">
+<Base title="Arquitectura declarativa asistida por IA · Lab" description="Diseño de la investigación: de dibujar a declarar. El trabajo de campo está por hacerse.">
   <div class="pagina">
-    <p class="kicker">Lab · Investigación en curso</p>
+    <p class="kicker">Lab · Diseño de la investigación</p>
     <h1>Arquitectura declarativa asistida por IA</h1>
     <p class="subtitulo">de dibujar a declarar</p>
 
-    <HuecoLina pregunta="¿Cuál es la pregunta de esta investigación? Preséntala aquí con tus palabras." />
-
-    <section aria-labelledby="sesiones">
-      <h2 id="sesiones">Sesiones registradas</h2>
-      <ul class="sesiones">
-        <li><span class="codigo">S01</span> Gemini web · exhaustiva</li>
-        <li><span class="codigo">S02</span> Claude web · exhaustiva</li>
-        <li><span class="codigo">S03</span> Gemini web · progresiva · una bóveda de crucería</li>
-        <li><span class="codigo">S04</span> Claude web · progresiva</li>
-        <li><span class="codigo">S05</span> un agente de terminal</li>
-      </ul>
+    <section aria-labelledby="pregunta">
+      <h2 id="pregunta">La pregunta</h2>
+      <blockquote>
+        ¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de
+        comenzar por el dibujo y comienza por declarar intenciones que un
+        agente de IA traduce a código y geometría?
+      </blockquote>
+      <p>
+        Este documento presenta el diseño de la investigación. El trabajo de
+        campo está por hacerse y aquí no se adelantan resultados. Los
+        objetivos y el alcance están en <a href="/lab/">el lab</a>.
+      </p>
     </section>
 
     <section aria-labelledby="manual">
       <h2 id="manual">El manual</h2>
       <p>
-        Lecciones sobre cómo formular una declaración para que un modelo de IA
-        reconstruya el diseño, cada una construida desde un momento registrado
-        de sesión. Se lee como un juego de láminas de dibujo, en español.
+        Manual de lenguaje en español: lecciones sobre cómo formular una
+        declaración para que un modelo de IA reconstruya el diseño. Se lee
+        como un juego de láminas de dibujo.
       </p>
       <p><a class="cta" href="/lab/arquitectura-declarativa/manual/">Leer el manual de lenguaje</a></p>
     </section>
@@ -34,8 +34,8 @@ import HuecoLina from '../../../components/HuecoLina.astro';
     <section aria-labelledby="skills">
       <h2 id="skills">El paquete de skills</h2>
       <p>
-        Skills que preparan a un agente para sesiones donde una arquitecta declara
-        su diseño por voz y texto. Cada skill responde a un momento registrado de sesión.
+        <i lang="en">Skills</i> que preparan a un agente para sesiones donde una
+        arquitecta declara su diseño por voz y texto.
       </p>
       <p><a class="cta" href="/lab/arquitectura-declarativa/skills/">Ver el catálogo de skills</a></p>
     </section>
@@ -49,8 +49,8 @@ import HuecoLina from '../../../components/HuecoLina.astro';
   .subtitulo { font-size: var(--tipo-4); color: var(--tinta-2); margin: 0; }
   h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
   section { display: grid; gap: var(--espacio-2); align-content: start; }
-  .sesiones { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-1); }
-  .sesiones li { border-top: var(--plumilla-025) solid var(--tinta-3); padding: var(--espacio-1) 0; }
-  .codigo { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta); margin-right: 0.75rem; }
+  blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }
+  p { margin: 0; }
   .cta { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
 </style>

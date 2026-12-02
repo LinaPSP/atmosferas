@@ -1,82 +1,105 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import HuecoLina from '../../components/HuecoLina.astro';
 import { contacto } from '../../data/contacto';
 
-// La URL de LinkedIn lleva `ó`: se conserva tal cual en el data file y se
-// percent-encodea aquí para que el href sea una URL válida.
-const linkedinHref = encodeURI(contacto.linkedin);
-const whatsappHref = contacto.whatsapp
-  ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
-  : null;
+interface Canal {
+  etiqueta: string;
+  href: string;
+  externo?: boolean;
+}
+
+const canales: Canal[] = [];
+if (contacto.whatsapp) {
+  canales.push({
+    etiqueta: 'WhatsApp',
+    href: `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`,
+    externo: true,
+  });
+}
+if (contacto.email) {
+  canales.push({ etiqueta: contacto.email, href: `mailto:${contacto.email}` });
+}
+if (contacto.linkedin) {
+  // La URL de LinkedIn lleva `ó`: se percent-encodea para un href válido.
+  canales.push({ etiqueta: 'LinkedIn', href: encodeURI(contacto.linkedin), externo: true });
+}
 ---
-<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta, y cómo contactarla.">
+<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta.">
   <div class="pagina">
     <header class="cabeza">
       <h1>Lina Paola Solórzano Prieto</h1>
-      <p data-borrador>Arquitectura; especialización en curso en la Universidad Jorge Tadeo Lozano.</p>
+      <p>Arquitecta.</p>
+      <p>
+        Esta investigación es su proyecto de grado de la Especialización en
+        diseño y creación con IA (Colombia). <a href="/lab/">Ver el lab</a>.
+      </p>
     </header>
 
-    <section data-borrador>
-      <h2>Postura</h2>
-      <HuecoLina pregunta="¿Cuál es tu postura profesional en una línea? La firma ya está escrita; falta la frase que la sostiene." />
-    </section>
+    {contacto.postura && (
+      <section>
+        <h2>Postura</h2>
+        <p>{contacto.postura}</p>
+      </section>
+    )}
 
-    <section data-borrador>
-      <h2>CV</h2>
-      <HuecoLina pregunta="¿Qué entra en tu CV? Trayectoria, obras, premios y fechas: nada de esto se publica sin tu versión." />
-    </section>
+    {contacto.cv && contacto.cv.length > 0 && (
+      <section>
+        <h2>CV</h2>
+        <ul class="cv">
+          {contacto.cv.map((entrada) => (
+            <li>
+              <span class="titulo">{entrada.titulo}</span>
+              <span class="detalle">{entrada.detalle}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
-    <section id="contacto" class="contacto">
-      <h2>Contacto</h2>
-      <div class="ficha">
-        {
-          contacto.foto ? (
+    {(contacto.foto || canales.length > 0) && (
+      <section id="contacto" class="contacto">
+        <h2>Contacto</h2>
+        <div class="ficha">
+          {contacto.foto && (
             <Image
               src={contacto.foto}
               alt="Lina Paola Solórzano Prieto"
               widths={[320, 640]}
               sizes="(max-width: 480px) calc(100vw - 32px), 320px"
             />
-          ) : (
-            <HuecoLina pregunta="¿Qué foto quieres usar?" />
-          )
-        }
-        <ul class="canales">
-          <li>
-            {
-              whatsappHref ? (
-                <a class="boton" href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
-              ) : (
-                <HuecoLina pregunta="¿Qué número de WhatsApp quieres publicar?" />
-              )
-            }
-          </li>
-          <li>
-            {
-              contacto.email ? (
-                <a class="enlace" href={`mailto:${contacto.email}`}>{contacto.email}</a>
-              ) : (
-                <HuecoLina pregunta="¿Qué correo de contacto quieres publicar?" />
-              )
-            }
-          </li>
-          <li>
-            <a class="enlace" href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
-          </li>
-        </ul>
-      </div>
-    </section>
+          )}
+          {canales.length > 0 && (
+            <ul class="canales">
+              {canales.map((canal) => (
+                <li>
+                  {canal.externo ? (
+                    <a class="enlace" href={canal.href} target="_blank" rel="noopener">{canal.etiqueta}</a>
+                  ) : (
+                    <a class="enlace" href={canal.href}>{canal.etiqueta}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    )}
   </div>
 </Base>
 
 <style>
   .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
   .cabeza { display: grid; gap: var(--espacio-2); }
+  .cabeza p { margin: 0; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
   section { display: grid; gap: var(--espacio-2); }
+  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+  .cv { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
+  .cv li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
+  .cv .titulo { font-size: var(--tipo-3); }
+  .cv .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
   .contacto {
     scroll-margin-top: var(--espacio-4);
     padding: var(--espacio-3);
@@ -91,22 +114,6 @@ const whatsappHref = contacto.whatsapp
     display: grid;
     gap: var(--espacio-2);
   }
-  /* Acción principal: botón sólido en el único acento (BLUEPRINT §6.4).
-     Sin gradiente de marca ni sombra. Blanco sobre --acento ≈ 4,6:1 (AA). */
-  .boton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 44px;
-    padding: 0.75rem 1rem;
-    background: var(--acento);
-    color: #fff;
-    font-family: var(--mono);
-    font-size: var(--tipo-3);
-    text-decoration: none;
-  }
-  .boton:hover { text-decoration: underline; }
   .enlace {
     font-family: var(--mono);
     font-size: var(--tipo-3);

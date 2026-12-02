@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import HuecoLina from '../../components/HuecoLina.astro';
 import { getCollection } from 'astro:content';
 
 const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
@@ -11,52 +10,79 @@ entradas.sort((a, b) => {
   return b.data.fecha.getTime() - a.data.fecha.getTime();
 });
 ---
-<Base title="Lab · Atmósferas" description="Laboratorio: principio, pregunta abierta y bitácora de experimentos.">
+<Base title="Lab · Atmósferas" description="Laboratorio: pregunta de investigación, objetivos, dos capas de declaración y bitácora.">
   <div class="pagina">
     <h1>La restricción también es materia de diseño.</h1>
 
-    <section>
-      <h2>La pregunta</h2>
-      <HuecoLina pregunta="¿Qué quieres averiguar en la especialización? Escribe aquí, en tus palabras, la pregunta que quieres perseguir." />
+    <section aria-labelledby="pregunta">
+      <h2 id="pregunta">La pregunta</h2>
+      <p class="fuente">Pregunta de investigación del proyecto de grado:</p>
+      <blockquote>
+        ¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de
+        comenzar por el dibujo y comienza por declarar intenciones que un
+        agente de IA traduce a código y geometría?
+      </blockquote>
     </section>
 
-    <section>
-      <h2>Las dos capas</h2>
+    <section aria-labelledby="objetivos">
+      <h2 id="objetivos">Objetivos</h2>
+      <p class="fuente">Objetivo general del proyecto de grado:</p>
+      <p>
+        Formular una metodología de diseño arquitectónico declarativo asistido
+        por agentes de IA, a partir del análisis autoetnográfico de la propia
+        práctica, que traduzca la intención espacial a código y conserve el
+        juicio de la arquitecta.
+      </p>
+      <p class="fuente">Objetivos específicos:</p>
+      <ol>
+        <li>Caracterizar la necesidad, el contexto y el usuario del diseño declarativo asistido.</li>
+        <li>Analizar los referentes de modelos, arneses, <i lang="en">skills</i>, conectores y control de versiones aplicables al diseño arquitectónico.</li>
+        <li>Experimentar el paso de la intención al código y a la geometría 3D, registrando cada intento.</li>
+        <li>Contrastar las combinaciones de modelo, herramienta y <i lang="en">skill</i> frente a lo declarado.</li>
+        <li>Sistematizar los hallazgos en un manual de lenguaje, un paquete de <i lang="en">skills</i> y una metodología.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="capas">
+      <h2 id="capas">Las dos capas</h2>
+      <p>
+        Arquitectura declarativa es la práctica de redactar primero lo que un
+        espacio debe cumplir, en palabras que la arquitecta puede revisar y que
+        un agente puede traducir, y de derivar de allí el código y la
+        geometría, que luego se contrastan con lo declarado.
+      </p>
       <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de las dos capas de declaración">
       <table>
         <caption>Dos capas de declaración: intención y geometría</caption>
         <thead>
-          <tr><th scope="col">Capa</th><th scope="col">Quién declara</th><th scope="col">Lenguaje</th><th scope="col">Naturaleza</th></tr>
+          <tr><th scope="col">Capa</th><th scope="col">Quién declara</th><th scope="col">Lenguaje</th><th scope="col">Qué deja</th></tr>
         </thead>
         <tbody>
-          <tr><td>1. Intención</td><td>La arquitecta</td><td>Natural, con argot arquitectónico</td><td>Ambigua</td></tr>
-          <tr><td>2. Geometría</td><td>El agente</td><td>Python → CAD</td><td>Determinista</td></tr>
+          <tr><td>1. Intención</td><td>La arquitecta</td><td>Palabras que la arquitecta puede revisar</td><td>Lo que el espacio debe cumplir</td></tr>
+          <tr><td>2. Geometría</td><td>El agente</td><td>Código</td><td>Geometría que se contrasta con lo declarado</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
-    <section>
-      <h2>Preguntas abiertas</h2>
-      <ol>
-        <li>¿Un agente de IA reduce el costo de entrada del paradigma declarativo, o solo lo desplaza?</li>
-        <li>¿Qué palabras del oficio entiende el agente como lo haría un arquitecto y cuáles malinterpreta? (ej. "prototipo")</li>
-        <li>¿Cómo se le comunica a un agente la fase de diseño y su nivel de fidelidad?</li>
-        <li>¿Puede un patrón arquitectónico escribirse como una instrucción para un agente? (Alexander, <cite>A Pattern Language</cite>)</li>
-        <li>¿Cómo se mide la fricción de diseñar declarando? (tiempo, iteraciones, NASA-TLX, SUS, percepción)</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Arquitectura declarativa</h2>
+    <section aria-labelledby="alcance">
+      <h2 id="alcance">Qué queda fuera</h2>
       <p>
-        Investigación en curso — <a href="/lab/arquitectura-declarativa/">de dibujar a declarar</a>:
-        sesiones registradas y manual de lenguaje como juego de láminas.
+        Quedan fuera el cálculo estructural, la radicación ante curaduría y la
+        comparación entre marcas.
       </p>
     </section>
 
-    <section>
-      <h2>Bitácora</h2>
+    <section aria-labelledby="declarativa">
+      <h2 id="declarativa">Arquitectura declarativa</h2>
+      <p>
+        Diseño de la investigación — <a href="/lab/arquitectura-declarativa/">de dibujar a declarar</a>:
+        el trabajo de campo está por hacerse y aquí no se adelantan resultados.
+      </p>
+    </section>
+
+    <section aria-labelledby="bitacora">
+      <h2 id="bitacora">Bitácora</h2>
       <ul class="bitacora">
         {entradas.map((e) => (
           <li>
@@ -75,6 +101,9 @@ entradas.sort((a, b) => {
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
   section { display: grid; gap: var(--espacio-2); align-content: start; }
+  .fuente { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }
+  p { margin: 0; }
   /* La tabla tiene un ancho mínimo de contenido (~430px) que no cabe a 375px:
      se desplaza dentro de su contenedor, sin scroll horizontal de página (§7.3).
      tabindex + role="region" para que el teclado pueda desplazarla. */
