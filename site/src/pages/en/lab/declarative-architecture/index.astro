@@ -1,0 +1,27 @@
+---
+import Base from '../../../../layouts/Base.astro';
+---
+<Base lang="en" title="Declarative architecture · Lab" description="Ongoing research on declaring designs to AI models; the language manual is in Spanish.">
+  <div class="pagina">
+    <p class="kicker">Lab · Ongoing research</p>
+    <h1>Declarative architecture assisted by AI</h1>
+    <p>From drawing to declaring: how an architect phrases a declaration so an AI model rebuilds the design.</p>
+    <p>
+      The working material is a language manual built from recorded sessions.
+      The manual is in Spanish and reads as a set of drawing sheets, each
+      lesson with its session evidence.
+    </p>
+    <ul>
+      <li><a href="/lab/arquitectura-declarativa/">Research entry page (in Spanish)</a></li>
+      <li><a href="/lab/arquitectura-declarativa/manual/">Language manual (in Spanish)</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-3); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-1); }
+  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+</style>

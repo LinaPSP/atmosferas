@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify-indexable.mjs dist"
+    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist",
+    "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
