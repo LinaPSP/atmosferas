@@ -1,5 +1,6 @@
 /* Manual como juego de láminas. Solo tokens del sitio; sin dependencias. */
 .manual { max-width: 72rem; margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-5); }
+.manual > *, .momento > *, .respuesta > *, .grupo-situacion > *, .lamina-cuerpo > *, .arranque > * { min-width: 0; }
 .manual > header { max-width: var(--medida-linea); display: grid; gap: var(--espacio-2); }
 .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
@@ -24,7 +25,8 @@ html:not(.js) .controles, html:not(.js) .calco-btn, html:not(.js) .copiar-btn { 
 .indice li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; border-top: var(--plumilla-025) solid var(--tinta-3); padding: 0.4rem 0; }
 .indice li:last-child { border-bottom: var(--plumilla-025) solid var(--tinta-3); }
 .indice .num { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-width: 2ch; }
-.indice a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+.indice a { color: var(--tinta); text-decoration: none; }
+.indice a:hover, .indice a:focus-visible { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: var(--plumilla-025); text-underline-offset: 0.2em; }
 .indice .tag { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 
 /* Lámina: marco con la retícula solo adentro; la página queda en papel liso. */
@@ -51,6 +53,54 @@ html.js .lamina.calco-abierto .declaraciones > .calco-capa { opacity: 1; visibil
 html.js .declaraciones > .calco-btn { grid-area: 2 / 1; }
 @media (prefers-reduced-motion: reduce) { html.js .declaraciones > .calco-capa { transition: none; } }
 .estado-copia { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+
+/* Momento: tarjeta-lámina de cada situación. */
+.momento { border: var(--plumilla-050) solid var(--tinta); display: grid; scroll-margin-top: 1rem; }
+.momento-cabecera { padding: var(--espacio-2); border-bottom: var(--plumilla-025) solid var(--tinta-2); display: grid; gap: 0.25rem; }
+.momento-cabecera .num { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+.momento-cabecera h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.momento-cabecera p { margin: 0; color: var(--tinta-2); max-width: var(--medida-linea); }
+.momento .indice { padding: 0 var(--espacio-2); }
+
+/* Respuesta: pregunta con su frase copiable. */
+.respuesta { padding: var(--espacio-2); border-top: var(--plumilla-025) solid var(--tinta-3); display: grid; gap: var(--espacio-2); scroll-margin-top: 1rem; max-width: var(--medida-linea); }
+.respuesta > h3 { font-weight: 400; font-size: var(--tipo-3); margin: 0; }
+.respuesta h4, .practica h3, .lamina-cuerpo h4 { font-family: var(--mono); font-weight: 500; font-size: var(--tipo-1); color: var(--tinta-2); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.etiqueta { text-transform: none; letter-spacing: 0; }
+.frase { border: var(--plumilla-025) solid var(--tinta); padding: var(--espacio-2); display: grid; gap: var(--espacio-1); }
+.frase-texto pre { overflow-x: auto; border: var(--plumilla-025) solid var(--tinta-2); padding: var(--espacio-2); background: var(--papel); }
+.frase-texto code, .frase-texto pre { font-family: var(--mono); font-size: var(--tipo-1); }
+.ver-lamina { margin: 0; font-family: var(--mono); font-size: var(--tipo-1); }
+.nota-construccion { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-2); margin: 0; }
+
+/* Grupo de láminas por situación. */
+.grupo-situacion { display: grid; gap: var(--espacio-3); }
+.grupo-titulo { font-weight: 400; font-size: var(--tipo-4); margin: 0; border-top: var(--plumilla-050) solid var(--tinta); padding-top: var(--espacio-1); }
+.grupo-cuando { margin: 0; color: var(--tinta-2); max-width: var(--medida-linea); }
+
+/* Arranque: formulario y mensaje. */
+.arranque { display: grid; gap: var(--espacio-3); }
+.grupo-campos { border: var(--plumilla-025) solid var(--tinta-2); padding: var(--espacio-2); display: grid; gap: var(--espacio-2); margin: 0; }
+.grupo-campos legend { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); padding: 0 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.campo { display: grid; gap: 0.3rem; }
+.campo label { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta); }
+.campo input, .campo textarea { font: 1rem/1.4 var(--mono); color: var(--tinta); background: var(--papel); border: var(--plumilla-025) solid var(--tinta-2); padding: 0.4rem 0.6rem; width: 100%; box-sizing: border-box; }
+.campo input:focus-visible, .campo textarea:focus-visible, .revelado summary:focus-visible, .practica-nav a:focus-visible, .ver-lamina a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.mensaje output { display: grid; gap: var(--espacio-2); }
+.mensaje pre { overflow-x: auto; border: var(--plumilla-050) solid var(--tinta); padding: var(--espacio-2); background: var(--papel); font-family: var(--mono); font-size: var(--tipo-1); white-space: pre-wrap; margin: 0; }
+.nota-js { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+html.js .nota-js { display: none; }
+
+/* Practicar: tarjetas con intento y revelado. */
+.controles-practica { margin: 0; }
+html:not(.js) .controles-practica, html:not(.js) .modo-una-nav { display: none; }
+.practica { border: var(--plumilla-050) solid var(--tinta); padding: var(--espacio-3) var(--espacio-2); display: grid; gap: var(--espacio-2); scroll-margin-top: 1rem; }
+.practica[hidden] { display: none; }
+.practica-cuenta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+.practica > h2 { font-weight: 400; font-size: var(--tipo-3); margin: 0; }
+.revelado { border: var(--plumilla-025) dashed var(--tinta-2); padding: var(--espacio-2); display: grid; gap: var(--espacio-2); }
+.revelado summary { font-family: var(--mono); font-size: var(--tipo-1); cursor: pointer; }
+.practica-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; font-family: var(--mono); font-size: var(--tipo-1); border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-2); }
 
 /* Cartela: bloque de título abajo a la derecha. */
 .cartela { justify-self: end; max-width: 100%; border-top: var(--plumilla-050) solid var(--tinta); border-left: var(--plumilla-025) solid var(--tinta-2); margin: 0 var(--espacio-2) var(--espacio-2) 0; padding: var(--espacio-1) var(--espacio-2); font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); display: grid; gap: 0.25rem; }

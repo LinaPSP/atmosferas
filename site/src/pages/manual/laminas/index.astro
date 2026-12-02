@@ -1,0 +1,167 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TituloDossier from '../../../components/TituloDossier.astro';
+import '../../../styles/manual-arquitectura.css';
+import { entradas, listaSituaciones, porSituacion, seccion, textoPlano, verSesion } from '../../../lib/manual';
+
+const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const tipos = ['principio', 'patron', 'antipatron', 'plantilla'];
+const buscable = (slug: string) => {
+  const e = entradas.find((x) => x.slug === slug)!;
+  return textoPlano(e.titulo + ' ' + e.secciones.map((s) => textoPlano(s.html)).join(' ')).toLowerCase();
+};
+---
+<Base title="Láminas · Manual de arquitectura declarativa" description="Las 16 láminas del manual de lenguaje, agrupadas por momento: principios, patrones, antipatrones y plantillas con su evidencia de sesión.">
+  <div class="manual dossier">
+    <TituloDossier actual="02" herramientaActual="laminas" />
+    <header>
+      <p class="kicker">Lab · Dossier · 02 Practicar · Láminas</p>
+      <h1>De dibujar a declarar, lámina por lámina</h1>
+      <p class="lead">Cada lección es una lámina: lo dicho queda impreso y la propuesta se calca encima, en papel de calco. Están agrupadas por momento del servicio.</p>
+    </header>
+
+    <section class="controles" aria-label="Filtros y búsqueda de láminas">
+      <div class="grupo" role="group" aria-label="Filtrar por tipo">
+        <span class="nombre">Tipo</span>
+        <button type="button" data-tipo="todos" aria-pressed="true">Todos</button>
+        {tipos.map((t) => <button type="button" data-tipo={t} aria-pressed="false">{t}</button>)}
+      </div>
+      <div class="busqueda">
+        <label for="q">Buscar</label>
+        <input id="q" type="search" name="q" autocomplete="off" placeholder="rejilla, ejes, vista…" />
+      </div>
+      <p class="conteo" id="conteo" role="status">{entradas.length} láminas visibles</p>
+    </section>
+
+    <nav aria-label="Índice de láminas">
+      <h2>Índice de láminas</h2>
+      <ol class="indice" id="indice">
+        {entradas.map((e) => (
+          <li data-tipo={e.tipo} data-busqueda={buscable(e.slug)}>
+            <span class="num">{e.numero}</span>
+            <a href={`#${e.slug}`}>{e.titulo}</a>
+            <span class="tag">{e.tipo} · {e.fase}</span>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    {listaSituaciones.map((s) => (
+      <section class="grupo-situacion" data-grupo={s.id} aria-labelledby={`grupo-${s.id}`}>
+        <h2 id={`grupo-${s.id}`} class="grupo-titulo">{s.titulo}</h2>
+        <p class="grupo-cuando">{s.cuando}</p>
+        {porSituacion(s.id).map((e) => {
+          const dicho = seccion(e, 'Así se dijo');
+          const mejor = seccion(e, 'Así se entiende mejor');
+          const resto = e.secciones.filter((x) => x.titulo !== 'Así se dijo' && x.titulo !== 'Así se entiende mejor');
+          const plantilla = e.tipo === 'plantilla';
+          return (
+            <article class="lamina" id={e.slug} data-tipo={e.tipo} data-busqueda={buscable(e.slug)} aria-labelledby={`${e.slug}-t`}>
+              <div class="lamina-cuerpo">
+                <div class="lamina-cabecera">
+                  <span class="num">Lámina {e.numero}</span>
+                  <h3 id={`${e.slug}-t`}>{e.titulo}</h3>
+                  {e.estado === 'propuesta' && <span class="sello">propuesta · por curar</span>}
+                </div>
+                {resto.filter((x) => x.titulo === 'La idea').map((x) => (
+                  <section class="seccion" aria-label={x.titulo}><h4>{x.titulo}</h4><div set:html={x.html} /></section>
+                ))}
+                {(dicho || mejor) && (
+                  <div class="declaraciones">
+                    {dicho && (
+                      <section class="seccion declaracion-impresa" aria-label="Así se dijo, palabras de Lina"><h4>Así se dijo <span class="etiqueta">· palabras de Lina</span></h4><div set:html={dicho.html} /></section>
+                    )}
+                    {mejor && (
+                      <section class="seccion calco-capa" aria-label="Así se entiende mejor, propuesta">
+                        <h4>Así se entiende mejor <span class="etiqueta">· propuesta</span></h4>
+                        <div set:html={mejor.html} />
+                        {plantilla && (
+                          <div>
+                            <button type="button" class="copiar-btn">Copiar ficha</button>
+                            <p class="estado-copia" aria-live="polite"></p>
+                          </div>
+                        )}
+                      </section>
+                    )}
+                    {mejor && <button type="button" class="calco-btn" aria-pressed="false">Calcar la propuesta</button>}
+                  </div>
+                )}
+                {resto.filter((x) => x.titulo !== 'La idea').map((x) => (
+                  <section class="seccion" aria-label={x.titulo}><h4>{x.titulo}</h4><div set:html={x.html} /></section>
+                ))}
+              </div>
+              <footer class="cartela" role="group" aria-label={`Cartela de la lámina ${e.numero}`}>
+                <span class="fila-titulo">Lámina {e.numero} · {e.titulo}</span>
+                <span>{e.tipo} · {e.fase}</span>
+                <ul class="evidencia">
+                  {e.evidencia.map((r) => <li>{verSesion(r)}</li>)}
+                </ul>
+              </footer>
+            </article>
+          );
+        })}
+      </section>
+    ))}
+
+    <p class="nota-construccion">{NOTA}</p>
+  </div>
+</Base>
+
+<script>
+document.documentElement.classList.add('js');
+const tipoBtns = [...document.querySelectorAll('button[data-tipo]')];
+const q = document.querySelector('#q');
+const conteo = document.querySelector('#conteo');
+let tipo = 'todos';
+const encaja = (el) => {
+  const t = tipo === 'todos' || el.dataset.tipo === tipo;
+  const b = !q.value || (el.dataset.busqueda || '').includes(q.value.trim().toLowerCase());
+  return t && b;
+};
+const aplicar = () => {
+  let n = 0;
+  document.querySelectorAll('.lamina').forEach((el) => {
+    const ok = encaja(el);
+    el.hidden = !ok;
+    if (ok) n++;
+  });
+  document.querySelectorAll('#indice li').forEach((el) => { el.hidden = !encaja(el); });
+  document.querySelectorAll('.grupo-situacion').forEach((sec) => {
+    sec.hidden = ![...sec.querySelectorAll('.lamina')].some((el) => !el.hidden);
+  });
+  conteo.textContent = `${n} lámina${n === 1 ? '' : 's'} visible${n === 1 ? '' : 's'}`;
+};
+tipoBtns.forEach((b) => b.addEventListener('click', () => {
+  tipoBtns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+  tipo = b.dataset.tipo;
+  aplicar();
+}));
+q.addEventListener('input', aplicar);
+document.querySelectorAll('.lamina').forEach((lamina) => {
+  const btn = lamina.querySelector('.calco-btn');
+  btn.addEventListener('click', () => {
+    const abierto = lamina.classList.toggle('calco-abierto');
+    btn.setAttribute('aria-pressed', String(abierto));
+    btn.textContent = abierto ? 'Levantar el calco' : 'Calcar la propuesta';
+  });
+  const copiar = lamina.querySelector('.copiar-btn');
+  if (copiar) copiar.addEventListener('click', async () => {
+    const estado = lamina.querySelector('.estado-copia');
+    const pre = lamina.querySelector('.calco-capa pre');
+    const textoFicha = pre ? pre.innerText : lamina.querySelector('.calco-capa').textContent;
+    try {
+      await navigator.clipboard.writeText(textoFicha);
+      estado.textContent = 'Ficha copiada.';
+    } catch {
+      lamina.classList.add('calco-abierto');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = 'Levantar el calco';
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.selectAllChildren(pre ?? lamina.querySelector('.calco-capa'));
+      estado.textContent = 'Ficha seleccionada; copia con tu teclado.';
+    }
+  });
+});
+</script>

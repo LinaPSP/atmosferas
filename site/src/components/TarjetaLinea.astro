@@ -1,0 +1,47 @@
+---
+/* Tarjeta-lámina para el índice del lab: una línea de investigación.
+   Toda la tarjeta es un solo enlace, sin enlaces anidados. */
+
+interface Props {
+  numero: string;
+  titulo: string;
+  estado: string;
+  frase: string;
+  href: string;
+}
+
+const { numero, titulo, estado, frase, href } = Astro.props;
+---
+<a class="tarjeta-linea" href={href}>
+  <span class="mono">Línea {numero} · {estado}</span>
+  <span class="titulo">{titulo}</span>
+  <span class="frase">{frase}</span>
+  <span class="mono abrir">Abrir el dossier →</span>
+</a>
+
+<style>
+  .tarjeta-linea {
+    display: grid;
+    gap: 0.5rem;
+    border-top: var(--plumilla-050) solid var(--tinta);
+    background: var(--papel);
+    padding: var(--espacio-3) 0;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .mono {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+  .titulo { font-size: var(--tipo-4); line-height: 1.2; }
+  .frase { color: var(--tinta-2); }
+  .tarjeta-linea:hover .titulo,
+  .tarjeta-linea:focus-visible .titulo {
+    text-decoration: underline;
+    text-decoration-thickness: var(--plumilla-025);
+    text-decoration-color: var(--acento);
+    text-underline-offset: 0.2em;
+  }
+  .tarjeta-linea:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+</style>

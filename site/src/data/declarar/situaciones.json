@@ -1,0 +1,27 @@
+[
+  {
+    "id": "arrancar",
+    "titulo": "Arrancar",
+    "cuando": "Estás por empezar la sesión y toca fijar las reglas antes de declarar espacios."
+  },
+  {
+    "id": "describir",
+    "titulo": "Describir",
+    "cuando": "Estás dictando espacios y medidas y cada dato necesita su amarre a la rejilla."
+  },
+  {
+    "id": "pedir-dibujo",
+    "titulo": "Pedir el dibujo",
+    "cuando": "Vas a pedir una vista y toca decir cuál vista es antes de trazar."
+  },
+  {
+    "id": "corregir",
+    "titulo": "Corregir",
+    "cuando": "El dibujo ya salió y toca ajustar lo trazado sin perder lo que ya quedó."
+  },
+  {
+    "id": "cerrar",
+    "titulo": "Cerrar",
+    "cuando": "Vas a componer la lámina final y toca dosificar el pedido."
+  }
+]

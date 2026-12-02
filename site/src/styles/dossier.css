@@ -1,0 +1,49 @@
+/* Dossier de arquitectura declarativa: enlace, lámina y regiones anchas. */
+.dossier a { color: var(--tinta); text-decoration: none; }
+.dossier a:hover,
+.dossier a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: var(--plumilla-025);
+  text-decoration-color: var(--acento);
+  text-underline-offset: 0.2em;
+}
+.dossier a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.dossier-pagina {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-4);
+  min-width: 0;
+}
+.dossier-pagina > * { min-width: 0; }
+.dossier-texto { max-width: var(--medida-linea); }
+
+.dossier h1,
+.dossier h2,
+.dossier p,
+.dossier section { overflow-wrap: anywhere; }
+
+.tabla-desborde,
+.lamina-ancha {
+  overflow-x: auto;
+  max-width: 100%;
+  outline: none;
+}
+.tabla-desborde:focus-visible,
+.lamina-ancha:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+.tabla-desborde table { min-width: 36rem; }
+.lamina-ancha svg { min-width: 72rem; width: 100%; height: auto; }
+.lamina-ancha-aviso {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .lamina-ancha-aviso { display: none; }
+}

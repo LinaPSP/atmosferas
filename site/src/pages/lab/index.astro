@@ -1,208 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import LineaSesiones from '../../components/LineaSesiones.astro';
-import TuboRegistro from '../../components/TuboRegistro.astro';
-import Lamina from '../../components/Lamina.astro';
-
-const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
-entradas.sort((a, b) => {
-  if (!a.data.fecha && !b.data.fecha) return 0;
-  if (!a.data.fecha) return 1;
-  if (!b.data.fecha) return -1;
-  return b.data.fecha.getTime() - a.data.fecha.getTime();
-});
+import TarjetaLinea from '../../components/TarjetaLinea.astro';
 ---
-<Base title="Lab · Atmósferas" description="Laboratorio: pregunta de investigación, objetivos, dos capas de declaración y bitácora.">
-  <div class="pagina">
+<Base title="Lab · Atmósferas" description="Laboratorio: una línea de investigación, arquitectura declarativa asistida por IA.">
+  <div class="pagina dossier">
+    <p class="kicker">Lab · Líneas de investigación</p>
     <h1>La restricción también es materia de diseño.</h1>
 
-    <section aria-labelledby="pregunta">
-      <h2 id="pregunta">La pregunta</h2>
-      <p class="fuente">Pregunta de investigación del proyecto de grado:</p>
-      <blockquote>
-        ¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de
-        comenzar por el dibujo y comienza por declarar intenciones que un
-        agente de IA traduce a código y geometría?
-      </blockquote>
-    </section>
-
-    <section aria-labelledby="objetivos">
-      <h2 id="objetivos">Objetivos</h2>
-      <p class="fuente">Objetivo general del proyecto de grado:</p>
-      <p>
-        Formular una metodología de diseño arquitectónico declarativo asistido
-        por agentes de IA, a partir del análisis autoetnográfico de la propia
-        práctica, que traduzca la intención espacial a código y conserve el
-        juicio de la arquitecta.
-      </p>
-      <p class="fuente">Objetivos específicos:</p>
-      <ol>
-        <li>Caracterizar la necesidad, el contexto y el usuario del diseño declarativo asistido.</li>
-        <li>Analizar los referentes de modelos, arneses, <i lang="en">skills</i>, conectores y control de versiones aplicables al diseño arquitectónico.</li>
-        <li>Experimentar el paso de la intención al código y a la geometría 3D, registrando cada intento.</li>
-        <li>Contrastar las combinaciones de modelo, herramienta y <i lang="en">skill</i> frente a lo declarado.</li>
-        <li>Sistematizar los hallazgos en un manual de lenguaje, un paquete de <i lang="en">skills</i> y una metodología.</li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="capas">
-      <h2 id="capas">Las dos capas</h2>
-      <p>
-        Arquitectura declarativa es la práctica de redactar primero lo que un
-        espacio debe cumplir, en palabras que la arquitecta puede revisar y que
-        un agente puede traducir, y de derivar de allí el código y la
-        geometría, que luego se contrastan con lo declarado.
-      </p>
-      <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de las dos capas de declaración">
-      <table>
-        <caption>Dos capas de declaración: intención y geometría</caption>
-        <thead>
-          <tr><th scope="col">Capa</th><th scope="col">Quién declara</th><th scope="col">Lenguaje</th><th scope="col">Qué deja</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1. Intención</td><td>La arquitecta</td><td>Palabras que la arquitecta puede revisar</td><td>Lo que el espacio debe cumplir</td></tr>
-          <tr><td>2. Geometría</td><td>El agente</td><td>Código</td><td>Geometría que se contrasta con lo declarado</td></tr>
-        </tbody>
-      </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="alcance">
-      <h2 id="alcance">Qué queda fuera</h2>
-      <p>
-        Quedan fuera el cálculo estructural, la radicación ante curaduría y la
-        comparación entre marcas.
-      </p>
-    </section>
-
-    <section aria-labelledby="declarativa">
-      <h2 id="declarativa">Arquitectura declarativa</h2>
-      <p>
-        Diseño de la investigación — <a href="/lab/arquitectura-declarativa/">de dibujar a declarar</a>:
-        el trabajo de campo está en curso y aquí no se adelantan resultados.
-      </p>
-    </section>
-
-    <section aria-labelledby="sesiones">
-      <h2 id="sesiones">Cómo corre la investigación</h2>
-      <p>
-        Cinco sesiones de dibujo declarativo —S01 a S05— cruzan los cinco
-        momentos del servicio: F1 ambiente, F2 traducción, F3 materialización
-        3D, F4 curaduría y F5 consolidación.
-      </p>
-      <Lamina
-        numero="1"
-        titulo="Línea de las cinco sesiones frente a los cinco momentos"
-        fuente="informe, capítulo de metodología"
-      >
-        <LineaSesiones />
-      </Lamina>
-      <ul>
-        <li>S01 · Gemini · chat web · prompt A exhaustivo · 2026-11-30</li>
-        <li>S02 · Claude Opus 5.5 · chat web · prompt A exhaustivo · 2026-12-01</li>
-        <li>S03 · Gemini · chat web · prompt B progresivo y trazable · 2026-12-02</li>
-        <li>S04 · Claude · chat web · prompt B progresivo y trazable · fecha: —</li>
-        <li>S05 · agente de terminal · con <i lang="en">skills</i> · fecha: —</li>
-      </ul>
-      <p>
-        Las sesiones registradas tienen ficha de evidencia en el
-        <a href="/lab/arquitectura-declarativa/sesiones/">índice de sesiones</a>.
-        Ninguna página compara modelos o estrategias, ni califica una sesión.
-      </p>
-    </section>
-
-    <section aria-labelledby="registro">
-      <h2 id="registro">Cómo se registra</h2>
-      <p>
-        Cada sesión grabada se transcribe, se asienta como una entrada de la
-        bitácora y de allí se destilan el manual de lenguaje y el paquete de
-        <i lang="en">skills</i>.
-      </p>
-      <Lamina
-        numero="2"
-        titulo="Tubo del registro de cada sesión"
-        fuente="informe, capítulo de metodología"
-      >
-        <TuboRegistro />
-      </Lamina>
-      <ol>
-        <li>Sesión grabada: pantalla y voz.</li>
-        <li>Transcripción: recap y chat.</li>
-        <li>Bitácora: una entrada por sesión.</li>
-        <li>Manual de lenguaje y paquete de <i lang="en">skills</i>.</li>
-      </ol>
-      <p>
-        El registro vive en el
-        <a href="/lab/arquitectura-declarativa/sesiones/">índice de sesiones</a>,
-        el <a href="/lab/arquitectura-declarativa/manual/">manual de lenguaje</a> y
-        el <a href="/lab/arquitectura-declarativa/skills/">catálogo de <i lang="en">skills</i></a>.
-      </p>
-    </section>
-
-    <section aria-labelledby="herramienta">
-      <h2 id="herramienta">La herramienta de seguimiento</h2>
-      <p>
-        Las sesiones se registran con una herramienta web autocontenida: un solo
-        archivo que corre en el navegador. Por sesión guarda la identificación,
-        el modelo y la herramienta, la definición base común y los prompts fijos
-        —inicial A exhaustivo, inicial B progresivo y trazable, y cierre—.
-        Durante la hora lleva el cronómetro, graba la pantalla con la voz y deja
-        marcar momentos en vivo. Al cerrar pide el recap del modelo, el
-        entregable en PDF, el chat exportado y una nota de audio final; la
-        entrevista de la misma pantalla registra el avance en 2D y en 3D y la
-        trazabilidad. Cada sesión archiva su recap, su chat, su entregable y sus
-        grabaciones.
-      </p>
-      <p>
-        La herramienta vive en su propio repositorio. Enlace pendiente: aún no
-        hay URL pública.
-      </p>
-    </section>
-
-    <section aria-labelledby="bitacora">
-      <h2 id="bitacora">Bitácora</h2>
-      <ul class="bitacora">
-        {entradas.map((e) => (
-          <li>
-            <span class="titulo">{e.data.titulo || '(sin título)'}</span>
-            <span class="meta">{e.data.estado} · {e.data.fecha ? e.data.fecha.toISOString().slice(0, 10) : '—'}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="nota-dato">1 entrada · plantilla vacía, sin datos (BLUEPRINT §7.2)</p>
-    </section>
+    <TarjetaLinea
+      numero="01"
+      titulo="Arquitectura declarativa"
+      estado="en curso"
+      frase="De dibujar a declarar: la arquitecta declara la intención y un agente la traduce a código y geometría."
+      href="/lab/arquitectura-declarativa/"
+    />
   </div>
 </Base>
 
 <style>
-  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-5); }
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
-  h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
-  section { display: grid; gap: var(--espacio-2); align-content: start; }
-  .fuente { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
-  blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }
-  p { margin: 0; }
-  /* La tabla tiene un ancho mínimo de contenido (~430px) que no cabe a 375px:
-     se desplaza dentro de su contenedor, sin scroll horizontal de página (§7.3).
-     tabindex + role="region" para que el teclado pueda desplazarla. */
-  .tabla-desborde {
-    overflow-x: auto;
-    max-width: 100%;
-    outline: none;
-  }
-  .tabla-desborde:focus-visible {
-    outline: 2px solid var(--acento);
-    outline-offset: 2px;
-  }
-  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--tipo-2); overflow-wrap: anywhere; }
-  caption { text-align: left; font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); padding-bottom: var(--espacio-1); }
-  th, td { text-align: left; padding: 0.5rem 0.75rem; border: var(--plumilla-025) solid var(--tinta-2); vertical-align: top; background: var(--papel); }
-  th { font-family: var(--mono); font-size: var(--tipo-1); font-weight: 500; }
-  ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-2); }
-  ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
-  .bitacora { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
-  .bitacora li { background: var(--papel); border: var(--plumilla-025) solid var(--tinta-2); padding: var(--espacio-2); display: grid; gap: 0.25rem; }
-  .titulo { font-size: var(--tipo-3); }
-  .meta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 </style>

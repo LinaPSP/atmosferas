@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../../../layouts/Base.astro';
-import '../../../../styles/skills-catalogo.css';
+import Base from '../../layouts/Base.astro';
+import TituloDossier from '../../components/TituloDossier.astro';
+import '../../styles/skills-catalogo.css';
 
 export async function getStaticPaths() {
   const skills = await getCollection('skills');
@@ -14,11 +15,16 @@ export async function getStaticPaths() {
 const { skill } = Astro.props;
 const { Content } = await render(skill);
 const { name, description, metadata, hasAssets, assetFiles } = skill.data;
+
+const evidencias = await getCollection('evidencia');
+const entrada = evidencias.find((e) => e.id === `${skill.id}/evidencia`);
+const { Content: Evidencia } = entrada ? await render(entrada) : { Content: null };
 ---
 
 <Base title={`${name} · Skills · Lab`} description={description}>
-  <article class="skill-lamina">
-    <p class="kicker">Lab · Skill · {metadata.tipo}</p>
+  <article class="skill-lamina dossier">
+    <TituloDossier actual="04" />
+    <p class="kicker">Lab · Dossier · 04 Entregables · Skill</p>
     <h1>{name}</h1>
     <p class="lead">{description}</p>
 
@@ -33,6 +39,15 @@ const { name, description, metadata, hasAssets, assetFiles } = skill.data;
       <Content />
     </div>
 
+    {Evidencia && (
+      <section aria-labelledby="evidencia">
+        <h2 id="evidencia">De dónde sale, completo</h2>
+        <div class="skill-cuerpo">
+          <Evidencia />
+        </div>
+      </section>
+    )}
+
     {hasAssets && (
       <section class="assets" aria-labelledby="assets">
         <h2 id="assets">Archivos del skill</h2>
@@ -45,7 +60,7 @@ const { name, description, metadata, hasAssets, assetFiles } = skill.data;
     )}
 
     <p>
-      <a class="volver" href="/lab/arquitectura-declarativa/skills/">← Catálogo de skills</a>
+      <a class="volver" href="/skills/">← Entregables</a>
     </p>
   </article>
 </Base>

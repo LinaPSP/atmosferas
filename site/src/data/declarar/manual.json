@@ -5,6 +5,8 @@
     "titulo": "La rejilla manda y lo interior resulta",
     "tipo": "principio",
     "fase": "F4",
+    "situacion": "describir",
+    "pregunta": "¿Cómo digo qué manda cuando las medidas no me cuadran?",
     "estado": "propuesta",
     "evidencia": [
       "S02@30:29",
@@ -40,6 +42,8 @@
     "titulo": "Cota interna y cota externa se declaran por separado",
     "tipo": "principio",
     "fase": "F4",
+    "situacion": "describir",
+    "pregunta": "¿Cómo dicto una medida para que no se confunda lo de adentro con lo de afuera?",
     "estado": "propuesta",
     "evidencia": [
       "S02@28:50",
@@ -75,6 +79,8 @@
     "titulo": "Ubicar cada zona por coordenadas de ejes",
     "tipo": "patron",
     "fase": "F1",
+    "situacion": "describir",
+    "pregunta": "¿Cómo ubico cada zona para que quede en su sitio?",
     "estado": "propuesta",
     "evidencia": [
       "S01@20:22",
@@ -110,6 +116,8 @@
     "titulo": "Pegado al eje se dice con eje, medida y dirección",
     "tipo": "patron",
     "fase": "F1",
+    "situacion": "describir",
+    "pregunta": "¿Cómo digo que algo va pegado a un eje?",
     "estado": "propuesta",
     "evidencia": [
       "S02@15:58",
@@ -145,6 +153,8 @@
     "titulo": "Nombres que se parecen se confunden",
     "tipo": "antipatron",
     "fase": "F1",
+    "situacion": "arrancar",
+    "pregunta": "¿Cómo nombro los espacios para que no se me crucen?",
     "estado": "propuesta",
     "evidencia": [
       "S01@09:29",
@@ -180,6 +190,8 @@
     "titulo": "Direcciones relativas sin ejes no ubican",
     "tipo": "antipatron",
     "fase": "transversal",
+    "situacion": "describir",
+    "pregunta": "¿Cómo digo dónde queda algo sin decir izquierda o derecha?",
     "estado": "propuesta",
     "evidencia": [
       "S01@07:35",
@@ -214,6 +226,8 @@
     "titulo": "Pedir el dibujo sin decir la vista",
     "tipo": "antipatron",
     "fase": "F2",
+    "situacion": "pedir-dibujo",
+    "pregunta": "¿Cómo pido el dibujo para que salga en la vista que quiero?",
     "estado": "propuesta",
     "evidencia": [
       "S02@22:36",
@@ -250,6 +264,8 @@
     "titulo": "Abrir o confinar se dice en voz alta",
     "tipo": "patron",
     "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo pido que un tramo quede abierto y no se me vuelva a cerrar?",
     "estado": "propuesta",
     "evidencia": [
       "S01@26:41",
@@ -285,6 +301,8 @@
     "titulo": "Ficha de reglas de arranque",
     "tipo": "plantilla",
     "fase": "transversal",
+    "situacion": "arrancar",
+    "pregunta": "¿Cómo empiezo para que el modelo no se pierda?",
     "estado": "propuesta",
     "evidencia": [
       "S02@05:16",
@@ -321,6 +339,8 @@
     "titulo": "Mapa de rejilla por coordenadas",
     "tipo": "plantilla",
     "fase": "F1",
+    "situacion": "arrancar",
+    "pregunta": "¿Cómo fijo la rejilla antes de dar medidas?",
     "estado": "propuesta",
     "evidencia": [
       "S01@19:44",
@@ -356,6 +376,8 @@
     "titulo": "La vista se pide con nombre y ángulo",
     "tipo": "patron",
     "fase": "F2",
+    "situacion": "pedir-dibujo",
+    "pregunta": "¿Qué vista le pido al modelo?",
     "estado": "propuesta",
     "evidencia": [
       "S03@04:37",
@@ -390,6 +412,8 @@
     "titulo": "La axonometría se pide rotada, con despiece y explicación",
     "tipo": "patron",
     "fase": "F3",
+    "situacion": "pedir-dibujo",
+    "pregunta": "¿Cómo pido una axonometría que sí se entienda?",
     "estado": "propuesta",
     "evidencia": [
       "S03@06:53",
@@ -424,6 +448,8 @@
     "titulo": "El registro gráfico se declara: grises, segmentadas y grosores",
     "tipo": "principio",
     "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo pido el estilo del dibujo?",
     "estado": "propuesta",
     "evidencia": [
       "S03@09:11",
@@ -458,6 +484,8 @@
     "titulo": "El plano explica; el texto se acota",
     "tipo": "principio",
     "fase": "transversal",
+    "situacion": "cerrar",
+    "pregunta": "¿Cuánto texto le pongo a la lámina?",
     "estado": "propuesta",
     "evidencia": [
       "S03@09:28",
@@ -492,6 +520,8 @@
     "titulo": "Lámina panel en dos momentos: memoria y parte técnica",
     "tipo": "plantilla",
     "fase": "F4",
+    "situacion": "cerrar",
+    "pregunta": "¿Cómo pido la lámina final de presentación?",
     "estado": "propuesta",
     "evidencia": [
       "S03@09:55",
@@ -526,6 +556,8 @@
     "titulo": "Dosificar el pedido: una lámina, pocos cambios",
     "tipo": "antipatron",
     "fase": "transversal",
+    "situacion": "cerrar",
+    "pregunta": "¿Cuántos cambios pido en cada pasada?",
     "estado": "propuesta",
     "evidencia": [
       "S03@14:45",

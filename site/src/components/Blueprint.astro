@@ -1,0 +1,149 @@
+---
+/* Service blueprint del diseño declarativo asistido, SVG inline.
+   Redibujo de figuras/generar.py (función blueprint): 6 capas x 5 momentos,
+   6 marcas, 3 retornos. Etiquetas textuales del informe, no paráfrasis.
+   Los mismos datos viven en tablas HTML en la página 01; el dibujo nunca
+   es el único portador. */
+const X0 = 150, CW = 190, H = 52, W = 1180;
+const xs = [0, 1, 2, 3, 4].map((i) => X0 + i * (CW + 14));
+const cx = xs.map((x) => x + CW / 2);
+const fases: Array<[string, string]> = [
+  ['F1', 'Vibe'], ['F2', 'Traducción'], ['F3', 'Materialización 3D'], ['F4', 'Curaduría'], ['F5', 'Consolidación'],
+];
+const filas: Array<{ nombre: string; sub: string; y: number; celdas: string[][] }> = [
+  { nombre: 'EVIDENCIA FÍSICA', sub: 'lo que queda', y: 106, celdas: [
+    ['referentes, voz y', 'frases sueltas'], ['declaración pasada', 'a código'], ['modelos, métricas', 'y vistas 3D'],
+    ['variantes con capturas', 'comparadas'], ['manual, skills', 'y metodología']] },
+  { nombre: 'ARQUITECTA', sub: 'lo que ella hace', y: 186, celdas: [
+    ['declara el ambiente', 'deseado'], ['revisa la traducción'], ['observa, dicta nota', 'y ajusta'],
+    ['selecciona, descarta', 'o dibuja'], ['redacta, entrevista', 'y empaqueta']] },
+  { nombre: 'AGENTE VISIBLE', sub: 'la IA como asistente', y: 286, celdas: [
+    ['escucha sin formalizar'], ['traduce intención', 'a código'], ['ejecuta y recoge vista'],
+    ['contrasta vista', 'contra declaración'], ['entrevista, transcribe', 'y sugiere']] },
+  { nombre: 'HERRAMIENTAS', sub: 'geometría y dibujo', y: 366, celdas: [
+    ['solo chat,', 'sin herramientas'], ['CadQuery y ezdxf'], ['Blender, FreeCAD,', 'Three.js'],
+    ['Hyperframes y visor'], ['MCP de Archicad', 'o Revit, si llega']] },
+  { nombre: 'INTEGRACIÓN', sub: 'procesos internos', y: 466, celdas: [
+    ['chat y STT', 'registran sesión'], ['script o MCP conecta', 'la herramienta'], ['retorno visual', 'y registro'],
+    ['bitácora YAML', 'por voz'], ['skills.sh, git', 'y repositorios']] },
+  { nombre: 'SOPORTE', sub: 'lo que sostiene', y: 566, celdas: [
+    ['modelo accesible', 'responde'], ['modelo barato o caro'], ['latencia y cuota', 'condicionan'],
+    ['juicio propio,', 'no del modelo'], ['proveedores y', 'mantenedores']] },
+];
+const marcas: Array<{ r: number; c: number; n: number; tipo: 'decision' | 'fallo' | 'espera' | 'control' }> = [
+  { r: 1, c: 0, n: 1, tipo: 'decision' }, { r: 2, c: 1, n: 2, tipo: 'fallo' },
+  { r: 3, c: 2, n: 3, tipo: 'fallo' }, { r: 4, c: 2, n: 4, tipo: 'espera' },
+  { r: 1, c: 3, n: 5, tipo: 'control' }, { r: 4, c: 4, n: 6, tipo: 'fallo' },
+];
+const leyenda: Array<{ n: number; tipo: 'decision' | 'fallo' | 'espera' | 'control'; t: string }> = [
+  { n: 1, tipo: 'decision', t: 'Decisión: fijar la intención o pedir otra lectura' },
+  { n: 2, tipo: 'fallo', t: 'Fallo: la traducción se aparta de lo declarado' },
+  { n: 3, tipo: 'fallo', t: 'Fallo: geometría no construible o herramienta que no abre' },
+  { n: 4, tipo: 'espera', t: 'Espera: sin captura o métrica no hay contraste' },
+  { n: 5, tipo: 'control', t: 'Control: la arquitecta selecciona, descarta o dibuja' },
+  { n: 6, tipo: 'fallo', t: 'Fallo: skill que no transfiere o paquete sin versión' },
+];
+const lineasClave: Array<[string, string, string]> = [
+  ['LÍNEA DE INTERACCIÓN', '262', ''], ['LÍNEA DE VISIBILIDAD', '442', '9 5'], ['LÍNEA DE INTERACCIÓN INTERNA', '542', '2 4'],
+];
+const marcaPos = (r: number, c: number) => ({ x: xs[c] + CW - 2, y: filas[r].y + 1 });
+const lineasY = (y: number, ls: string[]) => {
+  const inter = 13 * 1.22;
+  const y0 = y - (inter * (ls.length - 1)) / 2 + 13 * 0.35;
+  return ls.map((t, i) => ({ t, y: y0 + i * inter }));
+};
+---
+<svg viewBox="0 0 1180 748" role="img" aria-labelledby="bp-titulo bp-desc" width="1180" height="748">
+  <title id="bp-titulo">Service blueprint del diseño declarativo asistido</title>
+  <desc id="bp-desc">Cinco momentos (F1 Vibe, F2 Traducción, F3 Materialización 3D, F4 Curaduría, F5 Consolidación) cruzados con seis capas (evidencia física, arquitecta, agente visible, herramientas, integración, soporte). Tres retornos entre momentos y seis marcas de decisión, fallo, espera y control.</desc>
+  <defs>
+    <marker id="bp-m" markerWidth="9" markerHeight="8" refX="7.6" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon points="0 0.6, 8 4, 0 7.4" fill="var(--tinta-2)" /></marker>
+    <marker id="bp-k" markerWidth="9" markerHeight="8" refX="7.6" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon points="0 0.6, 8 4, 0 7.4" fill="var(--tinta)" /></marker>
+    <marker id="bp-c" markerWidth="9" markerHeight="8" refX="7.6" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon points="0 0.6, 8 4, 0 7.4" fill="var(--acento)" /></marker>
+  </defs>
+  <rect x="0" y="442" width="1180" height="196" fill="var(--papel-2)" />
+  {fases.map(([a, b], i) => (
+    <g>
+      <text x={cx[i]} y="72" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--tinta-2)" letter-spacing="1.5">{a}</text>
+      <text x={cx[i]} y="90" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinta)">{b}</text>
+    </g>
+  ))}
+  {filas.map((f) => (
+    <g>
+      <text x="8" y={f.y + H / 2 - 2} font-family="var(--mono)" font-size="10.5" font-weight="500" fill="var(--tinta)">{f.nombre}</text>
+      <text x="8" y={f.y + H / 2 + 13} font-size="13" font-style="italic" fill="var(--tinta-2)">{f.sub}</text>
+      {f.celdas.map((ls, i) => (
+        <g>
+          <rect x={xs[i]} y={f.y} width={CW} height={H} rx="4" fill="var(--papel)" stroke="var(--tinta-3)" stroke-width="1" stroke-dasharray={f.nombre === 'EVIDENCIA FÍSICA' ? '4 3' : undefined} />
+          {lineasY(f.y + H / 2, ls).map((l) => (
+            <text x={cx[i]} y={l.y} text-anchor="middle" font-size="13" fill="var(--tinta)">{l.t}</text>
+          ))}
+        </g>
+      ))}
+    </g>
+  ))}
+  <rect x={xs[3]} y="186" width={CW} height={H} rx="4" fill="var(--papel-2)" stroke="var(--acento)" stroke-width="1.4" />
+  {lineasY(186 + H / 2, ['selecciona, descarta', 'o dibuja']).map((l) => (
+    <text x={cx[3]} y={l.y} text-anchor="middle" font-size="13" font-weight="600" fill="var(--acento)">{l.t}</text>
+  ))}
+  {lineasClave.map(([t, y, dash]) => (
+    <g>
+      <line x1="0" y1={y} x2={W} y2={y} stroke="var(--tinta-2)" stroke-width={t === 'LÍNEA DE VISIBILIDAD' ? 2.2 : 1.2} stroke-dasharray={dash || undefined} />
+      <text x="8" y={Number(y) - 6} font-family="var(--mono)" font-size="8" font-weight="500" fill="var(--tinta-2)" letter-spacing="0.5">{t}</text>
+    </g>
+  ))}
+  {cx.map((x) => (
+    <>
+      <line x1={x} y1="186" x2={x} y2="160" stroke="var(--tinta-2)" stroke-width="1.1" marker-end="url(#bp-m)" />
+      <line x1={x - 14} y1="238" x2={x - 14} y2="284" stroke="var(--tinta-2)" stroke-width="1.1" marker-end="url(#bp-m)" />
+      <line x1={x + 14} y1="286" x2={x + 14} y2="240" stroke="var(--tinta-2)" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#bp-m)" />
+      <line x1={x} y1="338" x2={x} y2="364" stroke="var(--tinta-2)" stroke-width="1.1" marker-end="url(#bp-m)" />
+      <line x1={x - 14} y1="418" x2={x - 14} y2="464" stroke="var(--tinta-2)" stroke-width="1.1" marker-end="url(#bp-m)" />
+      <line x1={x + 14} y1="466" x2={x + 14} y2="420" stroke="var(--tinta-2)" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#bp-m)" />
+      <line x1={x} y1="518" x2={x} y2="564" stroke="var(--tinta-2)" stroke-width="1.1" marker-start="url(#bp-m)" marker-end="url(#bp-m)" />
+    </>
+  ))}
+  {[0, 1, 2, 3].map((i) => (
+    <line x1={xs[i] + CW} y1="212" x2={xs[i + 1] - 2} y2="212" stroke="var(--tinta)" stroke-width="1.4" marker-end="url(#bp-k)" />
+  ))}
+  <g stroke="var(--acento)" stroke-width="1.2" fill="none">
+    <path d="M429,58 V48 Q429,40 421,40 H283 Q275,40 275,48 V56" marker-end="url(#bp-c)" />
+    <path d="M837,58 V48 Q837,40 829,40 H487 Q479,40 479,48 V56" marker-end="url(#bp-c)" />
+    <path d="M1061,58 V20 Q1061,12 1053,12 H233 Q225,12 225,20 V56" marker-end="url(#bp-c)" />
+    <path d="M661,40 Q653,40 653,48 V56" marker-end="url(#bp-c)" />
+  </g>
+  <rect x="323.65" y="31" width="56.7" height="18" fill="var(--papel)" /><text x="352" y="44.5" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--acento)">reitera</text>
+  <rect x="719.45" y="31" width="81.1" height="18" fill="var(--papel)" /><text x="760" y="44.5" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--acento)">otra pasada</text>
+  <rect x="501.8" y="3" width="282.4" height="18" fill="var(--papel)" /><text x="643" y="16.5" text-anchor="middle" font-size="13.5" font-style="italic" fill="var(--acento)">autoentrevista: vuelve a F1 con lo aprendido</text>
+  {marcas.map((m) => { const p = marcaPos(m.r, m.c); return (
+    <g>
+      {m.tipo === 'decision' && <rect x={p.x - 7} y={p.y - 7} width="14" height="14" transform={`rotate(45 ${p.x} ${p.y})`} fill="var(--papel)" stroke="var(--tinta)" stroke-width="1.1" />}
+      {(m.tipo === 'fallo') && <path d={`M${p.x},${p.y - 10} L${p.x + 10},${p.y + 8} L${p.x - 10},${p.y + 8} Z`} fill="var(--acento)" stroke="var(--papel)" stroke-width="1" />}
+      {m.tipo === 'control' && <rect x={p.x - 8} y={p.y - 8} width="16" height="16" fill="var(--tinta)" stroke="var(--papel)" stroke-width="1" />}
+      {m.tipo === 'espera' && <circle cx={p.x} cy={p.y} r="8" fill="var(--papel)" stroke="var(--tinta)" stroke-width="1.1" stroke-dasharray="2 2" />}
+      <text x={p.x} y={p.y + (m.tipo === 'fallo' ? 5 : 3.4)} text-anchor="middle" font-size="9.5" font-weight="600" fill={m.tipo === 'decision' || m.tipo === 'espera' ? 'var(--tinta)' : 'var(--papel)'}>{m.n}</text>
+    </g> ); })}
+  <line x1="0" y1="654" x2={W} y2="654" stroke="var(--tinta-3)" stroke-width="1" />
+  <text x="8" y="674" font-family="var(--mono)" font-size="8.6" font-weight="500" fill="var(--tinta-2)" letter-spacing="1.2">LECTURA</text>
+  {leyenda.map((l, j) => { const x = 96 + (j % 3) * 362; const yy = 672 + Math.floor(j / 3) * 28; return (
+    <g>
+      {l.tipo === 'decision' && <rect x={x - 7} y={yy - 7} width="14" height="14" transform={`rotate(45 ${x} ${yy})`} fill="var(--papel)" stroke="var(--tinta)" stroke-width="1.1" />}
+      {l.tipo === 'fallo' && <path d={`M${x},${yy - 10} L${x + 10},${yy + 8} L${x - 10},${yy + 8} Z`} fill="var(--acento)" stroke="var(--papel)" stroke-width="1" />}
+      {l.tipo === 'control' && <rect x={x - 8} y={yy - 8} width="16" height="16" fill="var(--tinta)" stroke="var(--papel)" stroke-width="1" />}
+      {l.tipo === 'espera' && <circle cx={x} cy={yy} r="8" fill="var(--papel)" stroke="var(--tinta)" stroke-width="1.1" stroke-dasharray="2 2" />}
+      <text x={x} y={yy + (l.tipo === 'fallo' ? 5 : 3.4)} text-anchor="middle" font-size="9.5" font-weight="600" fill={l.tipo === 'decision' || l.tipo === 'espera' ? 'var(--tinta)' : 'var(--papel)'}>{l.n}</text>
+      <text x={x + 18} y={yy + 4.3} font-size="12" fill="var(--tinta)">{l.t}</text>
+    </g> ); })}
+  <g font-size="11" fill="var(--tinta-2)">
+    <line x1="96" y1="726" x2="126" y2="726" stroke="var(--tinta-2)" stroke-width="1.1" marker-end="url(#bp-m)" />
+    <text x="134" y="730">pide o entrega</text>
+    <line x1="250" y1="726" x2="280" y2="726" stroke="var(--tinta-2)" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#bp-m)" />
+    <text x="288" y="730">devuelve</text>
+    <line x1="384" y1="726" x2="414" y2="726" stroke="var(--tinta)" stroke-width="1.4" marker-end="url(#bp-k)" />
+    <text x="422" y="730">avance de la arquitecta</text>
+    <line x1="594" y1="726" x2="624" y2="726" stroke="var(--acento)" stroke-width="1.2" marker-end="url(#bp-c)" />
+    <text x="632" y="730">retorno entre momentos</text>
+    <rect x="806" y="718" width="22" height="14" fill="var(--papel-2)" stroke="var(--tinta-2)" />
+    <text x="836" y="730">oculto para la arquitecta</text>
+  </g>
+</svg>

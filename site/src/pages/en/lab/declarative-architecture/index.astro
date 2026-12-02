@@ -1,22 +1,21 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import TituloDossier from '../../../../components/TituloDossier.astro';
 ---
 <Base lang="en" title="Declarative architecture · Lab" description="Research design: from drawing to declaring. Field work pending; the language manual is in Spanish.">
-  <div class="pagina">
-    <p class="kicker">Lab · Research design</p>
+  <div class="pagina dossier-pagina dossier">
+    <TituloDossier actual="01" />
+    <p class="kicker">Lab · Dossier · 01 Investigación</p>
     <h1>Declarative architecture assisted by AI</h1>
     <p>From drawing to declaring: the architect states what a space must fulfil, in words she can revise, and an agent derives code and geometry from it.</p>
     <p>
       This page presents the study design. Field work is pending and no
       results are reported here. The research question, objectives and scope
-      are stated in Spanish on the <a href="/lab/arquitectura-declarativa/">research entry page (in Spanish)</a>.
+      are stated in Spanish on the research entry page.
       The working material is a language manual in Spanish that reads as a set
       of drawing sheets.
     </p>
-    <ul>
-      <li><a href="/lab/arquitectura-declarativa/">Research entry page (in Spanish)</a></li>
-      <li><a href="/lab/arquitectura-declarativa/manual/">Language manual (in Spanish)</a></li>
-    </ul>
+    <p class="nota">The manual is in Spanish.</p>
   </div>
 </Base>
 
@@ -25,6 +24,5 @@ import Base from '../../../../layouts/Base.astro';
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   p { margin: 0; }
-  ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-1); }
-  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+  .nota { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 </style>

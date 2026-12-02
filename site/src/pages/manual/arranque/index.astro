@@ -1,0 +1,107 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TituloDossier from '../../../components/TituloDossier.astro';
+import '../../../styles/manual-arquitectura.css';
+import { entradas } from '../../../lib/manual';
+import { CAMPOS, FICHA_ORDEN, MAPA_ORDEN, bloqueTexto } from '../../../lib/arranque.mjs';
+
+const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const ficha = entradas.find((e) => e.numero === '09')!;
+const mapa = entradas.find((e) => e.numero === '10')!;
+const slugDe = (numero: string) => entradas.find((e) => e.numero === numero)!.slug;
+const bloqueFicha = bloqueTexto(ficha.secciones.find((s) => s.titulo === 'Así se entiende mejor')!.html);
+const bloqueMapa = bloqueTexto(mapa.secciones.find((s) => s.titulo === 'Así se entiende mejor')!.html);
+const grupos = [...new Set(CAMPOS.map((c) => c.grupo))];
+---
+<Base title="Componer el arranque · Manual de arquitectura declarativa" description="Compón el mensaje de arranque llenando la ficha de reglas (lámina 09) y el mapa de rejilla (lámina 10): un solo mensaje listo para copiar. Nada se envía a ningún servidor.">
+  <div class="manual dossier">
+    <TituloDossier actual="02" herramientaActual="arranque" />
+    <header>
+      <p class="kicker">Lab · Dossier · 02 Practicar · Arranque</p>
+      <h1>Componer el arranque</h1>
+      <p class="lead">Llena los huecos de la ficha de reglas (lámina 09) y del mapa de rejilla (lámina 10). El mensaje se compone abajo, listo para copiar. Los huecos vacíos quedan marcados [por completar].</p>
+    </header>
+
+    <div class="arranque" id="arranque">
+      {grupos.map((g) => (
+        <fieldset class="grupo-campos" data-grupo={g}>
+          <legend>{g}</legend>
+          {CAMPOS.filter((c) => c.grupo === g).map((c) => (
+            <div class="campo">
+              <label for={`campo-${c.id}`}>{c.etiqueta}</label>
+              <input id={`campo-${c.id}`} name={c.id} type="text" autocomplete="off" data-campo={c.id} />
+            </div>
+          ))}
+        </fieldset>
+      ))}
+
+      <section class="seccion mensaje" aria-labelledby="mensaje-t">
+        <h2 id="mensaje-t">Mensaje de arranque</h2>
+        <output id="mensaje-arranque" aria-live="polite">
+          <pre id="bloque-ficha">{bloqueFicha}</pre>
+          <pre id="bloque-mapa">{bloqueMapa}</pre>
+        </output>
+        <div>
+          <button type="button" class="copiar-btn" id="copiar-mensaje">Copiar mensaje</button>
+          <p class="estado-copia" id="estado-mensaje" aria-live="polite"></p>
+        </div>
+        <p class="nota-js">Sin JavaScript ves aquí los bloques originales; el copiado y el borrador automático necesitan JavaScript. Nada se envía a ningún servidor: el borrador vive solo en tu navegador.</p>
+      </section>
+
+      <section class="seccion" aria-label="Completar el arranque">
+        <h2>Para completar el arranque</h2>
+        <ul>
+          <li><a href={`/manual/laminas/#${slugDe('13')}`}>Registro gráfico: grises, segmentadas y grosores (lámina 13) →</a></li>
+          <li><a href={`/manual/laminas/#${slugDe('11')}`}>La vista se pide con nombre y ángulo (lámina 11) →</a></li>
+          <li><a href={`/manual/laminas/#${slugDe('12')}`}>La axonometría con despiece y explicación (lámina 12) →</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="nota-construccion">{NOTA}</p>
+  </div>
+</Base>
+
+<script
+  type="application/json"
+  id="arranque-data"
+  set:html={JSON.stringify({ bloqueFicha, bloqueMapa, fichaOrden: FICHA_ORDEN, mapaOrden: MAPA_ORDEN }).replace(/</g, '\\u003c')}
+></script>
+<script>
+import { rellenar } from '../../../lib/arranque.mjs';
+
+const data = JSON.parse(document.getElementById('arranque-data').textContent);
+const { bloqueFicha, bloqueMapa, fichaOrden, mapaOrden } = data;
+const CLAVE = 'atm-arranque-v1';
+const salida = document.querySelector('#mensaje-arranque');
+const preFicha = document.querySelector('#bloque-ficha');
+const preMapa = document.querySelector('#bloque-mapa');
+const estado = document.querySelector('#estado-mensaje');
+const campos = [...document.querySelectorAll('[data-campo]')];
+const leer = () => Object.fromEntries(campos.map((c) => [c.dataset.campo, c.value]));
+const componer = () => {
+  const valores = leer();
+  preFicha.textContent = rellenar(bloqueFicha, fichaOrden, valores);
+  preMapa.textContent = rellenar(bloqueMapa, mapaOrden, valores);
+};
+try {
+  const borrador = JSON.parse(localStorage.getItem(CLAVE) ?? '{}');
+  campos.forEach((c) => { if (typeof borrador[c.dataset.campo] === 'string') c.value = borrador[c.dataset.campo]; });
+} catch { /* borrador ilegible: se empieza en blanco */ }
+componer();
+campos.forEach((c) => c.addEventListener('input', () => {
+  componer();
+  try { localStorage.setItem(CLAVE, JSON.stringify(leer())); } catch { /* sin almacenamiento: se sigue sin guardar */ }
+}));
+document.querySelector('#copiar-mensaje').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(salida.innerText);
+    estado.textContent = 'Mensaje copiado.';
+  } catch {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.selectAllChildren(salida);
+    estado.textContent = 'Mensaje seleccionado; copia con tu teclado.';
+  }
+});
+</script>

@@ -1,13 +1,13 @@
 {
   "name": "atmosferas",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist",
+    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist && node scripts/verify-practicas.mjs dist",
     "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {
