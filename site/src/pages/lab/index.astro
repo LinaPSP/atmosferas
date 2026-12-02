@@ -18,7 +18,10 @@ import TarjetaLinea from '../../components/TarjetaLinea.astro';
 </Base>
 
 <style>
-  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  .pagina { max-width: 72rem; margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  @media (min-width: 1200px) {
+    .pagina { max-width: 90rem; }
+  }
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
 </style>

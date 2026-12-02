@@ -52,8 +52,8 @@ for (const e of manual) {
     throw new Error(`practicas: landing sin enlace a la lámina ${e.numero}`);
   }
 }
-const respuestas = (landing.match(/<article class="respuesta"/g) ?? []).length;
-if (respuestas !== manual.length) throw new Error(`practicas: landing con ${respuestas} respuestas, son ${manual.length}`);
+const respuestas = (landing.match(/<details class="pregunta"/g) ?? []).length;
+if (respuestas !== manual.length) throw new Error(`practicas: landing con ${respuestas} preguntas plegables, son ${manual.length}`);
 
 // R2: el compositor nace de las plantillas 09 y 10.
 const ficha = manual.find((e) => e.numero === '09');

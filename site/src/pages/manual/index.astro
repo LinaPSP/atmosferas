@@ -2,13 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
 import '../../styles/manual-arquitectura.css';
-import { entradas, listaSituaciones, porSituacion, seccion, textoPlano, verSesion } from '../../lib/manual';
+import { listaSituaciones, porSituacion, seccion, verSesion } from '../../lib/manual';
 
 const NOTA = 'Manual en construcción · S01–S04 · se actualiza con S05';
-const buscable = (slug: string) => {
-  const e = entradas.find((x) => x.slug === slug)!;
-  return textoPlano(e.pregunta + ' ' + e.secciones.map((s) => textoPlano(s.html)).join(' ')).toLowerCase();
-};
 ---
 <Base title="¿Qué digo cuando…? · Manual de arquitectura declarativa" description="El manual de lenguaje empieza por tu momento: elige cuándo estás, encuentra tu pregunta y copia la frase propuesta con su porqué y su lámina.">
   <div class="manual dossier">
@@ -19,70 +15,58 @@ const buscable = (slug: string) => {
       <p class="lead">Elige tu momento, encuentra tu pregunta y copia la frase. Cada respuesta trae su porqué, la cita que la originó y su lámina completa.</p>
     </header>
 
-    <section class="controles" aria-label="Filtrar por momento">
-      <div class="grupo" role="group" aria-label="Filtrar por momento">
-        <span class="nombre">Momento</span>
-        <button type="button" data-momento="todos" aria-pressed="true">Todos</button>
-        {listaSituaciones.map((s) => <button type="button" data-momento={s.id} aria-pressed="false">{s.titulo}</button>)}
-      </div>
-      <div class="busqueda">
-        <label for="q">Buscar</label>
-        <input id="q" type="search" name="q" autocomplete="off" placeholder="rejilla, ejes, vista…" />
-      </div>
-      <p class="conteo" id="conteo" role="status">{entradas.length} respuestas</p>
-    </section>
+    <div class="controles-manual" role="group" aria-label="Abrir o cerrar todas las secciones">
+      <button type="button" id="desplegar-todo">Desplegar todo</button>
+      <button type="button" id="recoger-todo">Recoger todo</button>
+    </div>
 
-    {listaSituaciones.map((s) => {
+    {listaSituaciones.map((s, i) => {
       const items = porSituacion(s.id);
       return (
-        <section class="momento" id={`sit-${s.id}`} data-momento={s.id} aria-labelledby={`sit-${s.id}-t`}>
-          <div class="momento-cabecera">
+        <details class="situacion" id={`sit-${s.id}`} open={i === 0 ? true : undefined}>
+          <summary class="situacion-resumen" aria-labelledby={`sit-${s.id}-t`}>
             <span class="num">Momento</span>
-            <h2 id={`sit-${s.id}-t`}>{s.titulo}</h2>
-            <p>{s.cuando}</p>
-          </div>
-          <ul class="indice">
-            {items.map((e) => (
-              <li data-busqueda={buscable(e.slug)}>
-                <a href={`#${e.slug}`}>{e.pregunta}</a>
-              </li>
-            ))}
-          </ul>
+            <span class="situacion-titulo" id={`sit-${s.id}-t`}>{s.titulo}</span>
+            <span class="situacion-cuando">{s.cuando}</span>
+            <span class="situacion-cuenta">{items.length} {items.length === 1 ? 'pregunta' : 'preguntas'}</span>
+          </summary>
           {items.map((e) => {
             const mejor = seccion(e, 'Así se entiende mejor')!;
             const porque = seccion(e, 'Por qué');
             const dicho = seccion(e, 'Así se dijo');
             return (
-              <article class="respuesta" id={e.slug} data-momento={s.id} data-busqueda={buscable(e.slug)} aria-labelledby={`${e.slug}-t`}>
-                <h3 id={`${e.slug}-t`}>{e.pregunta}</h3>
-                <section class="seccion frase" aria-label="Así se entiende mejor, propuesta">
-                  <h4>Así se entiende mejor <span class="etiqueta">· propuesta</span></h4>
-                  <div class="frase-texto" set:html={mejor.html} />
-                  <div>
-                    <button type="button" class="copiar-btn">Copiar frase</button>
-                    <p class="estado-copia" aria-live="polite"></p>
-                  </div>
-                </section>
-                {porque && (
-                  <section class="seccion" aria-label="Por qué">
-                    <h4>Por qué</h4>
-                    <div set:html={porque.html} />
+              <details class="pregunta" id={e.slug}>
+                <summary class="pregunta-resumen"><span id={`${e.slug}-t`}>{e.pregunta}</span></summary>
+                <div class="pregunta-cuerpo">
+                  <section class="seccion frase" aria-label="Así se entiende mejor, propuesta">
+                    <h4>Así se entiende mejor <span class="etiqueta">· propuesta</span></h4>
+                    <div class="frase-texto" set:html={mejor.html} />
+                    <div>
+                      <button type="button" class="copiar-btn">Copiar frase</button>
+                      <p class="estado-copia" aria-live="polite"></p>
+                    </div>
                   </section>
-                )}
-                {dicho && (
-                  <section class="seccion" aria-label="Así se dijo, palabras de Lina">
-                    <h4>Así se dijo <span class="etiqueta">· palabras de Lina</span></h4>
-                    <div set:html={dicho.html} />
-                    <ul class="evidencia">
-                      {e.evidencia.map((r) => <li>{verSesion(r)}</li>)}
-                    </ul>
-                  </section>
-                )}
-                <p class="ver-lamina"><a href={`/manual/laminas/#${e.slug}`}>Ver lámina {e.numero} completa →</a></p>
-              </article>
+                  {porque && (
+                    <section class="seccion" aria-label="Por qué">
+                      <h4>Por qué</h4>
+                      <div set:html={porque.html} />
+                    </section>
+                  )}
+                  {dicho && (
+                    <section class="seccion" aria-label="Así se dijo, palabras de Lina">
+                      <h4>Así se dijo <span class="etiqueta">· palabras de Lina</span></h4>
+                      <div set:html={dicho.html} />
+                      <ul class="evidencia">
+                        {e.evidencia.map((r) => <li>{verSesion(r)}</li>)}
+                      </ul>
+                    </section>
+                  )}
+                  <p class="ver-lamina"><a href={`/manual/laminas/#${e.slug}`}>Ver lámina {e.numero} completa →</a></p>
+                </div>
+              </details>
             );
           })}
-        </section>
+        </details>
       );
     })}
 
@@ -91,40 +75,31 @@ const buscable = (slug: string) => {
 </Base>
 
 <script>
-document.documentElement.classList.add('js');
-const btns = [...document.querySelectorAll('button[data-momento]')];
-const q = document.querySelector('#q');
-const conteo = document.querySelector('#conteo');
-let momento = 'todos';
-const encaja = (el) => {
-  const m = momento === 'todos' || el.dataset.momento === momento;
-  const b = !q.value || (el.dataset.busqueda || '').includes(q.value.trim().toLowerCase());
-  return m && b;
+const todasSituaciones = () => [...document.querySelectorAll('details.situacion')];
+const todasPreguntas = () => [...document.querySelectorAll('details.pregunta')];
+const abrirAncla = () => {
+  const id = location.hash.replace(/^#/, '');
+  if (!id) return;
+  const destino = document.getElementById(CSS.escape(id));
+  if (!destino || !destino.classList.contains('pregunta')) return;
+  const situacion = destino.closest('details.situacion');
+  if (situacion) situacion.open = true;
+  destino.open = true;
+  destino.scrollIntoView();
 };
-const aplicar = () => {
-  let n = 0;
-  document.querySelectorAll('.respuesta').forEach((el) => {
-    const ok = encaja(el);
-    el.hidden = !ok;
-    if (ok) n++;
-  });
-  document.querySelectorAll('.momento').forEach((sec) => {
-    const visibles = [...sec.querySelectorAll('.respuesta')].filter((el) => !el.hidden);
-    sec.hidden = visibles.length === 0;
-  });
-  document.querySelectorAll('.indice li').forEach((el) => { el.hidden = !encaja(el); });
-  conteo.textContent = `${n} respuesta${n === 1 ? '' : 's'}`;
-};
-btns.forEach((b) => b.addEventListener('click', () => {
-  btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
-  b.setAttribute('aria-pressed', 'true');
-  momento = b.dataset.momento;
-  aplicar();
-}));
-q.addEventListener('input', aplicar);
-document.querySelectorAll('.respuesta').forEach((art) => {
+document.querySelector('#desplegar-todo')?.addEventListener('click', () => {
+  todasSituaciones().forEach((d) => { d.open = true; });
+  todasPreguntas().forEach((d) => { d.open = true; });
+});
+document.querySelector('#recoger-todo')?.addEventListener('click', () => {
+  todasPreguntas().forEach((d) => { d.open = false; });
+  todasSituaciones().forEach((d) => { d.open = false; });
+});
+window.addEventListener('hashchange', abrirAncla);
+abrirAncla();
+document.querySelectorAll('details.pregunta').forEach((art) => {
   const copiar = art.querySelector('.copiar-btn');
-  copiar.addEventListener('click', async () => {
+  copiar?.addEventListener('click', async () => {
     const estado = art.querySelector('.estado-copia');
     const frase = art.querySelector('.frase-texto');
     try {

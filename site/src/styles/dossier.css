@@ -17,8 +17,13 @@
   gap: var(--espacio-4);
   min-width: 0;
 }
+@media (min-width: 1200px) {
+  .dossier-pagina { max-width: 90rem; }
+}
 .dossier-pagina > * { min-width: 0; }
+/* La prosa guarda la medida; las figuras usan el contenedor completo. */
 .dossier-texto { max-width: var(--medida-linea); }
+.dossier-pagina .lamina { --lamina-max: 100%; }
 
 .dossier h1,
 .dossier h2,
@@ -37,6 +42,8 @@
   outline-offset: 2px;
 }
 .tabla-desborde table { min-width: 36rem; }
+/* Bajo 1024 px el dibujo guarda un ancho legible dentro de su propio marco;
+   desde 1024 px escala al ancho del contenedor, sin scroll. */
 .lamina-ancha svg { min-width: 72rem; width: 100%; height: auto; }
 .lamina-ancha-aviso {
   font-family: var(--mono);
@@ -44,6 +51,8 @@
   color: var(--tinta-2);
   margin: 0;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+  .lamina-ancha { overflow-x: visible; }
+  .lamina-ancha svg { min-width: 0; }
   .lamina-ancha-aviso { display: none; }
 }

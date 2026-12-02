@@ -66,15 +66,15 @@ const ficha = (s: { codigo: string; modelo: string; superficie: string | null; e
         un agente puede traducir, y de derivar de allí el código y la
         geometría, que luego se contrastan con lo declarado.
       </p>
-      <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de las dos capas de declaración">
+      <div class="tabla-desborde capas" tabindex="0" role="region" aria-label="Tabla de las dos capas de declaración">
       <table>
         <caption>Dos capas de declaración: intención y geometría</caption>
         <thead>
           <tr><th scope="col">Capa</th><th scope="col">Quién declara</th><th scope="col">Lenguaje</th><th scope="col">Qué deja</th></tr>
         </thead>
         <tbody>
-          <tr><td>1. Intención</td><td>La arquitecta</td><td>Palabras que la arquitecta puede revisar</td><td>Lo que el espacio debe cumplir</td></tr>
-          <tr><td>2. Geometría</td><td>El agente</td><td>Código</td><td>Geometría que se contrasta con lo declarado</td></tr>
+          <tr><td data-label="Capa">1. Intención</td><td data-label="Quién declara">La arquitecta</td><td data-label="Lenguaje">Palabras que la arquitecta puede revisar</td><td data-label="Qué deja">Lo que el espacio debe cumplir</td></tr>
+          <tr><td data-label="Capa">2. Geometría</td><td data-label="Quién declara">El agente</td><td data-label="Lenguaje">Código</td><td data-label="Qué deja">Geometría que se contrasta con lo declarado</td></tr>
         </tbody>
       </table>
       </div>
@@ -161,7 +161,7 @@ const ficha = (s: { codigo: string; modelo: string; superficie: string | null; e
           <Blueprint />
         </div>
       </Lamina>
-      <p class="lamina-ancha-aviso" aria-hidden="true">Lámina completa · se desplaza en horizontal</p>
+      <p class="lamina-ancha-aviso">Desliza para ver el servicio completo</p>
       <section aria-labelledby="lectura" class="dossier-texto">
         <h3 id="lectura">Cómo leer la lámina</h3>
         <p>
@@ -233,6 +233,26 @@ const ficha = (s: { codigo: string; modelo: string; superficie: string | null; e
   caption { text-align: left; font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); padding-bottom: var(--espacio-1); }
   th, td { text-align: left; padding: 0.5rem 0.75rem; border: var(--plumilla-025) solid var(--tinta-2); vertical-align: top; background: var(--papel); }
   th { font-family: var(--mono); font-size: var(--tipo-1); font-weight: 500; }
+  /* Bajo 600 px "Las dos capas" apila: una tarjeta por capa, etiqueta antes del valor. */
+  @media (max-width: 599px) {
+    .capas { overflow-x: visible; }
+    .capas table, .capas tbody, .capas tr, .capas td { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+    .capas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .capas tbody { display: grid; gap: var(--espacio-2); }
+    .capas tr { border: var(--plumilla-050) solid var(--tinta); }
+    .capas td { border: 0; border-bottom: var(--plumilla-025) solid var(--tinta-3); }
+    .capas td:last-child { border-bottom: 0; }
+    .capas td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--mono);
+      font-size: var(--tipo-1);
+      color: var(--tinta-2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+  }
   ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-2); }
   ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
   .bitacora { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
