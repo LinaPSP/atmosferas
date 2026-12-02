@@ -1,0 +1,557 @@
+[
+  {
+    "numero": "01",
+    "slug": "la-rejilla-manda",
+    "titulo": "La rejilla manda y lo interior resulta",
+    "tipo": "principio",
+    "fase": "F4",
+    "estado": "propuesta",
+    "evidencia": [
+      "S02@30:29",
+      "S02/recap",
+      "S02/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Primero se declara qué manda y qué resulta: la rejilla fija las medidas entre ejes y las cotas interiores resultan de ella. Ninguna medida interior recalcula la rejilla.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«no cambiamos la espacialidad no cambiamos la zonificación… que la cota la cota externa de cada módulo tiene que medir 4 metros no 3.70» (<code>S02@30:29</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «La rejilla es de 9 módulos de 4,00 m por 4,00 m entre ejes; la cota externa de cada módulo mide 4,00 m. Las cotas internas resultan de descontar el espesor de los muros y los retrocesos del diseño; ninguna medida interior cambia la rejilla».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El modelo armaba los ejes desde las medidas libres y deducía totales que Lina nunca dio, como los 16 m de A a E. Lo que necesitaba no era otra tabla de medidas sino la regla de qué manda: la rejilla fija, lo interior resulta.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina reiteró que la cota externa de cada módulo mide 4 metros y dejó la rejilla de 9 cuadrados como principio que no cambia (<code>S02@30:29</code>). Después pidió verificar 12 metros por cada lado y que ese total no puede cambiar (<code>S02@33:08</code>); la versión siguiente tomó la rejilla como fija y las medidas libres resultaron de ella (S02/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "02",
+    "slug": "cota-interna-y-cota-externa",
+    "titulo": "Cota interna y cota externa se declaran por separado",
+    "tipo": "principio",
+    "fase": "F4",
+    "estado": "propuesta",
+    "evidencia": [
+      "S02@28:50",
+      "S02/recap",
+      "S02/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Toda medida que se dicta lleva su apellido: interna (sin muros) o externa (entre ejes). Sin ese apellido, el modelo mezcla unas con otras y las cuentas no cierran.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«que es un espacio modular de 4 por 4 metros… hay un descuento de los muros, por eso te estoy hablando de 3.70 de esa sección… si acotas por fuera van a estar los 4 metros» (<code>S02@28:50</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Módulo de 4,00 m por 4,00 m entre ejes A–B y 1–2. Cota externa: 4,00 m. Cota interna: 3,70 m, descontando muros de 0,15 m por cara. En adelante, cada medida que dicte viene con su apellido: interna o externa».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El modelo buscaba cuadrar las cuentas desde adentro y preguntaba si en los ejes compartidos había uno o dos muros. Necesitaba la convención de acotado: por dentro van las secciones sin muro y en lo general las secciones exactas entre ejes.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina puso el ejemplo del módulo de 4 por 4 para dejar claro el descuento de los muros (<code>S02@28:50</code>). Después reiteró que la externa mide 4 metros y la interna 3,70 según el espacio (<code>S02@30:29</code>); el cierre validó cotas externas e internas con la zonificación ya fijada (<code>S02@38:46</code>, S02/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "03",
+    "slug": "ubicar-cada-zona-por-coordenadas",
+    "titulo": "Ubicar cada zona por coordenadas de ejes",
+    "tipo": "patron",
+    "fase": "F1",
+    "estado": "propuesta",
+    "evidencia": [
+      "S01@20:22",
+      "S01/recap",
+      "S01/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada zona queda amarrada a su par de ejes en las dos direcciones: letras en una, números en la otra. Dicho solo por nombre, un espacio queda flotando y el modelo lo acomoda donde le cabe.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Exactamente en la rotulación A1 vamos a encontrar el área privada donde está la habitación principal, el baño privado y el área auxiliar… el eje A, B, C y D, donde vamos a encontrar entonces la habitación principal, el baño privado y la habitación privada auxiliar» (<code>S01@20:22</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Zona privada en crujía A–D entre ejes 1–2: habitación principal en A–B, baño privado en B–C, habitación auxiliar en C–D; área progresiva de 4,00 m por 4,00 m anexa. Cada zona con su par de ejes en las dos direcciones».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Ubicar por coordenadas deja cada espacio amarrado a la rejilla: el modelo ya no decide la posición, solo la registra. Cuando Lina definió los ejes y ubicó cada zona por coordenadas, todo encajó de inmediato (S01/lecciones).</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El modelo trasladó las cotas por ejes a la planta corregida (S01/recap) y Lina validó que los ejes A, B, C, D, E y 1 y 2 estaban bien (<code>S01@22:22</code>). La franja siguiente se declaró igual, por coordenadas entre ejes (<code>S01@21:26</code>, S01/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "04",
+    "slug": "pegado-al-eje-con-medida-y-direccion",
+    "titulo": "Pegado al eje se dice con eje, medida y dirección",
+    "tipo": "patron",
+    "fase": "F1",
+    "estado": "propuesta",
+    "evidencia": [
+      "S02@15:58",
+      "S02/recap",
+      "S02/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Todo elemento adosado se declara con tres datos: el eje de apoyo, la medida y la dirección entre ejes. Decir solo «pegado» deja el elemento flotando.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Sí, la barra, entonces, va pegada al eje 2, arranca desde el eje 2, con 2.20 hacia el eje 3» (<code>S02@15:58</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Barra de 1,78 m por 2,20 m pegada al eje 2, con los 2,20 m medidos desde el eje 2 hacia el eje 3. Eje de apoyo, medida y dirección, en ese orden».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>En el esquema en texto la barra se veía centrada aunque Lina la había descrito pegada al eje 2 (S02/recap). «Pegado» sin eje de apoyo ni dirección no alcanza para fijar un elemento: el dibujo lo centra por defecto.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina fijó la barra desde el eje 2 hacia el 3 como mobiliario sencillo de una zona abierta (<code>S02@15:58</code>, S02/recap). El acceso quedó fijado con la misma fórmula, a partir del eje D un metro hacia el eje E (<code>S02@20:46</code>, S02/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "05",
+    "slug": "nombres-que-se-parecen-se-confunden",
+    "titulo": "Nombres que se parecen se confunden",
+    "tipo": "antipatron",
+    "fase": "F1",
+    "estado": "propuesta",
+    "evidencia": [
+      "S01@09:29",
+      "S01/recap",
+      "S01/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Dos espacios con nombres parecidos, dichos en la misma pasada y sin apellido distinto, terminan con las medidas cambiadas. Cada espacio necesita un nombre único desde la primera vez que se nombra.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Justo en la mitad estaría el baño social… Te daré las medidas iniciales de la habitación principal. Por un lado tiene tres metros descontando muros por tres setenta» (<code>S01@09:29</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Baño social BS-01 en [ejes]; baño privado BP-01 en [ejes]; habitación principal HP-01 en [ejes] de 3,00 m por 3,70 m descontando muros. Nombres únicos que no comparten palabra inicial, fijados antes de dar medidas».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Hubo cruces entre baño privado y baño social en los nombres de los espacios (S01/lecciones). Con nombres casi iguales, las medidas que se dictan para uno caen sobre el otro y el cruce solo se ve cuando el dibujo ya está trazado.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El modelo anotó la habitación principal con su medida (S01/recap), pero los nombres de los baños se cruzaron (S01/lecciones). El orden solo quedó fijo cuando Lina pasó a declarar cada espacio por coordenadas entre ejes (<code>S01@19:44</code>, S01/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "06",
+    "slug": "direcciones-relativas-sin-ejes",
+    "titulo": "Direcciones relativas sin ejes no ubican",
+    "tipo": "antipatron",
+    "fase": "transversal",
+    "estado": "propuesta",
+    "evidencia": [
+      "S01@07:35",
+      "S01/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>«A la izquierda», «al otro lado» o «hacia el otro módulo» dependen del punto de vista del recorrido. Sin ejes de llegada, cada espacio queda sin amarre.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Atravesamos la sala de estar y encontraremos la zona privada. A la izquierda serían dos habitaciones y un baño» (<code>S01@07:35</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Desde el hall recibidor, entre ejes 2–3, la zona privada queda hacia los ejes 1–2: habitación 1 en [ejes], habitación 2 en [ejes], baño en [ejes]. Izquierda y derecha se traducen a ejes antes de declarar».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La dirección relativa describe el recorrido de quien habla, no la posición en la rejilla. El modelo la registra como intención de recorrido y ubica los espacios donde le caben, porque no recibió coordenadas de llegada.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El modelo registró el acceso central que articula lo social con el bloque privado (S01/recap). Las ubicaciones exactas solo quedaron fijas cuando Lina pasó a declarar cada zona por coordenadas entre ejes (<code>S01@19:44</code>, S01/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "07",
+    "slug": "pedir-el-dibujo-sin-decir-la-vista",
+    "titulo": "Pedir el dibujo sin decir la vista",
+    "tipo": "antipatron",
+    "fase": "F2",
+    "estado": "propuesta",
+    "evidencia": [
+      "S02@22:36",
+      "S02/recap",
+      "S02/lecciones",
+      "S03@04:37"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>«Dibújalo» no dice en qué vista: 2D, esquema o 3D. Pedido sin vista, la primera versión sale en la vista que el modelo supone.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Vamos a dar paso entonces al dibujo… Dibujalo por favor» (<code>S02@22:36</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Dibújalo en 2D: planta a escala con ejes A–[letra] y 1–[número], muros, cotas internas y externas, norte y módulo progresivo. La vista se pide con nombre: 2D, esquema o 3D».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El modelo leyó «dibújalo» como 2D sin que Lina lo confirmara (S02/recap). La pregunta por el frente, 2D o 3D, había quedado abierta varios turnos (S02/recap, S02/lecciones): pedir la vista con nombre cierra esa pregunta antes de trazar.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El modelo entregó la primera versión con supuestos y conflictos marcados en el dibujo (S02/recap) y Lina la adoptó como zonificación antes de abrir el paréntesis del acotado (<code>S02@22:50</code>). En la otra pasada, el primer «dibújalo» salió sobre una huella que no era la volumetría esperada y hubo que corregirla por coordenadas (<code>S01@17:52</code>, S01/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "08",
+    "slug": "abrir-o-confinar-se-dice-en-voz-alta",
+    "titulo": "Abrir o confinar se dice en voz alta",
+    "tipo": "patron",
+    "fase": "F4",
+    "estado": "propuesta",
+    "evidencia": [
+      "S01@26:41",
+      "S01/recap",
+      "S01/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Que un tramo quede abierto o confinado no se da por sentado: se nombra el tramo entre ejes y se dice qué muros se quitan y cuáles se quedan. Lo abierto que solo se dijo una vez se vuelve a cerrar.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«no es necesario los muros interiores entre la sala social y la cocina, no vamos a confinar la cocina, puedes quitar los muros divisorios de la cocina y de la sala» (<code>S01@26:41</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Franja 2–3 entre ejes C–E: planta libre continua; sin muros divisorios entre cocina y sala social. Todo muro que se quita o se deja se nombra por tramo entre ejes».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El dibujo tiende a confinar: donde no se dijo «abierto», aparecen muros. En algunas iteraciones volvieron a aparecer muros interiores que ya se había pedido abrir (S01/lecciones): la apertura hay que decirla por tramo y sostenerla.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El modelo abrió la franja como planta libre continua y Lina lo validó (S01/recap). Aun así hubo que reiterar la apertura y el ajuste de ejes en la pasada siguiente (<code>S01@30:00</code>, S01/recap). La circulación quedó fijada con la misma lógica explícita: solo acotada, sin resalte (<code>S02@16:52</code>).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "09",
+    "slug": "ficha-de-reglas-de-arranque",
+    "titulo": "Ficha de reglas de arranque",
+    "tipo": "plantilla",
+    "fase": "transversal",
+    "estado": "propuesta",
+    "evidencia": [
+      "S02@05:16",
+      "S02/recap",
+      "S02/lecciones",
+      "S03@02:03"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Antes de declarar espacios y medidas se fijan las reglas del ejercicio en cinco líneas: rejilla, muros, acotado y qué es fijo. Sin ficha de reglas, el modelo completa los vacíos con sus propias cuentas.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«vamos a trabajar A, B, C, D y E, no necesitamos más… Vamos a hacer modulación de cuatro por cuatro… Estamos hablando de una rejilla como principio de orden arquitectónico» (<code>S02@05:16</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: copiar la ficha, llenarla y dictarla antes que cualquier espacio. Bloque para copiar:</p><pre><code>FICHA DE REGLAS — [nombre del proyecto]\n1. Rejilla: [fija | libre], módulos de [__] m x [__] m entre ejes.\n2. Ejes: letras de [__] a [__], números de [__] a [__].\n3. Muros: espesor [__] m; el muro va [centrado en el eje | a cara de eje].\n4. Acotado: cotas internas [sin muros] y cotas generales [entre ejes].\n5. Manda: [la rejilla | las medidas libres]; lo fijo: [__]; lo ajustable: [__].\n6. Nombres únicos por espacio: [lista].</code></pre>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>De 4 crujías de 4 m el modelo dedujo 16 m de A a E, medida que Lina nunca dio (S02/recap). La ficha cierra esos vacíos por adelantado: totales, espesores, convención de acotado y qué manda quedan dichos antes de trazar.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina declaró la modulación y los ejes (<code>S02@05:16</code>) y después tuvo que fijar la medida real, 12 metros lineales de A a E, y pedir que se ajustaran las áreas (<code>S02@11:22</code>, S02/recap). Con la regla fijada, los números que Lina dictó después ubicaron cada sección sin nuevas cuentas (<code>S02@13:47</code>, S02/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "10",
+    "slug": "mapa-de-rejilla-por-coordenadas",
+    "titulo": "Mapa de rejilla por coordenadas",
+    "tipo": "plantilla",
+    "fase": "F1",
+    "estado": "propuesta",
+    "evidencia": [
+      "S01@19:44",
+      "S01/recap",
+      "S01/lecciones"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada zona se ubica en el mapa antes de dar sus medidas: ejes en las dos direcciones, módulo, totales y la crujía de cada zona. Con el mapa fijo, las cotas que se dictan después caen en su lugar.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«Vamos a poner al norte de la A a la I, A, B, C, D, E, ejes y hacia el sur, vamos a modular entonces el eje 1, 2, 3 y 4» (<code>S01@19:44</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: copiar el mapa, llenarlo y dictarlo antes que cualquier medida. Bloque para copiar:</p><pre><code>MAPA DE REJILLA — [nombre del proyecto]\nEjes letras (norte a sur): [__], [__], [__], [__], [__].\nEjes números (oeste a este): [__], [__], [__], [__].\nMódulo entre ejes: [__] m x [__] m. Total: [__] m x [__] m.\nZona [nombre] en ejes [__]–[__] / [__]–[__].\nZona [nombre] en ejes [__]–[__] / [__]–[__].\nAdición / sustracción: [dónde y cuánto].</code></pre>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Hasta ese momento el modelo había trazado sobre una huella compacta en vez de la volumetría escalonada sobre los ejes (S01/recap, S01/lecciones). El mapa por coordenadas amarra cada zona a su crujía y no deja la forma de la huella a interpretación.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Con los ejes A–E y 1–4 el modelo corrigió la planta con la volumetría articulada (S01/recap) y Lina validó que los ejes estaban bien (<code>S01@22:22</code>). La privada con su módulo progresivo quedó ubicada en 1–2 y lo social en 2–3 sobre el mismo mapa (<code>S01@20:22</code>, <code>S01@21:26</code>, S01/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "11",
+    "slug": "la-vista-se-pide-con-nombre-y-angulo",
+    "titulo": "La vista se pide con nombre y ángulo",
+    "tipo": "patron",
+    "fase": "F2",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@04:37",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada dibujo se pide nombrando la vista y, cuando es 3D, su ángulo: isometría con su ángulo, corte por su eje, fachada por su eje. La vista con nombre fija qué se va a leer antes de trazar.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra lo que pidió en esa iteración; la cita es su recuento:</p><p>«el tipo de vista y el ángulo que se iba a realizar para una isometría, le solicité un corte, una fachada para tener mayor claridad sobre cómo íbamos construyendo el modelo» (<code>S03@04:37</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Vista 3D: isometría con ángulo [__]. Corte por el eje [__]. Fachada por el eje [__], para leer [__]. Cada vista se pide con su nombre, y la 3D con su ángulo».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Pedir solo «una vista» deja el ángulo a criterio del modelo y varios elementos pueden caer sobre la misma vertical. Con vista y ángulo dichos, el dibujo muestra lo que se quiere leer: cómo se va construyendo el modelo.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Según su narración, esas peticiones fueron atendidas en el segundo resultado gráfico: isométrico, corte y fachada (<code>S03@05:12</code>). Según el recap, la lámina 02 trae isométrico 3D, corte transversal por el eje 2 y fachada longitudinal por el eje A, con una nota de pendientes en el plano sobre tipología, arco y secciones (S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "12",
+    "slug": "la-axonometria-con-despiece-y-explicacion",
+    "titulo": "La axonometría se pide rotada, con despiece y explicación",
+    "tipo": "patron",
+    "fase": "F3",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@06:53",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>La axonometría se declara completa: rotada con su ángulo, con despiece de las partes y con la explicación de cada parte. Pedir solo «una axonometría» deja la rotación y el despiece a criterio del modelo.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra lo que pidió para el tercer gráfico; la cita es su recuento:</p><p>«Para un tercer gráfico le solicitamos una axonometría y un despiece con la explicación» (<code>S03@06:53</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Axonometría ortogonal rotada [__] grados desde el eje [__], elevación [__] grados, con despiece de [__] partes y explicación de cada parte: [__]. Rotación, despiece y explicación se piden juntos».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La isometría simétrica había alineado tres elementos en la misma vertical y la lectura posterior se enredaba. La rotada con su tríada de ángulos separa los elementos y el despiece muestra cada parte con su nombre.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Según su narración, gran parte de esos lineamientos fueron atendidos en el tercer gráfico, pero la representación seguía deficiente y no coincidía con el lineamiento indicado, aunque la nomenclatura técnica estandarizada y la explicación se entienden (<code>S03@07:35</code>, <code>S03@06:09</code>). Según el recap, la lámina 03 trae axonometría ortogonal rotada con tríada de ángulos, planta llave, despiece de 3 plementos frontales, líneas ocultas discontinuas y tabla de nomenclatura estándar, y la lectura se despejó al separar los 6 pilares y la clave (S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "13",
+    "slug": "grises-segmentadas-y-grosores-de-linea",
+    "titulo": "El registro gráfico se declara: grises, segmentadas y grosores",
+    "tipo": "principio",
+    "fase": "F4",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@09:11",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>El estilo del dibujo se declara como parte del pedido: escala de grises, proyecciones con líneas segmentadas y grosores de línea. Sin registro declarado, cada lámina sale en el lenguaje que el modelo supone.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra lo que pidió para la lámina; la cita es su recuento:</p><p>«le solicité que cambiáramos este lenguaje visual a un lenguaje dentro de escala de grises, proyecciones con líneas segmentadas, grosores de línea» (<code>S03@09:11</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Registro gráfico: escala de grises. Proyecciones con líneas segmentadas. Grosores de línea según [__]. Lámina [__], escala [__]. El registro se declara antes de componer la lámina».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El lenguaje arquitectónico es estandarizado y se lee en escala de grises: cada recurso —despiece, acotado, vista— responde a su forma adecuada de mostrarse. Declarar el registro evita iterar toda una lámina solo para cambiarle el estilo.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Según su narración, las versiones anteriores salían en un lenguaje colorido y fuerte que pedía correcciones de forma, estética y color (<code>S03@05:12</code>, <code>S03@07:35</code>). Según el recap, el panel final salió monocromático, con memoria en 4 pasos y explotada en 4 capas (S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "14",
+    "slug": "el-plano-explica-el-texto-se-acota",
+    "titulo": "El plano explica; el texto se acota",
+    "tipo": "principio",
+    "fase": "transversal",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@09:28",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>La lámina la explica el dibujo y el texto va acotado: solo lo necesario y nada más. Un párrafo largo sobre el plano compite con lo que la parte gráfica ya dice.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra lo que pidió para la lámina; las citas son su recuento:</p><p>«le solicitamos que fuera más acotada la información, la explicación, no es necesario abarcar en texto» (<code>S03@09:28</code>)</p><p>«nosotros somos más gráficos, la tendencia es siempre a proyectar que el plano debe explicar, la parte gráfica es la que debe explicar» (<code>S03@09:39</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Texto acotado a [__]: solo [títulos | convenciones | pendientes]. Lo demás lo explica la parte gráfica: [vista], [despiece], [acotado]».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Cuando el texto abarca lo que el dibujo ya muestra, la lámina se lee dos veces y ninguna de las dos manda. Acotar el texto deja el protagonismo en la parte gráfica, que es la que debe explicar.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Según su narración, la lámina final trae la explicación de las convenciones, y Lina anota: «no es tan importante poner esto en la memoria del panel pero es una información que también se valora» (<code>S03@13:29</code>). Según el recap, el panel trae memoria en 4 pasos y planimetría con textos acotados (S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "15",
+    "slug": "lamina-panel-en-dos-momentos",
+    "titulo": "Lámina panel en dos momentos: memoria y parte técnica",
+    "tipo": "plantilla",
+    "fase": "F4",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@09:55",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>La lámina de presentación se pide en dos momentos: primero la memoria compositiva con axonometría explotada por capas, después la parte técnica con planta, perfil y fachada ambientada. Pedir el panel sin sus momentos deja la mitad por fuera.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra lo que pidió para la lámina; las citas son su recuento:</p><p>«dos momentos, en el primer momento debe estar una memoria compositiva con el objetivo de representar por medio de una axonometría explotada» (<code>S03@09:55</code>)</p><p>«en una segunda sección le solicita al modelo la parte técnica que hemos estado iterando en momentos anteriores, en esta parte entonces se solicitó un perfil, la planta» (<code>S03@10:40</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: copiar el pedido, llenarlo y dictarlo antes de componer la lámina. Bloque para copiar:</p><pre><code>LÁMINA PANEL — [nombre del proyecto]\nFormato y escala: [__], escala [__]. Registro: escala de grises, líneas segmentadas, grosores [__].\nMomento 1, memoria compositiva: axonometría explotada en [__] capas: [lista de capas]; vistas complementarias: [transversal | longitudinal] en ángulos [__].\nMomento 2, parte técnica: planta [__], perfil [__], fachada [eje __] ambientada con [fitotectura, escala humana, mobiliario].\nRender conceptual con materialidad [provisional | definitiva]: [__].\nTexto acotado: [__]. Pendientes en el plano: [__].</code></pre>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La explotada muestra las fases o capas separadas para entender cómo queda el modelo al unirlas; la parte técnica sostiene lo iterado con planta, perfil y fachada. Pedir los dos momentos juntos deja la lámina completa y cada texto en su lugar.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Según su narración, la lámina trae los dos momentos: la explotada con sus vistas complementarias y la parte técnica con planta, perfil y fachada ambientada con fitotectura y escala humana (<code>S03@10:40</code>, <code>S03@11:11</code>). Según el recap, el panel A2 trae memoria en 4 pasos, explotada en 4 capas, 2 vistas complementarias, planta, corte, fachada rural y render conceptual; el render no corresponde al diseño estandarizado —de 6 apoyos aparecen 5— y su materialidad queda provisional (<code>S03@12:06</code>, S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "16",
+    "slug": "dosificar-el-pedido-por-lamina",
+    "titulo": "Dosificar el pedido: una lámina, pocos cambios",
+    "tipo": "antipatron",
+    "fase": "transversal",
+    "estado": "propuesta",
+    "evidencia": [
+      "S03@14:45",
+      "S03/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada pedido lleva pocos cambios por lámina. Reunir muchos cambios y muchos resultados en una sola lámina deja cada decisión sin control.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>Lina narra su autoevaluación al cierre; las citas son su recuento:</p><p>«y la dosificación de la asignación de tareas, la asignación final pareciera que fuera bastante amplia» (<code>S03@14:45</code>)</p><p>«se le solicitó en esta lámina muchos cambios y muchos resultados» (<code>S03@14:57</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Esta lámina: [1 o 2 cambios]. Lo demás queda pendiente: [__]. Cada pedido trae sus cambios contados».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El último pedido reunió escala de grises, memoria compositiva, axonometría explotada, ambientación y render en una sola lámina; dividirlo en pasos cortos habría dado más control sobre cada decisión (S03/recap). Varios planteamientos aparecieron sobre la marcha sin estipularse al inicio (<code>S03@14:35</code>).</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Al cierre, Lina reconoce que debe estar más en sintonía con los pendientes críticos que le pedía el modelo y que no atendió esas recomendaciones (<code>S03@14:03</code>). Para finalizar pidió la recapitulación de la conversación, con los momentos, las herramientas usadas y lo definido por cada parte (<code>S03@13:52</code>); según el recap, esa recapitulación trae la trazabilidad de las cuatro versiones, los parámetros fijos y provisionales, y cuatro pendientes abiertos (S03/recap).</p>"
+      }
+    ]
+  }
+]

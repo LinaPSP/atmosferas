@@ -1,13 +1,14 @@
 {
   "name": "atmosferas",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify-noindex.mjs dist"
+    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist",
+    "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

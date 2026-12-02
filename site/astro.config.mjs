@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Preview privado: sin sitemap ni dominio hasta que Lina apruebe (BLUEPRINT §1.2).
+// Público (BLUEPRINT §12.7). El sitemap llega con el dominio, que define `site`.
 export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',

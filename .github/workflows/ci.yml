@@ -31,5 +31,5 @@ jobs:
 
       - run: npm ci
       - run: npm run build
-      # The private-preview rule (BLUEPRINT §1.2): every page noindex.
+      # The site is public: no page may go out with noindex.
       - run: npm test

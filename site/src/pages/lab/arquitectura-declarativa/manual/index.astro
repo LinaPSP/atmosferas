@@ -1,0 +1,180 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/manual-arquitectura.css';
+import manual from '../../../../data/declarar/manual.json';
+
+type Seccion = { titulo: string; html: string };
+type Entrada = { numero: string; slug: string; titulo: string; tipo: string; fase: string; estado: string; evidencia: string[]; secciones: Seccion[] };
+
+const entradas = manual as Entrada[];
+const fases = ['F1', 'F2', 'F3', 'F4', 'F5', 'transversal'];
+const tipos = ['principio', 'patron', 'antipatron', 'plantilla'];
+const ver = (ref: string) => {
+  const m = /^(\S+?)@(\d[\d:]*)$/.exec(ref);
+  return m ? `${m[1]} · ${m[2]}` : ref;
+};
+const texto = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const seccion = (e: Entrada, titulo: string) => e.secciones.find((s) => s.titulo === titulo);
+const buscable = (e: Entrada) =>
+  (e.titulo + ' ' + e.secciones.map((s) => texto(s.html)).join(' ')).toLowerCase().replace(/"/g, '');
+---
+<Base title="Manual de arquitectura declarativa · Lab" description="Manual de lenguaje como juego de láminas: principios, patrones, antipatrones y plantillas con su evidencia de sesión.">
+  <div class="manual">
+    <header>
+      <p class="kicker">Lab · Manual de lenguaje</p>
+      <h1>De dibujar a declarar, lámina por lámina</h1>
+      <p class="lead">Cada lección es una lámina: lo dicho queda impreso y la propuesta se calca encima, en papel de calco.</p>
+    </header>
+
+    <section class="controles" aria-label="Filtros y búsqueda del manual">
+      <div class="grupo" role="group" aria-label="Filtrar por fase">
+        <span class="nombre" id="f-fase">Fase</span>
+        <button type="button" data-fase="todas" aria-pressed="true">Todas</button>
+        {fases.map((f, i) => (
+          <Fragment>
+            {i > 0 && i < 5 && <span class="escala-flecha" aria-hidden="true">→</span>}
+            <button type="button" data-fase={f} aria-pressed="false">{f}</button>
+          </Fragment>
+        ))}
+      </div>
+      <div class="grupo" role="group" aria-label="Filtrar por tipo">
+        <span class="nombre" id="f-tipo">Tipo</span>
+        <button type="button" data-tipo="todos" aria-pressed="true">Todos</button>
+        {tipos.map((t) => <button type="button" data-tipo={t} aria-pressed="false">{t}</button>)}
+      </div>
+      <div class="busqueda">
+        <label for="q">Buscar</label>
+        <input id="q" type="search" name="q" autocomplete="off" placeholder="rejilla, ejes, vista…" />
+      </div>
+      <p class="conteo" id="conteo" role="status">{entradas.length} láminas visibles</p>
+    </section>
+
+    <nav aria-label="Índice de láminas">
+      <h2>Índice de láminas</h2>
+      <ol class="indice" id="indice">
+        {entradas.map((e) => (
+          <li data-fase={e.fase} data-tipo={e.tipo} data-busqueda={buscable(e)}>
+            <span class="num">{e.numero}</span>
+            <a href={`#${e.slug}`}>{e.titulo}</a>
+            <span class="tag">{e.tipo} · {e.fase}</span>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    {entradas.map((e) => {
+      const dicho = seccion(e, 'Así se dijo');
+      const mejor = seccion(e, 'Así se entiende mejor');
+      const resto = e.secciones.filter((s) => s.titulo !== 'Así se dijo' && s.titulo !== 'Así se entiende mejor');
+      const plantilla = e.tipo === 'plantilla';
+      return (
+        <article class="lamina" id={e.slug} data-fase={e.fase} data-tipo={e.tipo} data-busqueda={buscable(e)} aria-labelledby={`${e.slug}-t`}>
+          <div class="lamina-cuerpo">
+            <div class="lamina-cabecera">
+              <span class="num">Lámina {e.numero}</span>
+              <h2 id={`${e.slug}-t`}>{e.titulo}</h2>
+              {e.estado === 'propuesta' && <span class="sello">propuesta · por curar</span>}
+            </div>
+            {resto.filter((s) => s.titulo === 'La idea').map((s) => (
+              <section class="seccion" aria-label={s.titulo}><h3>{s.titulo}</h3><div set:html={s.html} /></section>
+            ))}
+            {(dicho || mejor) && (
+              <div class="declaraciones">
+                {dicho && (
+                  <section class="seccion declaracion-impresa" aria-label="Así se dijo"><h3>Así se dijo</h3><div set:html={dicho.html} /></section>
+                )}
+                {mejor && (
+                  <section class="seccion calco-capa" aria-label="Así se entiende mejor">
+                    <h3>Así se entiende mejor</h3>
+                    <div set:html={mejor.html} />
+                    {plantilla && (
+                      <div>
+                        <button type="button" class="copiar-btn">Copiar ficha</button>
+                        <p class="estado-copia" aria-live="polite"></p>
+                      </div>
+                    )}
+                  </section>
+                )}
+                {mejor && <button type="button" class="calco-btn" aria-pressed="false">Calcar la propuesta</button>}
+              </div>
+            )}
+            {resto.filter((s) => s.titulo !== 'La idea').map((s) => (
+              <section class="seccion" aria-label={s.titulo}><h3>{s.titulo}</h3><div set:html={s.html} /></section>
+            ))}
+          </div>
+          <footer class="cartela" role="group" aria-label={`Cartela de la lámina ${e.numero}`}>
+            <span class="fila-titulo">Lámina {e.numero} · {e.titulo}</span>
+            <span>{e.tipo} · {e.fase}</span>
+            <ul class="evidencia">
+              {e.evidencia.map((r) => <li>{ver(r)}</li>)}
+            </ul>
+          </footer>
+        </article>
+      );
+    })}
+  </div>
+</Base>
+
+<script>
+document.documentElement.classList.add('js');
+const faseBtns = [...document.querySelectorAll('button[data-fase]')];
+const tipoBtns = [...document.querySelectorAll('button[data-tipo]')];
+const q = document.querySelector('#q');
+const conteo = document.querySelector('#conteo');
+let fase = 'todas';
+let tipo = 'todos';
+const encaja = (el) => {
+  const f = fase === 'todas' || el.dataset.fase === fase;
+  const t = tipo === 'todos' || el.dataset.tipo === tipo;
+  const b = !q.value || (el.dataset.busqueda || '').includes(q.value.trim().toLowerCase());
+  return f && t && b;
+};
+const aplicar = () => {
+  let n = 0;
+  document.querySelectorAll('.lamina').forEach((el) => {
+    const ok = encaja(el);
+    el.hidden = !ok;
+    if (ok) n++;
+  });
+  document.querySelectorAll('#indice li').forEach((el) => { el.hidden = !encaja(el); });
+  conteo.textContent = `${n} lámina${n === 1 ? '' : 's'} visible${n === 1 ? '' : 's'}`;
+};
+const grupo = (btns, fijar) => btns.forEach((b) =>
+  b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+    fijar(b.dataset.fase ?? b.dataset.tipo);
+    aplicar();
+  }));
+grupo(faseBtns, (v) => { fase = v; });
+grupo(tipoBtns, (v) => { tipo = v; });
+q.addEventListener('input', aplicar);
+document.querySelectorAll('.lamina').forEach((lamina) => {
+  const btn = lamina.querySelector('.calco-btn');
+  btn.addEventListener('click', () => {
+    const abierto = lamina.classList.toggle('calco-abierto');
+    btn.setAttribute('aria-pressed', String(abierto));
+    btn.textContent = abierto ? 'Levantar el calco' : 'Calcar la propuesta';
+  });
+  const copiar = lamina.querySelector('.copiar-btn');
+  if (copiar) copiar.addEventListener('click', async () => {
+    const estado = lamina.querySelector('.estado-copia');
+    const pre = lamina.querySelector('.calco-capa pre');
+    const textoFicha = pre ? pre.innerText : lamina.querySelector('.calco-capa').textContent;
+    try {
+      await navigator.clipboard.writeText(textoFicha);
+      estado.textContent = 'Ficha copiada.';
+    } catch {
+      lamina.classList.add('calco-abierto');
+      const calcoBtn = lamina.querySelector('.calco-btn');
+      calcoBtn.setAttribute('aria-pressed', 'true');
+      calcoBtn.textContent = 'Levantar el calco';
+      const ficha = pre ?? lamina.querySelector('.calco-capa');
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.selectAllChildren(ficha);
+      estado.textContent = 'Ficha seleccionada; copia con tu teclado.';
+    }
+  });
+});
+</script>
