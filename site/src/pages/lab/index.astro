@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import LineaSesiones from '../../components/LineaSesiones.astro';
+import TuboRegistro from '../../components/TuboRegistro.astro';
+import Lamina from '../../components/Lamina.astro';
 
 const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
 entradas.sort((a, b) => {
@@ -77,7 +80,83 @@ entradas.sort((a, b) => {
       <h2 id="declarativa">Arquitectura declarativa</h2>
       <p>
         Diseño de la investigación — <a href="/lab/arquitectura-declarativa/">de dibujar a declarar</a>:
-        el trabajo de campo está por hacerse y aquí no se adelantan resultados.
+        el trabajo de campo está en curso y aquí no se adelantan resultados.
+      </p>
+    </section>
+
+    <section aria-labelledby="sesiones">
+      <h2 id="sesiones">Cómo corre la investigación</h2>
+      <p>
+        Cinco sesiones de dibujo declarativo —S01 a S05— cruzan los cinco
+        momentos del servicio: F1 ambiente, F2 traducción, F3 materialización
+        3D, F4 curaduría y F5 consolidación.
+      </p>
+      <Lamina
+        numero="1"
+        titulo="Línea de las cinco sesiones frente a los cinco momentos"
+        fuente="informe, capítulo de metodología"
+      >
+        <LineaSesiones />
+      </Lamina>
+      <ul>
+        <li>S01 · Gemini · chat web · prompt A exhaustivo · 2026-11-30</li>
+        <li>S02 · Claude Opus 5.5 · chat web · prompt A exhaustivo · 2026-12-01</li>
+        <li>S03 · Gemini · chat web · prompt B progresivo y trazable · 2026-12-02</li>
+        <li>S04 · Claude · chat web · prompt B progresivo y trazable · fecha: —</li>
+        <li>S05 · agente de terminal · con <i lang="en">skills</i> · fecha: —</li>
+      </ul>
+      <p>
+        Las sesiones registradas tienen ficha de evidencia en el
+        <a href="/lab/arquitectura-declarativa/sesiones/">índice de sesiones</a>.
+        Ninguna página compara modelos o estrategias, ni califica una sesión.
+      </p>
+    </section>
+
+    <section aria-labelledby="registro">
+      <h2 id="registro">Cómo se registra</h2>
+      <p>
+        Cada sesión grabada se transcribe, se asienta como una entrada de la
+        bitácora y de allí se destilan el manual de lenguaje y el paquete de
+        <i lang="en">skills</i>.
+      </p>
+      <Lamina
+        numero="2"
+        titulo="Tubo del registro de cada sesión"
+        fuente="informe, capítulo de metodología"
+      >
+        <TuboRegistro />
+      </Lamina>
+      <ol>
+        <li>Sesión grabada: pantalla y voz.</li>
+        <li>Transcripción: recap y chat.</li>
+        <li>Bitácora: una entrada por sesión.</li>
+        <li>Manual de lenguaje y paquete de <i lang="en">skills</i>.</li>
+      </ol>
+      <p>
+        El registro vive en el
+        <a href="/lab/arquitectura-declarativa/sesiones/">índice de sesiones</a>,
+        el <a href="/lab/arquitectura-declarativa/manual/">manual de lenguaje</a> y
+        el <a href="/lab/arquitectura-declarativa/skills/">catálogo de <i lang="en">skills</i></a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="herramienta">
+      <h2 id="herramienta">La herramienta de seguimiento</h2>
+      <p>
+        Las sesiones se registran con una herramienta web autocontenida: un solo
+        archivo que corre en el navegador. Por sesión guarda la identificación,
+        el modelo y la herramienta, la definición base común y los prompts fijos
+        —inicial A exhaustivo, inicial B progresivo y trazable, y cierre—.
+        Durante la hora lleva el cronómetro, graba la pantalla con la voz y deja
+        marcar momentos en vivo. Al cerrar pide el recap del modelo, el
+        entregable en PDF, el chat exportado y una nota de audio final; la
+        entrevista de la misma pantalla registra el avance en 2D y en 3D y la
+        trazabilidad. Cada sesión archiva su recap, su chat, su entregable y sus
+        grabaciones.
+      </p>
+      <p>
+        La herramienta vive en su propio repositorio. Enlace pendiente: aún no
+        hay URL pública.
       </p>
     </section>
 
@@ -121,6 +200,7 @@ entradas.sort((a, b) => {
   th, td { text-align: left; padding: 0.5rem 0.75rem; border: var(--plumilla-025) solid var(--tinta-2); vertical-align: top; background: var(--papel); }
   th { font-family: var(--mono); font-size: var(--tipo-1); font-weight: 500; }
   ol { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--espacio-2); }
+  ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
   .bitacora { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
   .bitacora li { background: var(--papel); border: var(--plumilla-025) solid var(--tinta-2); padding: var(--espacio-2); display: grid; gap: 0.25rem; }
   .titulo { font-size: var(--tipo-3); }

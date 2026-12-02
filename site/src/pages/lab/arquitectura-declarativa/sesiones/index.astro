@@ -1,0 +1,53 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/sesiones.css';
+---
+<Base
+  title="Sesiones registradas · Lab"
+  description="Índice de las sesiones de dibujo declarativo registradas: S01, S02 y S03, con modelo, superficie y estrategia."
+>
+  <div class="pagina">
+    <p class="kicker">Lab · Registro de sesiones</p>
+    <h1>Sesiones registradas</h1>
+    <p class="subtitulo">
+      Una ficha de evidencia por sesión registrada: S01, S02 y S03. Cada ficha
+      muestra el modelo, la superficie y la estrategia, los prompts usados
+      palabra por palabra, la cuenta del propio modelo y las láminas que
+      produjo. S01 las tiene retenidas.
+    </p>
+
+    <section aria-labelledby="indice">
+      <h2 id="indice">Índice</h2>
+      <ul class="tarjetas">
+        <li>
+          <span class="codigo">S01 · Gemini · chat web · prompt A exhaustivo</span>
+          <span>Fecha: 2026-11-30. Vivienda progresiva por módulos.</span>
+          <span>
+            Las láminas quedan retenidas hasta la revisión de Lina: muestran los
+            perfiles familiares que ella dictó.
+          </span>
+          <a href="/lab/arquitectura-declarativa/sesiones/s01/">Abrir la ficha de S01</a>
+        </li>
+        <li>
+          <span class="codigo">S02 · Claude Opus 5.5 · chat web · prompt A exhaustivo</span>
+          <span>Fecha: 2026-12-01. Vivienda progresiva por módulos; una lámina.</span>
+          <a href="/lab/arquitectura-declarativa/sesiones/s02/">Abrir la ficha de S02</a>
+        </li>
+        <li>
+          <span class="codigo">S03 · Gemini · chat web · prompt B progresivo y trazable</span>
+          <span>Fecha: 2026-12-02. Bóveda de crucería sexpartita; un panel.</span>
+          <a href="/lab/arquitectura-declarativa/sesiones/s03/">Abrir la ficha de S03</a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fuera">
+      <h2 id="fuera">Lo que no se publica</h2>
+      <p>
+        No se publican el audio, el video, el registro en vivo de la sesión,
+        las marcas de tiempo, las notas de entrevista ni el chat exportado.
+      </p>
+      <p><a href="/lab/arquitectura-declarativa/">Volver al diseño de la investigación</a></p>
+    </section>
+  </div>
+</Base>

@@ -60,10 +60,17 @@ const num = numero === undefined || numero === null || numero === '' ? '—' : S
     overflow: hidden;
   }
   /* Con imagen real la proporción la da la lámina: sin recorte.
-     El placeholder (data URI) conserva el ratio 3/2 del marco. */
-  .marco:has(img:not([src^="data:"])) {
+     El placeholder (data URI) conserva el ratio 3/2 del marco.
+     Un dibujo en SVG trae su propio viewBox: tampoco se recorta. */
+  .marco:has(img:not([src^="data:"])),
+  .marco:has(svg) {
     aspect-ratio: auto;
     place-content: initial;
+  }
+  .marco :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   /* :global: the image arrives through the slot from the page, so the
      scoped selector would not reach it. */

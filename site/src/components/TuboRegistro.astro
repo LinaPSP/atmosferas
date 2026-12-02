@@ -1,0 +1,84 @@
+---
+/* Tubo del registro: grabación → transcripción → bitácora → manual y skills.
+   Términos del informe (F5: manual, paquete de skills y entrevista).
+   El equivalente textual vive en la página que lo incluye. */
+const pasos = [
+  { titulo: 'Sesión grabada', detalle: 'pantalla + voz' },
+  { titulo: 'Transcripción', detalle: 'recap + chat' },
+  { titulo: 'Bitácora', detalle: 'una entrada por sesión' },
+  { titulo: 'Manual + skills', detalle: 'lenguaje y paquete' },
+];
+const cajas = pasos.map((_, i) => 20 + i * 100);
+---
+<svg
+  class="tubo-registro"
+  viewBox="0 0 360 410"
+  role="img"
+  aria-labelledby="tb-titulo tb-desc"
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id="tb-titulo">Tubo del registro de cada sesión</title>
+  <desc id="tb-desc">
+    Cuatro pasos en serie: la sesión queda grabada en pantalla y voz, se
+    transcribe con su recap y su chat, se asienta como una entrada de la
+    bitácora y de allí se destilan el manual de lenguaje y el paquete de skills.
+  </desc>
+  <defs>
+    <marker id="tb-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--acento)" stroke-width="1.5" />
+    </marker>
+  </defs>
+  {pasos.map((p, i) => (
+    <g>
+      <rect
+        x="60"
+        y={cajas[i]}
+        width="240"
+        height="62"
+        fill="none"
+        stroke="var(--tinta)"
+        stroke-width="1"
+      />
+      <text
+        x="180"
+        y={cajas[i] + 26}
+        text-anchor="middle"
+        font-family="var(--mono)"
+        font-size="12.5"
+        fill="var(--tinta)"
+      >
+        {p.titulo}
+      </text>
+      <text
+        x="180"
+        y={cajas[i] + 44}
+        text-anchor="middle"
+        font-family="var(--mono)"
+        font-size="11"
+        fill="var(--tinta-2)"
+      >
+        {p.detalle}
+      </text>
+      {i < pasos.length - 1 && (
+        <line
+          x1="180"
+          y1={cajas[i] + 62}
+          x2="180"
+          y2={cajas[i] + 100}
+          stroke="var(--acento)"
+          stroke-width="1.5"
+          marker-end="url(#tb-flecha)"
+        />
+      )}
+    </g>
+  ))}
+</svg>
+<style>
+  .tubo-registro {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto;
+  }
+</style>
