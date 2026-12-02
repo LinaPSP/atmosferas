@@ -8,40 +8,98 @@ const entradas = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/manual
 const requiredFiles = [
   'lab/index.html',
   'lab/arquitectura-declarativa/index.html',
-  'lab/arquitectura-declarativa/manual/index.html',
+  'manual/index.html',
+  'sesiones/index.html',
+  'sesiones/s01/index.html',
+  'sesiones/s02/index.html',
+  'sesiones/s03/index.html',
+  'skills/index.html',
+  'skills/sesion-declarada/index.html',
+  'skills/registro-grafico/index.html',
+  'skills/corregir-sobre-el-dibujo/index.html',
+  'skills/reparar-el-malentendido/index.html',
   'en/lab/declarative-architecture/index.html',
-  'lab/arquitectura-declarativa/sesiones/index.html',
-  'lab/arquitectura-declarativa/sesiones/s01/index.html',
-  'lab/arquitectura-declarativa/sesiones/s02/index.html',
-  'lab/arquitectura-declarativa/sesiones/s03/index.html',
 ];
 const missingFiles = requiredFiles.filter((file) => !existsSync(join(dist, file)));
 if (missingFiles.length) {
   throw new Error(`declarative: missing built route(s): ${missingFiles.join(', ')}`);
 }
 
-const lab = readFileSync(join(dist, requiredFiles[0]), 'utf8');
-const spanish = readFileSync(join(dist, requiredFiles[1]), 'utf8');
-const manual = readFileSync(join(dist, requiredFiles[2]), 'utf8');
-const english = readFileSync(join(dist, requiredFiles[3]), 'utf8');
-const sesiones = readFileSync(join(dist, requiredFiles[4]), 'utf8');
-const s01 = readFileSync(join(dist, requiredFiles[5]), 'utf8');
-const s02 = readFileSync(join(dist, requiredFiles[6]), 'utf8');
-const s03 = readFileSync(join(dist, requiredFiles[7]), 'utf8');
+const readHtml = (file) => readFileSync(join(dist, file), 'utf8');
+const lab = readHtml('lab/index.html');
+const uno = readHtml('lab/arquitectura-declarativa/index.html');
+const manual = readHtml('manual/index.html');
+const sesiones = readHtml('sesiones/index.html');
+const s01 = readHtml('sesiones/s01/index.html');
+const s02 = readHtml('sesiones/s02/index.html');
+const s03 = readHtml('sesiones/s03/index.html');
+const cuatro = readHtml('skills/index.html');
+const skill = readHtml('skills/sesion-declarada/index.html');
+const english = readHtml('en/lab/declarative-architecture/index.html');
+
+const sinCajetin = (page) => page.replace(/<nav class="titulo-dossier"[\s\S]*?<\/nav>/, '');
+for (const [page, name] of [
+  [uno, '01'], [manual, '02'], [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'],
+  [cuatro, '04'], [skill, 'sesion-declarada'],
+  [readHtml('skills/registro-grafico/index.html'), 'registro-grafico'],
+  [readHtml('skills/corregir-sobre-el-dibujo/index.html'), 'corregir-sobre-el-dibujo'],
+  [readHtml('skills/reparar-el-malentendido/index.html'), 'reparar-el-malentendido'], [english, 'en'],
+]) {
+  const corrientes = (page.match(/aria-current="page"/g) ?? []).length;
+  if (corrientes !== 1) throw new Error(`declarative: ${name} debe marcar una sola celda actual (${corrientes})`);
+  if (!page.includes('aria-label="Partes del dossier"')) throw new Error(`declarative: ${name} sin cajetín`);
+  for (const href of ['/lab/arquitectura-declarativa/', '/manual/', '/sesiones/', '/skills/']) {
+    if (!page.includes(`href="${href}"`)) throw new Error(`declarative: ${name} sin enlace a ${href}`);
+  }
+}
+if (lab.includes('titulo-dossier')) throw new Error('declarative: /lab/ es índice y no lleva cajetín');
+
 const assertions = [
-  [lab, 'La pregunta', 'lab question heading'],
-  [lab, '¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de comenzar por el dibujo y comienza por declarar intenciones que un agente de IA traduce a código y geometría?', 'research question'],
-  [lab, 'Formular una metodología de diseño arquitectónico declarativo asistido por agentes de IA', 'general objective'],
-  [lab, 'Caracterizar la necesidad, el contexto y el usuario del diseño declarativo asistido.', 'specific objective 1'],
-  [lab, 'Analizar los referentes de modelos, arneses,', 'specific objective 2'],
-  [lab, 'Experimentar el paso de la intención al código y a la geometría 3D, registrando cada intento.', 'specific objective 3'],
-  [lab, 'Contrastar las combinaciones de modelo, herramienta y', 'specific objective 4'],
-  [lab, 'Sistematizar los hallazgos en un manual de lenguaje, un paquete de', 'specific objective 5'],
-  [lab, 'Quedan fuera el cálculo estructural, la radicación ante curaduría y la comparación entre marcas.', 'scope line'],
-  [spanish, 'Arquitectura declarativa asistida por IA', 'Spanish research title'],
-  [spanish, '¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de comenzar por el dibujo y comienza por declarar intenciones que un agente de IA traduce a código y geometría?', 'Spanish research question'],
-  [spanish, 'El trabajo de campo está en curso', 'field work in progress'],
-  [spanish, '/lab/arquitectura-declarativa/manual/', 'Spanish manual link'],
+  [lab, 'La restricción también es materia de diseño.', 'lab principle line'],
+  [lab, 'Arquitectura declarativa', 'lab card title'],
+  [lab, 'en curso', 'lab card state'],
+  [lab, 'href="/lab/arquitectura-declarativa/"', 'lab card link'],
+  [uno, '¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de comenzar por el dibujo y comienza por declarar intenciones que un agente de IA traduce a código y geometría?', 'research question'],
+  [uno, 'Formular una metodología de diseño arquitectónico declarativo asistido por agentes de IA', 'general objective'],
+  [uno, 'Caracterizar la necesidad, el contexto y el usuario del diseño declarativo asistido.', 'specific objective 1'],
+  [uno, 'Analizar los referentes de modelos, arneses,', 'specific objective 2'],
+  [uno, 'Experimentar el paso de la intención al código y a la geometría 3D, registrando cada intento.', 'specific objective 3'],
+  [uno, 'Contrastar las combinaciones de modelo, herramienta y', 'specific objective 4'],
+  [uno, 'Sistematizar los hallazgos en un manual de lenguaje, un paquete de', 'specific objective 5'],
+  [uno, 'Quedan fuera el cálculo estructural, la radicación ante curaduría y la comparación entre marcas.', 'scope line'],
+  [uno, 'Línea de las cinco sesiones frente a los cinco momentos', 'timeline caption'],
+  [uno, 'Tubo del registro de cada sesión', 'pipeline caption'],
+  [uno, 'Cómo funciona el servicio', 'blueprint section'],
+  [uno, 'Cómo leer la lámina', 'blueprint reading heading'],
+  [uno, 'EVIDENCIA FÍSICA', 'blueprint layer 1'],
+  [uno, 'ARQUITECTA', 'blueprint layer 2'],
+  [uno, 'AGENTE VISIBLE', 'blueprint layer 3'],
+  [uno, 'HERRAMIENTAS', 'blueprint layer 4'],
+  [uno, 'INTEGRACIÓN', 'blueprint layer 5'],
+  [uno, 'SOPORTE', 'blueprint layer 6'],
+  [uno, 'F1 Vibe', 'blueprint F1'],
+  [uno, 'F2 Traducción', 'blueprint F2'],
+  [uno, 'Materialización 3D', 'blueprint F3'],
+  [uno, 'F4 Curaduría', 'blueprint F4'],
+  [uno, 'Consolidación', 'blueprint F5'],
+  [uno, 'Decisión: fijar la intención o pedir otra lectura', 'blueprint decision legend'],
+  [uno, 'retorno entre momentos', 'blueprint line legend'],
+  [uno, 'oculto para la arquitecta', 'blueprint visibility legend'],
+  [uno, 'LÍNEA DE VISIBILIDAD', 'blueprint visibility line'],
+  [uno, 'reitera', 'blueprint return 1'],
+  [uno, 'otra pasada', 'blueprint return 2'],
+  [uno, 'autoentrevista', 'blueprint return 3'],
+  [uno, 'Declarar antes de ejecutar.', 'rule 1'],
+  [uno, 'Contraste con retorno visual.', 'rule 2'],
+  [uno, 'Todo intento se registra sin fricción.', 'rule 3'],
+  [uno, 'La arquitecta decide.', 'rule 4'],
+  [uno, 'Agente cronista', 'actor cronista'],
+  [uno, 'Arnés y conectores', 'actor arnes'],
+  [uno, 'Arquitectos y estudiantes', 'actor destinatarios'],
+  [uno, 'Puntos de fallo y mejoras', 'failures section'],
+  [uno, 'propuesta', 'failure state'],
+  [uno, 'viewBox="0 0 1180 748"', 'blueprint viewBox'],
+  [uno, '<svg', 'blueprint inline drawing'],
   [manual, 'Índice de láminas', 'sheet index'],
   [manual, 'aria-pressed', 'accessible overlay control'],
   [manual, 'Calcar la propuesta', 'overlay action'],
@@ -49,24 +107,11 @@ const assertions = [
   [manual, 'propuesta · por curar', 'proposal stamp'],
   [english, 'in Spanish', 'English language note'],
   [english, '/lab/arquitectura-declarativa/', 'English research link'],
-  [english, '/lab/arquitectura-declarativa/manual/', 'English manual link'],
-  [lab, 'Cómo corre la investigación', 'lab timeline section'],
-  [lab, 'Línea de las cinco sesiones frente a los cinco momentos', 'lab timeline caption'],
-  [lab, 'Cómo se registra', 'lab pipeline section'],
-  [lab, 'Tubo del registro de cada sesión', 'lab pipeline caption'],
-  [lab, 'La herramienta de seguimiento', 'lab tracking tool section'],
-  [lab, 'Enlace pendiente', 'lab pending repo link'],
-  [lab, '/lab/arquitectura-declarativa/sesiones/', 'lab sessions link'],
-  [lab, '/lab/arquitectura-declarativa/manual/', 'lab manual link'],
-  [lab, '/lab/arquitectura-declarativa/skills/', 'lab skills link'],
-  [lab, '<svg', 'lab inline drawing'],
-  [lab, 'F1', 'lab F1 moment'],
-  [spanish, 'Las sesiones', 'research sessions section'],
-  [spanish, '/lab/arquitectura-declarativa/sesiones/', 'research sessions link'],
-  [spanish, '<svg', 'research inline drawing'],
-  [sesiones, '/lab/arquitectura-declarativa/sesiones/s01/', 'sessions S01 link'],
-  [sesiones, '/lab/arquitectura-declarativa/sesiones/s02/', 'sessions S02 link'],
-  [sesiones, '/lab/arquitectura-declarativa/sesiones/s03/', 'sessions S03 link'],
+  [english, '/manual/', 'English manual link'],
+  [sesiones, '/sesiones/s01/', 'sessions S01 link'],
+  [sesiones, '/sesiones/s02/', 'sessions S02 link'],
+  [sesiones, '/sesiones/s03/', 'sessions S03 link'],
+  [sesiones, 'S01 a S03 registradas; S04 y S05 pendientes.', 'sessions pending line'],
   [s01, 'Gemini', 'S01 model'],
   [s01, 'chat web', 'S01 surface'],
   [s01, '2026-11-30', 'S01 date'],
@@ -98,40 +143,55 @@ const assertions = [
   [s03, 'Abrir a tamaño completo', 'S03 full-size sheet link'],
   [s03, 'render conceptual', 'S03 alt text names the render'],
 ];
-// Nothing on public pages may address Lina or show a gap: the lab speaks
-// from the report, so the old open questions and gap markers must be gone.
-const absences = [
-  [lab, 'Preguntas abiertas', 'old open questions'],
-  [lab, 'Python → CAD', 'old layer wording'],
-  [lab, 'Por escribir', 'Lina placeholder'],
-  [lab, '¿Qué quieres averiguar en la especialización?', 'old lab gap'],
-  [spanish, 'Por escribir', 'Lina placeholder'],
-  [spanish, '¿Cuál es la pregunta de esta investigación?', 'old research gap'],
-];
 for (const [html, expected, label] of assertions) {
   if (!html.includes(expected)) throw new Error(`declarative: missing ${label} (${expected})`);
 }
-for (const [html, unexpected, label] of absences) {
+
+const sinMovimientos = sinCajetin(uno);
+for (const href of ['href="/manual/"', 'href="/sesiones/"', 'href="/skills/"']) {
+  if (sinMovimientos.includes(href)) throw new Error(`declarative: 01 mueve fuera del cajetín (${href})`);
+}
+for (const cta of ['Abrir el índice de sesiones', 'Leer el manual de lenguaje', 'Ver el catálogo de skills']) {
+  if (uno.includes(cta)) throw new Error(`declarative: 01 mantiene CTA viejo (${cta})`);
+}
+
+const labAbsences = [
+  [lab, 'La pregunta', 'lab question heading'],
+  [lab, 'Objetivos', 'lab objectives'],
+  [lab, 'Las dos capas', 'lab layers'],
+  [lab, 'Cómo corre la investigación', 'lab timeline section'],
+  [lab, 'Cómo se registra', 'lab pipeline section'],
+  [lab, 'La herramienta de seguimiento', 'lab tracking tool section'],
+  [lab, 'bitacora', 'lab bitacora'],
+  [lab, '¿Qué cambia en la práctica de diseño', 'lab research question'],
+  [lab, 'id="preguntas"', 'old open questions'],
+  [lab, 'Python → CAD', 'old layer wording'],
+  [lab, 'Por escribir', 'Lina placeholder'],
+  [lab, '¿Qué quieres averiguar en la especialización?', 'old lab gap'],
+  [uno, '¿Cuál es la pregunta de esta investigación?', 'old research gap'],
+  [uno, 'id="preguntas"', 'old open questions'],
+  [uno, 'Python → CAD', 'old layer wording'],
+  [uno, 'Por escribir', 'Lina placeholder'],
+];
+for (const [html, unexpected, label] of labAbsences) {
   if (html.includes(unexpected)) throw new Error(`declarative: still present ${label} (${unexpected})`);
 }
-// Nothing compares models or scores a session, and no raw session material
-// (audio, video, chat export, manifest, live marks, organicity lessons)
-// may leak into the built evidence pages.
+
+const cajetinFuente = readFileSync(join(siteDir, 'src/components/TituloDossier.astro'), 'utf8');
+if (cajetinFuente.includes('<script')) throw new Error('declarative: el cajetín no lleva JavaScript');
+
 const forbidden = [
   'lecciones-organicidad', 'pantalla-con-voz', 'audio-final', 'chat.md',
   'manifiesto', '-recap.txt', '.webm', '.mp3', '.wav',
 ];
-for (const [html, name] of [[lab, 'lab'], [spanish, 'research'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03']]) {
+for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03']]) {
   for (const token of forbidden) {
     if (html.includes(token)) throw new Error(`declarative: ${name} references forbidden material (${token})`);
   }
 }
-// S01 shows only its own sheet, never another session's.
 for (const stem of ['s02-p', 's03-p']) {
   if (s01.includes(stem)) throw new Error(`declarative: S01 must not reference session sheets (${stem})`);
 }
-// Session assets: one WebP per sheet page for S02/S03, no PDFs in the site,
-// and no S01 asset folder.
 const sesionesDir = join(siteDir, 'src/assets/sesiones');
 const s02Files = readdirSync(join(sesionesDir, 's02'));
 const s03Files = readdirSync(join(sesionesDir, 's03'));
@@ -145,7 +205,12 @@ const walkSrc = (dir) =>
     e.isDirectory() ? walkSrc(join(dir, e.name)) : [join(dir, e.name)],
   );
 const pdfs = walkSrc(join(siteDir, 'src')).filter((f) => f.endsWith('.pdf'));
-if (pdfs.length) throw new Error(`declarative: PDFs must not be copied into the site (${pdfs.join(', ')})`);
+if (pdfs.length) throw new Error(`declarative: PDFs must not be copied into the site (${pdfs.join(', ')}`);
+const planPdfs = walkSrc(join(siteDir, 'src')).filter((f) => /blueprint.*\.pdf$/i.test(f) || /service-blueprint.*\.pdf$/i.test(f));
+if (planPdfs.length) throw new Error(`declarative: blueprint PDF must not be copied into the site (${planPdfs.join(', ')})`);
+if (walkSrc(dist).some((f) => /blueprint.*\.pdf$/i.test(f))) {
+  throw new Error('declarative: blueprint PDF must not be copied into dist');
+}
 for (const entrada of entradas) {
   if (!manual.includes(entrada.titulo)) {
     throw new Error(`declarative: missing manual entry ${entrada.numero} (${entrada.titulo})`);

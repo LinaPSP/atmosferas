@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TituloDossier from '../../components/TituloDossier.astro';
+import '../../styles/skills-catalogo.css';
+
+const skills = await getCollection('skills');
+const porSlug = (slug: string) => {
+  const skill = skills.find((s) => s.id === slug);
+  if (!skill) throw new Error(`04 Entregables: falta el skill ${slug}`);
+  return skill;
+};
+const cuando = (cuerpo: string) => {
+  const m = /## Cuándo\n([\s\S]*?)(?=\n## |$)/.exec(cuerpo);
+  return (m?.[1] ?? '').trim();
+};
+const orden = ['sesion-declarada', 'registro-grafico', 'corregir-sobre-el-dibujo', 'reparar-el-malentendido'];
+const [entrada, ...ramas] = orden.map(porSlug);
+const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'momentos de sesión'}`;
+---
+<Base title="El paquete de skills · Lab" description="Cuatro skills que preparan a un agente para una sesión donde una arquitecta declara su diseño por voz y por texto, sin dibujar, y el agente lo reconstruye.">
+  <div class="pagina-skills dossier-pagina dossier">
+    <TituloDossier actual="04" />
+    <p class="kicker">Lab · Dossier · 04 Entregables</p>
+    <h1>El paquete de skills</h1>
+    <p class="lead">y las herramientas de la sesión</p>
+    <p class="lead">
+      Cuatro skills que preparan a un agente para una sesión donde una
+      arquitecta declara su diseño por voz y por texto, sin dibujar, y el
+      agente lo reconstruye.
+    </p>
+
+    <section aria-labelledby="flujo">
+      <h2 id="flujo">El flujo</h2>
+      <ol class="flujo">
+        <li class="nodo-entrada">
+          <a href={`/skills/${entrada.id}/`}>
+            <span class="marca-flujo">Entrada · se carga al arrancar</span>
+            <span class="nombre">{entrada.data.name}</span>
+            <span class="cuando">{cuando(entrada.body)}</span>
+            <span class="meta">{entrada.data.metadata.tipo} · {momentos(entrada.data.metadata.evidencia.length)}</span>
+          </a>
+        </li>
+      </ol>
+      <p class="mono">De allí, según el momento:</p>
+      <ol class="flujo ramas" start="2">
+        {ramas.map((skill) => (
+          <li class="nodo-rama">
+            <a href={`/skills/${skill.id}/`}>
+              <span class="nombre">{skill.data.name}</span>
+              <span class="cuando">{cuando(skill.body)}</span>
+              <span class="meta">{skill.data.metadata.tipo} · {momentos(skill.data.metadata.evidencia.length)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="instalacion">
+      <h2 id="instalacion">Instalación</h2>
+      <p>Copia la carpeta de un skill al directorio de skills de tu agente.</p>
+    </section>
+
+    <section aria-labelledby="herramientas">
+      <h2 id="herramientas">Herramientas</h2>
+      <h3>Herramienta de seguimiento</h3>
+      <p>
+        Las sesiones se registran con una herramienta web autocontenida: un solo
+        archivo que corre en el navegador. Por sesión guarda la identificación,
+        el modelo y la herramienta, la definición base común y los prompts fijos
+        —inicial A exhaustivo, inicial B progresivo y trazable, y cierre—.
+        Durante la hora lleva el cronómetro, graba la pantalla con la voz y deja
+        marcar momentos en vivo. Al cerrar pide el recap del modelo, el
+        entregable en PDF, el chat exportado y una nota de audio final; la
+        entrevista de la misma pantalla registra el avance en 2D y en 3D y la
+        trazabilidad. Cada sesión archiva su recap, su chat, su entregable y sus
+        grabaciones.
+      </p>
+      <p>Enlace pendiente: aún no hay URL pública.</p>
+      <h3>Lienzo compartido</h3>
+      <p>
+        El lienzo de la sesión: los ejes del proyecto sobre los que la arquitecta
+        marca correcciones; cada marca se traduce a ejes antes de redibujar.
+      </p>
+      <p class="mono">Vive en corregir-sobre-el-dibujo/assets/lienzo.py.</p>
+    </section>
+  </div>
+</Base>

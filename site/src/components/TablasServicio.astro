@@ -1,0 +1,105 @@
+---
+/* Tablas del servicio (informe, service blueprint): momentos, actores,
+   reparto agente–arquitecta y fallos. Textos del informe, no paráfrasis. */
+---
+<section aria-labelledby="momentos">
+  <h2 id="momentos">Cinco momentos del servicio</h2>
+  <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de los cinco momentos del servicio">
+  <table>
+    <caption>Momentos del servicio y puntos de contacto</caption>
+    <thead>
+      <tr><th scope="col">Momento</th><th scope="col">Qué ocurre</th><th scope="col">Punto de contacto</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>F1 · Vibe</td><td>La arquitecta declara el ambiente deseado en sus palabras, sin herramientas</td><td>Conversación por texto o voz</td></tr>
+      <tr><td>F2 · Traducción</td><td>El agente convierte la intención a código y la arquitecta revisa esa lectura</td><td>Conversación y código explicado</td></tr>
+      <tr><td>F3 · Materialización 3D</td><td>El código produce geometría y vistas</td><td>Visor, modelo y captura</td></tr>
+      <tr><td>F4 · Curaduría</td><td>Se contrastan variantes contra lo declarado</td><td>Capturas y métricas comparadas</td></tr>
+      <tr><td>F5 · Consolidación</td><td>Se destila, se redacta y se empaqueta lo aprendido</td><td>Manual, paquete de <i lang="en">skills</i> y entrevista</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="actores">
+  <h2 id="actores">Actores y roles</h2>
+  <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de actores del servicio">
+  <table>
+    <caption>Actores del servicio y lo que cada uno no asume</caption>
+    <thead>
+      <tr><th scope="col">Actor</th><th scope="col">Capa</th><th scope="col">Qué hace</th><th scope="col">Qué no hace</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Arquitecta</td><td>Acciones</td><td>Declara, revisa, ajusta, selecciona, descarta, dibuja y concluye</td><td>No delega el juicio ni la selección final</td></tr>
+      <tr><td>Agente de diseño</td><td>Agente visible</td><td>Traduce la intención a código, ejecuta, recoge la vista y la contrasta con lo declarado</td><td>No define la intención ni califica la calidad</td></tr>
+      <tr><td>Agente cronista</td><td>Agente visible</td><td>Transcribe notas de voz, llena la bitácora y entrevista</td><td>No interpreta por la arquitecta ni concluye</td></tr>
+      <tr><td>Herramientas</td><td>Herramientas visibles</td><td>Producen geometría, vistas y dibujos</td><td>No deciden</td></tr>
+      <tr><td>Arnés y conectores</td><td>Integración</td><td>Ejecutan el modelo, conectan las herramientas por guion o MCP, registran</td><td>No son visibles durante el diseño</td></tr>
+      <tr><td>Modelos, proveedores y mantenedores</td><td>Soporte</td><td>Responden, transcriben y mantienen el software</td><td>No están bajo control del proyecto</td></tr>
+      <tr><td>Arquitectos y estudiantes</td><td>Destinatarios</td><td>Reciben el manual, las <i lang="en">skills</i> y la metodología</td><td>No son participantes del estudio</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="asistente">
+  <h2 id="asistente">La IA como asistente</h2>
+  <div class="dossier-texto">
+  <p>
+    El agente asiste en los cinco momentos y nunca decide por la arquitecta.
+    Traduce, ejecuta y contrasta; no define la intención ni califica la
+    calidad. El reparto vale para las cinco hojas: ningún paso delega la
+    selección ni la conclusión. La tabla reparte cada momento entre lo que se
+    delega, lo que se reserva y cómo se verifica.
+  </p>
+  </div>
+  <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla del reparto entre el agente y la arquitecta">
+  <table>
+    <caption>Reparto entre el agente y la arquitecta por momento</caption>
+    <thead>
+      <tr><th scope="col">Momento</th><th scope="col">Se delega al agente</th><th scope="col">Se reserva la arquitecta</th><th scope="col">Cómo se verifica</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>F1</td><td>Escuchar sin formalizar y registrar la sesión</td><td>Declarar la intención</td><td>La entrada guarda sus palabras sin reescribir</td></tr>
+      <tr><td>F2</td><td>Traducir a código y explicar la lectura</td><td>Revisar y fijar la intención</td><td>Declaración y código quedan juntos en la entrada</td></tr>
+      <tr><td>F3</td><td>Ejecutar y recoger la vista</td><td>Observar, dictar nota y ajustar</td><td>Captura o métricas en la entrada, o su descripción como respaldo</td></tr>
+      <tr><td>F4</td><td>Contrastar la vista contra lo declarado</td><td>Seleccionar, descartar o dibujar</td><td>Decisión anotada junto a lo declarado</td></tr>
+      <tr><td>F5</td><td>Entrevistar, transcribir y sugerir estructura</td><td>Redactar, nombrar, empaquetar y concluir</td><td>Los productos remiten a entradas de la bitácora</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="fallos">
+  <h2 id="fallos">Puntos de fallo y mejoras</h2>
+  <div class="dossier-texto">
+  <p>
+    Cada hoja trae sus fallos propios y cada fallo tiene una mejora tomada de
+    los mecanismos del propio plan: el retorno visual, el cronista por voz, el
+    guion directo antes que el servidor, los paquetes versionados, el aborto a
+    mano y las preguntas abiertas. La tabla los reúne con la capa que tocan.
+    Todas son propuestas que el trabajo de campo confirmará o descartará; la
+    bitácora sumará los fallos que falten.
+  </p>
+  </div>
+  <div class="tabla-desborde" tabindex="0" role="region" aria-label="Tabla de fallos por hoja, mejora, capa y estado">
+  <table>
+    <caption>Fallos por hoja, mejora, capa y estado</caption>
+    <thead>
+      <tr><th scope="col">Fallo</th><th scope="col">Mejora</th><th scope="col">Capa</th><th scope="col">Estado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Soluciones cerradas prematuras (A)</td><td>Retorno visual temprano: mirar antes de fijar</td><td>Herramientas visibles</td><td>propuesta</td></tr>
+      <tr><td>Geometría no construible (A)</td><td>Guion directo antes que servidor: P1 primero</td><td>Herramientas visibles</td><td>propuesta</td></tr>
+      <tr><td>Notas de voz sin guardar (A)</td><td>Cronista por voz puebla la bitácora</td><td>Integración</td><td>propuesta</td></tr>
+      <tr><td>Intención diluida o perdida (A, D)</td><td>Reitera desde la intención fijada, con retorno visual</td><td>Agente visible</td><td>propuesta</td></tr>
+      <tr><td><i lang="en">Skill</i> que no transfiere; estética copiada (B)</td><td>Prueba con y sin <i lang="en">skill</i> sobre intención fijada; se descarta</td><td>Agente visible</td><td>propuesta</td></tr>
+      <tr><td>Instalación que no abre; plugin sin mantenimiento (B)</td><td>Orden P1 por guion, P2 local, P3 condicional</td><td>Integración</td><td>propuesta</td></tr>
+      <tr><td>Manual con <i lang="en">skills</i> muertas o nombres vacíos; paquete por tecnología (C)</td><td>Archivar la nota y filtrar; paquetes versionados por gusto, conducta y proceso</td><td>Integración</td><td>propuesta</td></tr>
+      <tr><td>Variar sin criterio; ciclos sin parada (D)</td><td>Cierre por resultado y tiempo; aborto a mano</td><td>Acciones</td><td>propuesta</td></tr>
+      <tr><td>Sin captura ni respaldo (D)</td><td>Espera: sin captura no hay contraste; respaldo descriptivo</td><td>Integración</td><td>propuesta</td></tr>
+      <tr><td>Conclusión forzada o afirmación sin soporte (E)</td><td>Preguntas abiertas, sin guion ni puntaje; archivar para redactar</td><td>Agente visible</td><td>propuesta</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import TituloDossier from '../../components/TituloDossier.astro';
+import '../../styles/sesiones.css';
+import { sesiones } from '../../data/declarar/sesiones';
+
+const registradas = sesiones.filter((s) => s.registrada);
+const linea = (s: { modelo: string; superficie: string | null; estrategia: string }) =>
+  [s.modelo, s.superficie, s.estrategia].filter(Boolean).join(' · ');
+---
+<Base
+  title="Sesiones registradas · Lab"
+  description="Índice de las sesiones de dibujo declarativo registradas: S01, S02 y S03, con modelo, superficie y estrategia."
+>
+  <div class="pagina dossier-pagina dossier">
+    <TituloDossier actual="03" />
+    <p class="kicker">Lab · Dossier · 03 Evidencia</p>
+    <h1>Sesiones registradas</h1>
+    <p class="subtitulo">
+      Una ficha de evidencia por sesión registrada: S01, S02 y S03. Cada ficha
+      muestra el modelo, la superficie y la estrategia, los prompts usados
+      palabra por palabra, la cuenta del propio modelo y las láminas que
+      produjo.
+    </p>
+
+    <section aria-labelledby="indice">
+      <h2 id="indice">Índice</h2>
+      <ul class="tarjetas">
+        {registradas.map((s) => (
+          <li>
+            <span class="codigo">{s.codigo} · {linea(s)}</span>
+            <span>Fecha: {s.fecha ?? '—'}. {s.resumen}</span>
+            <a href={`/sesiones/${s.id}/`}>Abrir la ficha de {s.codigo}</a>
+          </li>
+        ))}
+      </ul>
+      <p>S01 a S03 registradas; S04 y S05 pendientes.</p>
+    </section>
+
+    <section aria-labelledby="fuera">
+      <h2 id="fuera">Lo que no se publica</h2>
+      <p>
+        No se publican el audio, el video, el registro en vivo de la sesión,
+        las marcas de tiempo, las notas de entrevista ni el chat exportado.
+      </p>
+    </section>
+  </div>
+</Base>

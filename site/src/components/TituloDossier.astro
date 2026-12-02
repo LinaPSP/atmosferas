@@ -1,0 +1,99 @@
+---
+/* Cajetín del dossier: navegación persistente de las cuatro partes.
+   Sin JavaScript. La celda actual lleva aria-current="page". */
+import { getCollection } from 'astro:content';
+import manual from '../data/declarar/manual.json';
+import { sesionesRegistradas, totalSesiones } from '../data/declarar/sesiones';
+
+interface Props { actual: '01' | '02' | '03' | '04'; }
+
+const { actual } = Astro.props;
+const skills = await getCollection('skills');
+const celdas = [
+  { num: '01', nombre: 'Investigación', proposito: 'La pregunta, los objetivos y el servicio.', estado: 'en curso', href: '/lab/arquitectura-declarativa/' },
+  { num: '02', nombre: 'Practicar', proposito: 'El manual de lenguaje, lámina por lámina.', estado: `${manual.length} láminas · propuesta`, href: '/manual/' },
+  { num: '03', nombre: 'Evidencia', proposito: 'Las fichas de las sesiones registradas.', estado: `${sesionesRegistradas} de ${totalSesiones} sesiones`, href: '/sesiones/' },
+  { num: '04', nombre: 'Entregables', proposito: 'El paquete de skills y las herramientas.', estado: `${skills.length} skills · 2 herramientas`, href: '/skills/' },
+] as const;
+---
+<nav class="titulo-dossier" aria-label="Partes del dossier" lang="es">
+  <div class="cabecera">
+    <a class="lab" href="/lab/">← Lab</a>
+    <span class="rotulo">Dossier · Arquitectura declarativa</span>
+    <span class="rotulo">4 partes</span>
+  </div>
+  <ol class="celdas">
+    {celdas.map((c) => (
+      <li class={c.num === actual ? 'celda-actual' : undefined}>
+        <a class="celda" href={c.href} aria-current={c.num === actual ? 'page' : undefined}>
+          <span class="num">{c.num}</span>
+          <span class="nombre">{c.nombre}</span>
+          <span class="proposito">{c.proposito}</span>
+          <span class="estado">{c.estado}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .titulo-dossier {
+    border: var(--plumilla-050) solid var(--tinta);
+  }
+  .cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espacio-2);
+    padding: var(--espacio-1) var(--espacio-2);
+    border-bottom: var(--plumilla-025) solid var(--tinta-3);
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+  .cabecera .lab { color: var(--tinta); }
+  .celdas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .celdas { grid-template-columns: repeat(4, 1fr); }
+  }
+  .celdas li { min-width: 0; border-bottom: var(--plumilla-025) solid var(--tinta-3); }
+  .celdas li:last-child { border-bottom: 0; }
+  @media (min-width: 768px) {
+    .celdas li { border-bottom: 0; border-right: var(--plumilla-025) solid var(--tinta-3); }
+    .celdas li:last-child { border-right: 0; }
+  }
+  .celda {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--espacio-2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .celda-actual .celda {
+    background: var(--papel-2);
+    border-top: 3px solid var(--acento);
+  }
+  .num { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .nombre { font-family: var(--serif); font-size: var(--tipo-3); }
+  .celda-actual .nombre { font-weight: 500; }
+  .proposito, .estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .titulo-dossier .celda:hover, .titulo-dossier .celda:focus-visible { text-decoration: none; }
+  .celda:hover .nombre, .celda:focus-visible .nombre {
+    text-decoration: underline;
+    text-decoration-thickness: var(--plumilla-025);
+    text-decoration-color: var(--acento);
+    text-underline-offset: 0.2em;
+  }
+  .cabecera a:hover, .cabecera a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: var(--plumilla-025);
+    text-decoration-color: var(--acento);
+    text-underline-offset: 0.2em;
+  }
+  .celda:focus-visible { outline: 2px solid var(--acento); outline-offset: -3px; }
+</style>

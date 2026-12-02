@@ -24,7 +24,8 @@ html:not(.js) .controles, html:not(.js) .calco-btn, html:not(.js) .copiar-btn { 
 .indice li { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; border-top: var(--plumilla-025) solid var(--tinta-3); padding: 0.4rem 0; }
 .indice li:last-child { border-bottom: var(--plumilla-025) solid var(--tinta-3); }
 .indice .num { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-width: 2ch; }
-.indice a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+.indice a { color: var(--tinta); text-decoration: none; }
+.indice a:hover, .indice a:focus-visible { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: var(--plumilla-025); text-underline-offset: 0.2em; }
 .indice .tag { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 
 /* Lámina: marco con la retícula solo adentro; la página queda en papel liso. */

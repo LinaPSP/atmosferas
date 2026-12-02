@@ -1,7 +1,8 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import '../../../../styles/manual-arquitectura.css';
-import manual from '../../../../data/declarar/manual.json';
+import Base from '../../layouts/Base.astro';
+import TituloDossier from '../../components/TituloDossier.astro';
+import '../../styles/manual-arquitectura.css';
+import manual from '../../data/declarar/manual.json';
 
 type Seccion = { titulo: string; html: string };
 type Entrada = { numero: string; slug: string; titulo: string; tipo: string; fase: string; estado: string; evidencia: string[]; secciones: Seccion[] };
@@ -19,9 +20,10 @@ const buscable = (e: Entrada) =>
   (e.titulo + ' ' + e.secciones.map((s) => texto(s.html)).join(' ')).toLowerCase().replace(/"/g, '');
 ---
 <Base title="Manual de arquitectura declarativa · Lab" description="Manual de lenguaje como juego de láminas: principios, patrones, antipatrones y plantillas con su evidencia de sesión.">
-  <div class="manual">
+  <div class="manual dossier">
+    <TituloDossier actual="02" />
     <header>
-      <p class="kicker">Lab · Manual de lenguaje</p>
+      <p class="kicker">Lab · Dossier · 02 Practicar</p>
       <h1>De dibujar a declarar, lámina por lámina</h1>
       <p class="lead">Cada lección es una lámina: lo dicho queda impreso y la propuesta se calca encima, en papel de calco.</p>
     </header>

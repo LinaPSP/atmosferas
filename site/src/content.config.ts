@@ -24,6 +24,9 @@ export const collections = {
       estado: z.enum(['borrador', 'en-curso', 'cerrado']),
     }),
   }),
+  evidencia: defineCollection({
+    loader: glob({ pattern: '*/evidencia.md', base: './src/data/declarar/skills' }),
+  }),
   skills: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
     schema: z.object({

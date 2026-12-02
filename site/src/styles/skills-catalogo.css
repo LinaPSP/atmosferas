@@ -45,39 +45,37 @@
 }
 .instalacion p { font-size: var(--tipo-2); color: var(--tinta); }
 
-/* Grupos por tipo. */
-.skills-grupo { display: grid; gap: var(--espacio-3); min-width: 0; }
-.skills-grupo h2 {
-  font-weight: 400;
-  font-size: var(--tipo-4);
-  margin: 0;
-  border-bottom: var(--plumilla-050) solid var(--tinta);
-  padding-bottom: var(--espacio-1);
+.pagina-skills.dossier-pagina { max-width: 72rem; }
+.pagina-skills section { display: grid; gap: var(--espacio-2); align-content: start; }
+.pagina-skills h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.pagina-skills h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
+.pagina-skills .mono { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+
+/* El flujo: espina vertical con un nodo por tarjeta. */
+.flujo { list-style: none; margin: 0; padding: 0 0 0 var(--espacio-3); display: grid; gap: var(--espacio-2); border-left: var(--plumilla-025) solid var(--tinta-3); }
+.flujo li { position: relative; min-width: 0; }
+.flujo li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--espacio-3) - 5px);
+  top: var(--espacio-2);
+  width: 9px;
+  height: 9px;
+  background: var(--papel);
+  border: var(--plumilla-025) solid var(--tinta);
 }
-.skills-lista { list-style: none; margin: 0; padding: 0; display: grid; }
-.skills-lista li {
-  display: grid;
-  gap: 0.25rem;
-  border-top: var(--plumilla-025) solid var(--tinta-3);
-  padding: var(--espacio-2) 0;
-  min-width: 0;
-}
-.skills-lista li:last-child { border-bottom: var(--plumilla-025) solid var(--tinta-3); }
-.skills-lista a {
-  color: var(--tinta);
+.flujo li.nodo-entrada::before { background: var(--tinta); }
+.flujo a { display: grid; gap: 0.25rem; color: var(--tinta); text-decoration: none; border: var(--plumilla-025) solid var(--tinta-3); padding: var(--espacio-2); }
+.flujo a:hover .nombre, .flujo a:focus-visible .nombre {
   text-decoration: underline;
   text-decoration-color: var(--acento);
+  text-decoration-thickness: var(--plumilla-025);
   text-underline-offset: 0.2em;
-  font-size: var(--tipo-3);
-  overflow-wrap: break-word;
 }
-.skills-lista .desc { color: var(--tinta-2); font-size: var(--tipo-2); margin: 0; }
-.skills-lista .meta {
-  font-family: var(--mono);
-  font-size: var(--tipo-1);
-  color: var(--tinta-2);
-  margin: 0;
-}
+.flujo a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.flujo .nombre { font-size: var(--tipo-3); }
+.flujo .cuando { color: var(--tinta-2); font-size: var(--tipo-2); }
+.flujo .marca-flujo, .flujo .meta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 
 /* Página individual: lámina con cartela de título. */
 .skill-lamina {
@@ -168,8 +166,4 @@
 .volver {
   font-family: var(--mono);
   font-size: var(--tipo-1);
-  color: var(--tinta);
-  text-decoration: underline;
-  text-decoration-color: var(--acento);
-  text-underline-offset: 0.2em;
 }

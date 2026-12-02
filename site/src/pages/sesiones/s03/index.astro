@@ -1,10 +1,11 @@
 ---
-import Base from '../../../../../layouts/Base.astro';
+import Base from '../../../layouts/Base.astro';
+import TituloDossier from '../../../components/TituloDossier.astro';
 import { Image } from 'astro:assets';
-import '../../../../../styles/sesiones.css';
-import BloquePrompt from '../../../../../components/BloquePrompt.astro';
-import Lamina from '../../../../../components/Lamina.astro';
-import lamina from '../../../../../assets/sesiones/s03/s03-p01.webp';
+import '../../../styles/sesiones.css';
+import BloquePrompt from '../../../components/BloquePrompt.astro';
+import Lamina from '../../../components/Lamina.astro';
+import lamina from '../../../assets/sesiones/s03/s03-p01.webp';
 
 const promptB = `<goal>
 Eres mi codibujante arquitectónico y avanzamos por diseño progresivo y trazable. Empiezo desde algo simple (una intuición, un principio de orden, un boceto) y por cada paso me devuelves dibujo concreto en el frente que pida (plano 2D y/o modelo). Yo miro, corrijo (pantallazo, boceto encima, palabras) y seguimos. Nada de esperar a tener todo especificado: se dibuja desde el primer paso.
@@ -61,8 +62,9 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
   title="Sesión S03 · Lab"
   description="Ficha de evidencia de la sesión S03: Gemini en chat web con el prompt B progresivo y trazable, y el panel de la bóveda que produjo."
 >
-  <div class="pagina">
-    <p class="kicker">Lab · Sesiones · S03</p>
+  <div class="pagina dossier-pagina dossier">
+    <TituloDossier actual="03" />
+    <p class="kicker">Lab · Dossier · 03 Evidencia · S03</p>
     <h1>Sesión S03</h1>
 
     <section aria-labelledby="datos">
@@ -157,8 +159,8 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
 
     <nav aria-label="Sesiones">
       <ul class="enlaces">
-        <li><a href="/lab/arquitectura-declarativa/sesiones/">Índice de sesiones</a></li>
-        <li><a href="/lab/arquitectura-declarativa/sesiones/s02/">Anterior: ficha de S02</a></li>
+        <li><a href="/sesiones/">Índice de sesiones</a></li>
+        <li><a href="/sesiones/s02/">Anterior: ficha de S02</a></li>
       </ul>
     </nav>
   </div>

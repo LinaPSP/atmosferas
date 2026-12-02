@@ -1,76 +1,78 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = resolve(process.argv[2] ?? 'dist');
 const siteDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
-const entrada = (slug) => {
-  const md = readFileSync(
-    join(siteDir, 'src', 'content', 'skills', `${slug}.md`),
-    'utf8',
-  );
-  const name = /^name: (.+)$/m.exec(md)?.[1].trim();
-  if (!name) throw new Error(`skills: sin name en ${slug}.md`);
-  return { slug, name };
-};
-
 const dir = join(siteDir, 'src', 'content', 'skills');
 const slugs = readdirSync(dir)
   .filter((f) => f.endsWith('.md'))
-  .map((f) => f.replace(/\.md$/, ''));
-if (slugs.length === 0) throw new Error('skills: content collection vacía');
+  .map((f) => f.replace(/\.md$/, ''))
+  .sort();
+const esperados = ['corregir-sobre-el-dibujo', 'registro-grafico', 'reparar-el-malentendido', 'sesion-declarada'];
+if (slugs.join(',') !== esperados.join(',')) {
+  throw new Error(`skills: se esperaban 4 skills (${esperados.join(', ')}); hay: ${slugs.join(', ')}`);
+}
 
-const entradas = slugs.map(entrada);
-const requeridas = ['lab/arquitectura-declarativa/skills/index.html'];
-const faltantes = requeridas
-  .concat(
-    slugs.map((s) => `lab/arquitectura-declarativa/skills/${s}/index.html`),
-  )
-  .filter((f) => !existsSync(join(dist, f)));
+const requeridas = ['skills/index.html'].concat(
+  slugs.map((s) => `skills/${s}/index.html`),
+);
+const faltantes = requeridas.filter((f) => !existsSync(join(dist, f)));
 if (faltantes.length) {
   throw new Error(`skills: faltan ruta(s) construidas: ${faltantes.join(', ')}`);
 }
 
 const catalogo = readFileSync(join(dist, requeridas[0]), 'utf8');
-const chequeos = [
-  [catalogo, 'Gusto', 'grupo Gusto'],
-  [catalogo, 'Comportamiento', 'grupo Comportamiento'],
-  [catalogo, 'Proceso', 'grupo Proceso'],
-  [catalogo, 'momentos de sesión', 'conteo de momentos'],
-  [catalogo, '/lab/arquitectura-declarativa/skills/', 'enlace a skill'],
-  ...entradas.map(({ name }) => [catalogo, name, `skill ${name}`]),
-];
-for (const [html, esperado, etiqueta] of chequeos) {
-  if (!html.includes(esperado)) {
-    throw new Error(`skills: falta ${etiqueta} (${esperado})`);
+const posiciones = ['sesion-declarada', 'registro-grafico', 'corregir-sobre-el-dibujo', 'reparar-el-malentendido']
+  .map((s) => [s, catalogo.indexOf(s)]);
+for (const [s, pos] of posiciones) {
+  if (pos === -1) throw new Error(`skills: el catálogo no nombra ${s}`);
+}
+for (let i = 1; i < posiciones.length; i++) {
+  if (posiciones[i][1] < posiciones[i - 1][1]) {
+    throw new Error(`skills: orden del flujo roto: ${posiciones[i - 1][0]} debe ir antes de ${posiciones[i][0]}`);
+  }
+}
+for (const esperado of ['Entrada', 'se carga al arrancar', 'Herramienta de seguimiento', 'Lienzo compartido', 'Enlace pendiente']) {
+  if (!catalogo.includes(esperado)) throw new Error(`skills: el catálogo no trae ${esperado}`);
+}
+
+const evidencias = {
+  'sesion-declarada': 'apartamento de 80 metros cuadrados',
+  'registro-grafico': 'escala de grises, proyecciones con líneas segmentadas',
+  'corregir-sobre-el-dibujo': 'la estás dejando fuera del eje B',
+  'reparar-el-malentendido': 'no me estás entendiendo',
+};
+for (const [slug, fragmento] of Object.entries(evidencias)) {
+  const pagina = readFileSync(join(dist, `skills/${slug}/index.html`), 'utf8');
+  const evidencia = readFileSync(join(siteDir, 'src', 'data', 'declarar', 'skills', slug, 'evidencia.md'), 'utf8');
+  const textoEvidencia = evidencia.replace(/^# .*\n+/, '').trim().slice(0, 100);
+  if (!pagina.includes('De dónde sale, completo')) {
+    throw new Error(`skills: ${slug} sin sección de evidencia`);
+  }
+  if (!pagina.includes(fragmento)) {
+    throw new Error(`skills: ${slug} sin su evidencia distintiva (${fragmento})`);
+  }
+  if (!pagina.includes(textoEvidencia)) {
+    throw new Error(`skills: ${slug} evidencia no coincide con la fuente completa`);
+  }
+  if (!pagina.includes('← Entregables') || !pagina.includes('href="/skills/"')) {
+    throw new Error(`skills: ${slug} sin vuelta a Entregables`);
+  }
+  const conAssets = pagina.includes('Archivos del skill');
+  if (slug === 'corregir-sobre-el-dibujo') {
+    if (!conAssets) throw new Error('skills: corregir-sobre-el-dibujo debe listar sus archivos');
+    for (const archivo of ['lienzo.py', 'LEEME.md']) {
+      if (!pagina.includes(archivo)) throw new Error(`skills: falta el asset ${archivo}`);
+    }
+  } else if (conAssets) {
+    throw new Error(`skills: solo corregir-sobre-el-dibujo lista assets; ${slug} también lo hace`);
   }
 }
 
-const dibujo = readFileSync(
-  join(dist, 'lab/arquitectura-declarativa/skills/corregir-sobre-el-dibujo/index.html'),
-  'utf8',
-);
-const chequeosDibujo = [
-  [dibujo, 'Archivos del skill', 'sección de assets'],
-  [dibujo, 'lienzo.py', 'asset lienzo.py'],
-  [dibujo, 'S01@30:55', 'chip de evidencia'],
-  [dibujo, '/lab/arquitectura-declarativa/skills/', 'vuelta al catálogo'],
-];
-for (const [html, esperado, etiqueta] of chequeosDibujo) {
-  if (!html.includes(esperado)) {
-    throw new Error(`skills: falta ${etiqueta} (${esperado})`);
-  }
+for (const vieja of ['lab/arquitectura-declarativa/skills', 'skills/recap-que-verifica']) {
+  if (existsSync(join(dist, vieja))) throw new Error(`skills: la ruta vieja sigue construida (${vieja})`);
 }
 
-const sinAssets = entradas.filter(
-  ({ slug }) =>
-    !readFileSync(join(dist, `lab/arquitectura-declarativa/skills/${slug}/index.html`), 'utf8').includes(
-      'Archivos del skill',
-    ),
-);
-if (!sinAssets.length) {
-  throw new Error('skills: todas las páginas listan assets; se esperaba solo una');
-}
-
-console.log(`skills: catálogo y ${entradas.length} skills verificados`);
+console.log(`skills: catálogo y ${slugs.length} skills verificados`);

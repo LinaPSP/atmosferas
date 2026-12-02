@@ -13,18 +13,18 @@
   color: var(--tinta-2);
   margin: 0;
 }
-h1 {
+.pagina.dossier-pagina { max-width: 72rem; }
+.dossier h1 {
   font-weight: 400;
   font-size: clamp(2rem, 7vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0;
 }
-.subtitulo { font-size: var(--tipo-4); color: var(--tinta-2); margin: 0; }
-section { display: grid; gap: var(--espacio-2); align-content: start; }
-h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
-p { margin: 0; }
-a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+.dossier .subtitulo { font-size: var(--tipo-4); color: var(--tinta-2); margin: 0; }
+.dossier section { display: grid; gap: var(--espacio-2); align-content: start; }
+.dossier h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.dossier p { margin: 0; }
 /* Ficha de metadatos: término en mono, valor en texto. */
 .meta { display: grid; gap: var(--espacio-1); margin: 0; }
 .meta > div { display: grid; grid-template-columns: 11ch 1fr; gap: var(--espacio-1); }
