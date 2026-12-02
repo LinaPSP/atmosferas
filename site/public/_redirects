@@ -1,4 +1,5 @@
 /contacto /sobre#contacto 301
+/sitemap.xml /sitemap-index.xml 301
 /lab/arquitectura-declarativa/manual /manual/ 301
 /lab/arquitectura-declarativa/manual/* /manual/:splat 301
 /lab/arquitectura-declarativa/sesiones /sesiones/ 301

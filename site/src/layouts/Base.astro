@@ -9,11 +9,30 @@ import FondoPlano from '../components/FondoPlano.astro';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
   lang?: string;
+  /** Ruta canónica sin dominio, ej. `/obra/san-bernardo/`. Por defecto, la ruta actual. */
+  canonicalPath?: string;
+  /** Una de las tres imágenes para compartir; por defecto se elige por sección. */
+  ogImage?: 'home' | 'obra' | 'lab';
+  /** Bloques JSON-LD ya armados en cada página (Persona, WebSite, CreativeWork…). */
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description = '', lang = 'es' } = Astro.props;
+const SITE = 'https://atmosferas.xyz';
+const { title, description, lang = 'es' } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonicalPath = Astro.props.canonicalPath ?? pathname;
+const canonical = new URL(canonicalPath, SITE).href;
+
+// Imagen para compartir por sección: home y resto usan la del hero;
+// obra la de la planta urbana; lab, manual, sesiones y skills la de sesión.
+const defaultOgImage =
+  pathname.startsWith('/obra/') ? 'obra' : pathname.startsWith('/lab/') || pathname.startsWith('/manual/') || pathname.startsWith('/sesiones/') || pathname.startsWith('/skills/') ? 'lab' : 'home';
+const ogImage = `${SITE}/og/${Astro.props.ogImage ?? defaultOgImage}.jpg`;
+const ogUrl = canonical;
+const jsonLd = Astro.props.jsonLd ?? [];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -21,8 +40,21 @@ const { title, description = '', lang = 'es' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Atmósferas" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {jsonLd.map((bloque) => <script type="application/ld+json" set:html={JSON.stringify(bloque)} />)}
   </head>
   <body>
     <FondoPlano />

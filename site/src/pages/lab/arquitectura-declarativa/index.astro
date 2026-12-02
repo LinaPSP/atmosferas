@@ -18,8 +18,23 @@ entradas.sort((a, b) => {
 });
 const ficha = (s: { codigo: string; modelo: string; superficie: string | null; estrategia: string; fecha: string | null }) =>
   `${s.codigo} · ${s.modelo} · ${[s.superficie, s.estrategia].filter(Boolean).join(' · ')}${s.fecha ? ` · ${s.fecha}` : ' · fecha: —'}`;
+const investigacion = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: 'Arquitectura declarativa asistida por IA',
+  url: 'https://atmosferas.xyz/lab/arquitectura-declarativa/',
+  inLanguage: 'es-CO',
+  description:
+    'Diseño de la investigación: pregunta, sesiones, registro y service blueprint. El trabajo de campo está en curso.',
+  author: {
+    '@type': 'Person',
+    name: 'Lina Paola Solórzano Prieto',
+    jobTitle: 'Arquitecta',
+    url: 'https://atmosferas.xyz/',
+  },
+};
 ---
-<Base title="Arquitectura declarativa asistida por IA · Lab" description="Diseño de la investigación: pregunta, objetivos, sesiones, registro y service blueprint. El trabajo de campo está en curso.">
+<Base title="Arquitectura declarativa asistida por IA · Lab" description="Diseño de la investigación: pregunta, objetivos, sesiones, registro y service blueprint. El trabajo de campo está en curso." jsonLd={[investigacion]}>
   <div class="dossier-pagina dossier">
     <TituloDossier actual="01" />
 

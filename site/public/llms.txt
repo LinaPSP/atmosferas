@@ -1,0 +1,16 @@
+# Atmósferas
+
+Atmósferas es el portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta.
+Su firma: misma norma, mismo costo, mejor espacio. Su principio de trabajo:
+la restricción también es materia de diseño.
+
+## Secciones
+
+- [Inicio](https://atmosferas.xyz/): firma, obra destacada y entradas a obra, lab y sobre.
+- [Obra · Revitalización San Bernardo](https://atmosferas.xyz/obra/san-bernardo/): propuesta de mejoramiento integral del hábitat en Bogotá, contada en nueve figuras.
+- [Lab](https://atmosferas.xyz/lab/): líneas de investigación sobre diseño y creación con IA.
+- [Arquitectura declarativa asistida por IA](https://atmosferas.xyz/lab/arquitectura-declarativa/): diseño de la investigación, de dibujar a declarar; trabajo de campo en curso.
+- [Manual de arquitectura declarativa](https://atmosferas.xyz/manual/): manual de lenguaje para declarar intenciones de diseño a un agente.
+- [Sesiones](https://atmosferas.xyz/sesiones/): fichas de evidencia de las sesiones de diseño declarado.
+- [Skills](https://atmosferas.xyz/skills/): cuatro skills que preparan a un agente para una sesión de diseño declarado.
+- [Sobre](https://atmosferas.xyz/sobre/): Lina Paola Solórzano Prieto, arquitecta, y su proyecto de grado.
