@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import '../../../../styles/skills-catalogo.css';
+
+export async function getStaticPaths() {
+  const skills = await getCollection('skills');
+  return skills.map((skill) => ({
+    params: { slug: skill.id },
+    props: { skill },
+  }));
+}
+
+const { skill } = Astro.props;
+const { Content } = await render(skill);
+const { name, description, metadata, hasAssets, assetFiles } = skill.data;
+---
+
+<Base title={`${name} · Skills · Lab`} description={description}>
+  <article class="skill-lamina">
+    <p class="kicker">Lab · Skill · {metadata.tipo}</p>
+    <h1>{name}</h1>
+    <p class="lead">{description}</p>
+
+    <ul class="chips" aria-label="Tipo y evidencia de sesión">
+      <li class="chip-tipo">{metadata.tipo}</li>
+      {metadata.evidencia.map((ref) => (
+        <li>{ref}</li>
+      ))}
+    </ul>
+
+    <div class="skill-cuerpo">
+      <Content />
+    </div>
+
+    {hasAssets && (
+      <section class="assets" aria-labelledby="assets">
+        <h2 id="assets">Archivos del skill</h2>
+        <ul class="assets-lista">
+          {assetFiles.map((archivo) => (
+            <li>{archivo}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p>
+      <a class="volver" href="/lab/arquitectura-declarativa/skills/">← Catálogo de skills</a>
+    </p>
+  </article>
+</Base>

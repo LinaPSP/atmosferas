@@ -1,0 +1,175 @@
+/* Catálogo de skills: índice y página individual. Solo tokens del sitio. */
+.pagina-skills {
+  max-width: var(--medida-linea);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-5);
+  min-width: 0;
+}
+.pagina-skills .kicker {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+.pagina-skills h1 {
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.pagina-skills .lead { margin: 0; color: var(--tinta-2); }
+.pagina-skills p { margin: 0; overflow-wrap: break-word; }
+
+/* Cómo instalar: marco de ficha, como la cartela del manual. */
+.instalacion {
+  border: var(--plumilla-025) solid var(--tinta-2);
+  border-top: var(--plumilla-050) solid var(--tinta);
+  padding: var(--espacio-2);
+  display: grid;
+  gap: var(--espacio-1);
+  min-width: 0;
+}
+.instalacion .nombre {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+.instalacion code {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  overflow-wrap: break-word;
+}
+.instalacion p { font-size: var(--tipo-2); color: var(--tinta); }
+
+/* Grupos por tipo. */
+.skills-grupo { display: grid; gap: var(--espacio-3); min-width: 0; }
+.skills-grupo h2 {
+  font-weight: 400;
+  font-size: var(--tipo-4);
+  margin: 0;
+  border-bottom: var(--plumilla-050) solid var(--tinta);
+  padding-bottom: var(--espacio-1);
+}
+.skills-lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.skills-lista li {
+  display: grid;
+  gap: 0.25rem;
+  border-top: var(--plumilla-025) solid var(--tinta-3);
+  padding: var(--espacio-2) 0;
+  min-width: 0;
+}
+.skills-lista li:last-child { border-bottom: var(--plumilla-025) solid var(--tinta-3); }
+.skills-lista a {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 0.2em;
+  font-size: var(--tipo-3);
+  overflow-wrap: break-word;
+}
+.skills-lista .desc { color: var(--tinta-2); font-size: var(--tipo-2); margin: 0; }
+.skills-lista .meta {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+
+/* Página individual: lámina con cartela de título. */
+.skill-lamina {
+  max-width: var(--medida-linea);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-4);
+  min-width: 0;
+  border: var(--plumilla-050) solid var(--tinta);
+  background-color: var(--papel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%231d1c1a' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+.skill-lamina .kicker {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+.skill-lamina h1 {
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.skill-lamina .lead { margin: 0; color: var(--tinta-2); font-size: var(--tipo-3); }
+/* Chips de evidencia: mismo dibujo que .evidencia del manual,
+   con --tinta-2 para pasar contraste AA. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.chips li {
+  border: var(--plumilla-025) solid var(--tinta-2);
+  color: var(--tinta-2);
+  padding: 0.1rem 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips li.chip-tipo { border-color: var(--tinta); color: var(--tinta); }
+
+/* Cuerpo renderizado del SKILL.md. */
+.skill-cuerpo { display: grid; gap: var(--espacio-2); min-width: 0; }
+.skill-cuerpo > :first-child { margin-top: 0; }
+.skill-cuerpo > :last-child { margin-bottom: 0; }
+.skill-cuerpo h2 {
+  font-weight: 400;
+  font-size: var(--tipo-4);
+  margin: var(--espacio-3) 0 var(--espacio-1);
+  border-bottom: var(--plumilla-025) solid var(--tinta-3);
+  padding-bottom: 0.5rem;
+}
+.skill-cuerpo h2:first-child { margin-top: 0; }
+.skill-cuerpo p,
+.skill-cuerpo li { font-size: var(--tipo-2); line-height: 1.55; }
+.skill-cuerpo p { margin: 0; overflow-wrap: break-word; }
+.skill-cuerpo ul,
+.skill-cuerpo ol { margin: 0; padding-left: 1.25rem; }
+.skill-cuerpo pre {
+  overflow-x: auto;
+  border: var(--plumilla-025) solid var(--tinta-2);
+  padding: var(--espacio-2);
+  background: var(--papel);
+  margin: 0;
+  max-width: 100%;
+}
+.skill-cuerpo code { font-family: var(--mono); font-size: var(--tipo-1); overflow-wrap: break-word; }
+.skill-cuerpo table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; }
+
+/* Archivos del skill. */
+.assets { display: grid; gap: var(--espacio-1); min-width: 0; }
+.assets h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.assets-lista { list-style: none; margin: 0; padding: 0; }
+.assets-lista li {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  border-top: var(--plumilla-013) solid var(--tinta-3);
+  padding: 0.25rem 0;
+  overflow-wrap: break-word;
+}
+.assets-lista li:last-child { border-bottom: var(--plumilla-013) solid var(--tinta-3); }
+
+/* Enlaces de retorno. */
+.volver {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 0.2em;
+}

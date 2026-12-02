@@ -24,4 +24,17 @@ export const collections = {
       estado: z.enum(['borrador', 'en-curso', 'cerrado']),
     }),
   }),
+  skills: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/skills' }),
+    schema: z.object({
+      name: z.string(),
+      description: z.string(),
+      metadata: z.object({
+        tipo: z.enum(['gusto', 'comportamiento', 'proceso']),
+        evidencia: z.array(z.string()),
+      }),
+      hasAssets: z.boolean(),
+      assetFiles: z.array(z.string()),
+    }),
+  }),
 };

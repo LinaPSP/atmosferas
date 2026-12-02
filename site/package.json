@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist",
+    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist",
     "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {
