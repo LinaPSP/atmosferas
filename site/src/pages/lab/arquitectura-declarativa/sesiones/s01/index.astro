@@ -1,7 +1,10 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
 import '../../../../../styles/sesiones.css';
+import { Image } from 'astro:assets';
 import BloquePrompt from '../../../../../components/BloquePrompt.astro';
+import Lamina from '../../../../../components/Lamina.astro';
+import lamina from '../../../../../assets/sesiones/s01/s01-p01.webp';
 
 const promptA = `<goal>
 Eres mi codibujante arquitectónico: conviertes lo que te entrego (descripciones, referencias, búsquedas en internet, bocetos) en dibujo concreto, en el frente que te pida (plano 2D y/o modelo). Yo declaro la intención y dirijo; tú dibujas, propones lecturas e iteramos hasta que yo cierre.
@@ -40,7 +43,7 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
 ---
 <Base
   title="Sesión S01 · Lab"
-  description="Ficha de evidencia de la sesión S01: Gemini en chat web con el prompt A exhaustivo. Las láminas quedan retenidas hasta revisión."
+  description="Ficha de evidencia de la sesión S01: Gemini en chat web con el prompt A exhaustivo."
 >
   <div class="pagina">
     <p class="kicker">Lab · Sesiones · S01</p>
@@ -103,14 +106,25 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
 
     <section aria-labelledby="laminas">
       <h2 id="laminas">Láminas</h2>
-      <div class="aviso" role="note">
-        <p class="aviso-titulo">Láminas retenidas</p>
-        <p>
-          Las láminas que produjo esta sesión muestran los perfiles familiares
-          que Lina dictó y quedan retenidas hasta que ella las revise. Por eso
-          esta ficha no muestra imágenes.
+      <Lamina
+        numero="S01-1"
+        titulo="Planta arquitectónica · vivienda progresiva (80 m² + 16 m²)"
+        fuente="lámina del entregable de S01"
+      >
+        <Image
+          src={lamina}
+          alt="Planta arquitectónica de una vivienda progresiva de 80 m² más 16 m² sobre una retícula de módulos de 4,00 m, con habitación principal, vestier, baño privado, habitación auxiliar, pasillo, área progresiva de 16 m², sala social, acceso, recibidor, cocina, barra comedor, baño social y área productiva, y cotas por tramo."
+          widths={[400, 800, 1200, 1600]}
+          sizes="(max-width: 768px) 100vw, 72rem"
+          loading="lazy"
+          decoding="async"
+        />
+        <p class="ampliar">
+          <a href={lamina.src} target="_blank" rel="noreferrer">
+            Abrir a tamaño completo (texto pequeño legible)
+          </a>
         </p>
-      </div>
+      </Lamina>
     </section>
 
     <nav aria-label="Sesiones">
