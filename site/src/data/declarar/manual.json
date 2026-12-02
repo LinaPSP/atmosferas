@@ -233,7 +233,9 @@
       "S02@22:36",
       "S02/recap",
       "S02/lecciones",
-      "S03@04:37"
+      "S03@04:37",
+      "S04@10:07",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -254,7 +256,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>El modelo entregó la primera versión con supuestos y conflictos marcados en el dibujo (S02/recap) y Lina la adoptó como zonificación antes de abrir el paréntesis del acotado (<code>S02@22:50</code>). En la otra pasada, el primer «dibújalo» salió sobre una huella que no era la volumetría esperada y hubo que corregirla por coordenadas (<code>S01@17:52</code>, S01/recap).</p>"
+        "html": "<p>El modelo entregó la primera versión con supuestos y conflictos marcados en el dibujo (S02/recap) y Lina la adoptó como zonificación antes de abrir el paréntesis del acotado (<code>S02@22:50</code>). En la otra pasada, el primer «dibújalo» salió sobre una huella que no era la volumetría esperada y hubo que corregirla por coordenadas (<code>S01@17:52</code>, S01/recap). En S04, pedir «una fachada» sin decir qué vista era costó una vuelta: «se le solicitó al modelo también en una primera aproximación a una fachada con los elementos arquitectónicos que se deben presentar» (<code>S04@10:07</code>); el modelo preguntó qué vista era y Lina fijó alzado frontal, solo fitotectura y pabellón abierto (S04/recap).</p>"
       }
     ]
   },
@@ -270,7 +272,9 @@
     "evidencia": [
       "S01@26:41",
       "S01/recap",
-      "S01/lecciones"
+      "S01/lecciones",
+      "S04@13:45",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -291,7 +295,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>El modelo abrió la franja como planta libre continua y Lina lo validó (S01/recap). Aun así hubo que reiterar la apertura y el ajuste de ejes en la pasada siguiente (<code>S01@30:00</code>, S01/recap). La circulación quedó fijada con la misma lógica explícita: solo acotada, sin resalte (<code>S02@16:52</code>).</p>"
+        "html": "<p>El modelo abrió la franja como planta libre continua y Lina lo validó (S01/recap). Aun así hubo que reiterar la apertura y el ajuste de ejes en la pasada siguiente (<code>S01@30:00</code>, S01/recap). La circulación quedó fijada con la misma lógica explícita: solo acotada, sin resalte (<code>S02@16:52</code>). En S04, lo abierto se sostuvo en voz alta desde el arranque: «El volumen sí abierto en sus lados» (<code>S04@13:45</code>), con contexto de solo fitotectura y pabellón (S04/recap).</p>"
       }
     ]
   },
@@ -308,7 +312,9 @@
       "S02@05:16",
       "S02/recap",
       "S02/lecciones",
-      "S03@02:03"
+      "S03@02:03",
+      "S04@03:28",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -329,7 +335,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Lina declaró la modulación y los ejes (<code>S02@05:16</code>) y después tuvo que fijar la medida real, 12 metros lineales de A a E, y pedir que se ajustaran las áreas (<code>S02@11:22</code>, S02/recap). Con la regla fijada, los números que Lina dictó después ubicaron cada sección sin nuevas cuentas (<code>S02@13:47</code>, S02/recap).</p>"
+        "html": "<p>Lina declaró la modulación y los ejes (<code>S02@05:16</code>) y después tuvo que fijar la medida real, 12 metros lineales de A a E, y pedir que se ajustaran las áreas (<code>S02@11:22</code>, S02/recap). Con la regla fijada, los números que Lina dictó después ubicaron cada sección sin nuevas cuentas (<code>S02@13:47</code>, S02/recap).</p><p>En S04 pasó lo contrario: Lina condicionó la grilla («En respuesta a los datos solicitados se va a condicionar una grilla», <code>S04@03:28</code>) y ordenó trazar sobre ella los ejes longitudinales y transversales con su metraje lineal («Con base a esta grilla vamos a empezar a trabajar entonces los ejes longitudinales», <code>S04@03:57</code>), pero la ficha completa nunca se dictó. El modelo reconoce: «Pedí solo la grilla, y la ficha de reglas nunca llegó: por eso cada medida constructiva quedó provisional hasta el final» (S04/recap); los pendientes P4, P5 y P6 (ficha de reglas, nombres, croquis) se dejaron caer en silencio (S04/recap).</p>"
       }
     ]
   },
@@ -345,7 +351,9 @@
     "evidencia": [
       "S01@19:44",
       "S01/recap",
-      "S01/lecciones"
+      "S01/lecciones",
+      "S04@05:15",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -366,7 +374,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Con los ejes A–E y 1–4 el modelo corrigió la planta con la volumetría articulada (S01/recap) y Lina validó que los ejes estaban bien (<code>S01@22:22</code>). La privada con su módulo progresivo quedó ubicada en 1–2 y lo social en 2–3 sobre el mismo mapa (<code>S01@20:22</code>, <code>S01@21:26</code>, S01/recap).</p>"
+        "html": "<p>Con los ejes A–E y 1–4 el modelo corrigió la planta con la volumetría articulada (S01/recap) y Lina validó que los ejes estaban bien (<code>S01@22:22</code>). La privada con su módulo progresivo quedó ubicada en 1–2 y lo social en 2–3 sobre el mismo mapa (<code>S01@20:22</code>, <code>S01@21:26</code>, S01/recap). En S04 la rejilla quedó fija desde el arranque: «Va a tener medidas de 6 metros por 6 metros» (<code>S04@05:15</code>), con ejes longitudinales y transversales antes de trazar la planta (S04/recap).</p>"
       }
     ]
   },
@@ -381,7 +389,10 @@
     "estado": "propuesta",
     "evidencia": [
       "S03@04:37",
-      "S03/recap"
+      "S03/recap",
+      "S04@13:24",
+      "S04@37:19",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -402,7 +413,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Según su narración, esas peticiones fueron atendidas en el segundo resultado gráfico: isométrico, corte y fachada (<code>S03@05:12</code>). Según el recap, la lámina 02 trae isométrico 3D, corte transversal por el eje 2 y fachada longitudinal por el eje A, con una nota de pendientes en el plano sobre tipología, arco y secciones (S03/recap).</p>"
+        "html": "<p>Según su narración, esas peticiones fueron atendidas en el segundo resultado gráfico: isométrico, corte y fachada (<code>S03@05:12</code>). Según el recap, la lámina 02 trae isométrico 3D, corte transversal por el eje 2 y fachada longitudinal por el eje A, con una nota de pendientes en el plano sobre tipología, arco y secciones (S03/recap). En S04, Lina nombró la vista —«a cómo se vería en un alzado frontal» (<code>S04@13:24</code>)— y cuando el ángulo quedaba libre lo dijo en voz alta: «pueden ser dos isométricos desde dos ángulos diferentes, tú los puedes sugerir» (<code>S04@37:19</code>) y «saca un corte, un corte longitudinal, el que tú quieras, transversal, longitudinal, cualquiera» (<code>S04@46:59</code>, S04/recap).</p>"
       }
     ]
   },
@@ -417,7 +428,9 @@
     "estado": "propuesta",
     "evidencia": [
       "S03@06:53",
-      "S03/recap"
+      "S03/recap",
+      "S04@18:52",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -438,7 +451,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Según su narración, gran parte de esos lineamientos fueron atendidos en el tercer gráfico, pero la representación seguía deficiente y no coincidía con el lineamiento indicado, aunque la nomenclatura técnica estandarizada y la explicación se entienden (<code>S03@07:35</code>, <code>S03@06:09</code>). Según el recap, la lámina 03 trae axonometría ortogonal rotada con tríada de ángulos, planta llave, despiece de 3 plementos frontales, líneas ocultas discontinuas y tabla de nomenclatura estándar, y la lectura se despejó al separar los 6 pilares y la clave (S03/recap).</p>"
+        "html": "<p>Según su narración, gran parte de esos lineamientos fueron atendidos en el tercer gráfico, pero la representación seguía deficiente y no coincidía con el lineamiento indicado, aunque la nomenclatura técnica estandarizada y la explicación se entienden (<code>S03@07:35</code>, <code>S03@06:09</code>). Según el recap, la lámina 03 trae axonometría ortogonal rotada con tríada de ángulos, planta llave, despiece de 3 plementos frontales, líneas ocultas discontinuas y tabla de nomenclatura estándar, y la lectura se despejó al separar los 6 pilares y la clave (S03/recap). En S04 la explotada se pidió con versiones y capas: «hagamos una axionometría [sic] explotada» (<code>S04@18:52</code>) y «vamos entonces a trabajar con un mecanismo de versiones, donde podamos versiones y capas» (<code>S04@19:11</code>, S04/recap).</p>"
       }
     ]
   },
@@ -453,7 +466,9 @@
     "estado": "propuesta",
     "evidencia": [
       "S03@09:11",
-      "S03/recap"
+      "S03/recap",
+      "S04@19:27",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -474,7 +489,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Según su narración, las versiones anteriores salían en un lenguaje colorido y fuerte que pedía correcciones de forma, estética y color (<code>S03@05:12</code>, <code>S03@07:35</code>). Según el recap, el panel final salió monocromático, con memoria en 4 pasos y explotada en 4 capas (S03/recap).</p>"
+        "html": "<p>Según su narración, las versiones anteriores salían en un lenguaje colorido y fuerte que pedía correcciones de forma, estética y color (<code>S03@05:12</code>, <code>S03@07:35</code>). Según el recap, el panel final salió monocromático, con memoria en 4 pasos y explotada en 4 capas (S03/recap). En S04 el registro se declaró dentro del pedido: «maneja escala de grises con intensidad de línea, línea segmentada y la explicación y el nombre de cada elemento que vas a trabajar» (<code>S04@19:27</code>, S04/recap).</p>"
       }
     ]
   },
@@ -525,7 +540,9 @@
     "estado": "propuesta",
     "evidencia": [
       "S03@09:55",
-      "S03/recap"
+      "S03/recap",
+      "S04@36:08",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -546,7 +563,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Según su narración, la lámina trae los dos momentos: la explotada con sus vistas complementarias y la parte técnica con planta, perfil y fachada ambientada con fitotectura y escala humana (<code>S03@10:40</code>, <code>S03@11:11</code>). Según el recap, el panel A2 trae memoria en 4 pasos, explotada en 4 capas, 2 vistas complementarias, planta, corte, fachada rural y render conceptual; el render no corresponde al diseño estandarizado —de 6 apoyos aparecen 5— y su materialidad queda provisional (<code>S03@12:06</code>, S03/recap).</p>"
+        "html": "<p>Según su narración, la lámina trae los dos momentos: la explotada con sus vistas complementarias y la parte técnica con planta, perfil y fachada ambientada con fitotectura y escala humana (<code>S03@10:40</code>, <code>S03@11:11</code>). Según el recap, el panel A2 trae memoria en 4 pasos, explotada en 4 capas, 2 vistas complementarias, planta, corte, fachada rural y render conceptual; el render no corresponde al diseño estandarizado —de 6 apoyos aparecen 5— y su materialidad queda provisional (<code>S03@12:06</code>, S03/recap). En S04 el panel se pidió por partes sobre lo ya aprobado: «vamos a hacer un panel arquitectónico» (<code>S04@36:08</code>), con «el contexto del traslado del concepto de la bóveda» (<code>S04@36:50</code>), la planta como apoyo y dos isométricos a criterio del modelo (<code>S04@37:19</code>, S04/recap); la fachada con ajustes y un corte con fitotectura y escala humana se articularon después (<code>S04@46:59</code>, S04/recap).</p>"
       }
     ]
   },
@@ -561,7 +578,8 @@
     "estado": "propuesta",
     "evidencia": [
       "S03@14:45",
-      "S03/recap"
+      "S03/recap",
+      "S04/recap"
     ],
     "secciones": [
       {
@@ -578,11 +596,155 @@
       },
       {
         "titulo": "Por qué",
-        "html": "<p>El último pedido reunió escala de grises, memoria compositiva, axonometría explotada, ambientación y render en una sola lámina; dividirlo en pasos cortos habría dado más control sobre cada decisión (S03/recap). Varios planteamientos aparecieron sobre la marcha sin estipularse al inicio (<code>S03@14:35</code>).</p>"
+        "html": "<p>El último pedido reunió escala de grises, memoria compositiva, axonometría explotada, ambientación y render en una sola lámina; dividirlo en pasos cortos habría dado más control sobre cada decisión (S03/recap). Varios planteamientos aparecieron sobre la marcha sin estipularse al inicio (<code>S03@14:35</code>). En S04 el modelo reconoce la misma lección desde su lado: «A veces marqué varios problemas en un mismo turno, cuando la regla era uno por vez» (S04/recap); su propuesta es mensajes más cortos, una lectura, un dibujo y una pregunta (S04/recap).</p>"
       },
       {
         "titulo": "En la sesión",
         "html": "<p>Al cierre, Lina reconoce que debe estar más en sintonía con los pendientes críticos que le pedía el modelo y que no atendió esas recomendaciones (<code>S03@14:03</code>). Para finalizar pidió la recapitulación de la conversación, con los momentos, las herramientas usadas y lo definido por cada parte (<code>S03@13:52</code>); según el recap, esa recapitulación trae la trazabilidad de las cuatro versiones, los parámetros fijos y provisionales, y cuatro pendientes abiertos (S03/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "17",
+    "slug": "el-termino-nuevo-se-define-la-primera-vez",
+    "titulo": "El término nuevo se define la primera vez que se dice",
+    "tipo": "antipatron",
+    "fase": "transversal",
+    "situacion": "describir",
+    "pregunta": "¿Cómo nombro una medida o un elemento nuevo para que no pida una vuelta extra?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S04@10:07",
+      "S04/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada término nuevo —una medida, una vista, un elemento— se dice con su definición la primera vez que aparece: qué mide o qué incluye. Dicho solo por su nombre, cada término pide una vuelta extra de preguntas.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«se le solicitó al modelo también en una primera aproximación a una fachada con los elementos arquitectónicos que se deben presentar» (<code>S04@10:07</code>)</p><p>«cuando me refiero a parchadas si puede ser un alzado que es sinónimo» (<code>S04@13:03</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Fachada = alzado frontal por el eje [__], con [medidas y acercamiento]. Altura de 5 m = altura libre hasta la clave, con arranque en +[__]. Contexto = [solo fitotectura | sitio real]. Cada término nuevo se define cuando aparece: nombre, qué mide o qué incluye».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>Cinco términos pidieron una vuelta extra cada uno: la medida sin decir si era libre o total, la vista sin decir cuál era, el contexto sin decir si era conceptual o real, el mobiliario sin decir cuál, y el render sin decir con qué prioridad (S04/recap). Definir el término cuando aparece ahorra esa vuelta.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>«vamos a estandarizar que va a tener una altura de 5 metros» (<code>S04@18:24</code>) quedó ambiguo y sin aplicar; después Lina lo fijó como altura libre hasta la clave con arranque en +0.76 (<code>S04@35:39</code>, S04/recap). «el alzado, aprobado, muy bien, el mobiliario, sí» (<code>S04@56:19</code>) se leyó como incluir bancas, y el render se pidió en dos vueltas: «ver un rendered con materialidad» (<code>S04@55:37</code>) y después «vamos a hacer un render con toda la ambientación… vamos a darle prioridad a la materialidad» (<code>S04@57:17</code>, S04/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "18",
+    "slug": "la-pregunta-abierta-se-responde-en-el-mismo-turno",
+    "titulo": "La pregunta abierta se responde en el mismo turno",
+    "tipo": "patron",
+    "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo respondo una pregunta del modelo sin frenar la sesión?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S04@34:54",
+      "S04/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Toda pregunta abierta del modelo se responde en el mismo turno, aunque sea con un «decide tú» con criterio. La pregunta sin respuesta no se guarda: el modelo supone y lo supuesto queda provisional hasta el final.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«es provisional, vamos a ir aprobando entonces estos parámetros, la pregunta, mantenemos el arranque más o menos, más 0.76, vamos a probar entonces, si sería necesario ese arranque para respetar la altura libre de 5 metros» (<code>S04@34:54</code>)</p><p>«sí, mantengamos la medida del arranque de 0.76, conservando la altura libre hasta la clave de 5 metros» (<code>S04@35:39</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Respondo tu pregunta: [sí | no | decide tú con este criterio: __]. Lo que quede sin responder lo decides tú y lo marcas como supuesto».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La pregunta por las dos opciones de alturas quedó sin respuesta y hubo que suponer (S04/recap). Responder en el mismo turno —aunque sea delegando con criterio— mantiene cada medida aprobada en vez de provisional.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina sometió a prueba el arranque en +0.76 para respetar la altura libre de 5 metros (<code>S04@34:54</code>) y en el turno siguiente lo cerró: trasladar el concepto no pide una estructura robusta, así está bien y funciona (<code>S04@35:39</code>, S04/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "19",
+    "slug": "la-composicion-se-marca-sobre-la-imagen",
+    "titulo": "La composición se marca sobre la imagen",
+    "tipo": "patron",
+    "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo pido que se equilibre el panel sin repetir el pedido?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S04@45:31",
+      "S04/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Lo que se corrige de la composición se marca sobre la imagen: qué vacío se cierra, qué recurso se achica, qué se mueve a dónde. Dicho solo en texto, el equilibrio del panel pide una segunda vuelta.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«el manejo de la espacialidad dentro del panel tiene que ser equilibrado, hay espacios en blanco, otros recursos visuales están muy pegados» (<code>S04@45:31</code>)</p><p>«dentro del espacio hábil del panel, revisemos eso» (<code>S04@45:58</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Equilibra el material visual con el espacio hábil del panel: retícula [__], ocupación [__] %. Marco en el pantallazo lo que sobra: este vacío se cierra, este recurso se achica a [__], esto se mueve a [__]. Lo que se corrige se marca sobre la imagen».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El equilibrio entre el material visual y el espacio hábil hubo que pedirlo dos veces (<code>S04@45:31</code>, <code>S04@56:51</code>, S04/recap). Un pantallazo con los vacíos marcados resuelve la composición en una sola pasada (S04/recap).</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>En la segunda vuelta Lina reiteró el pedido: «estás dando un manejo de espacio donde estás dentro del panel donde dejas espacios muy grandes» (<code>S04@56:51</code>) y pidió revisar que el material visual quedara equilibrado con el espacio hábil (<code>S04@56:59</code>, S04/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "20",
+    "slug": "el-formato-de-entrega-se-acuerda-al-inicio",
+    "titulo": "El formato de entrega se acuerda al inicio",
+    "tipo": "plantilla",
+    "fase": "transversal",
+    "situacion": "cerrar",
+    "pregunta": "¿Cómo acordamos el formato de entrega para no resolverlo sobre la marcha?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S04@56:31",
+      "S04/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>El formato de entrega se acuerda antes de componer: tamaño del panel, color o grises en cada vista, quién propone la materialidad y si hay mobiliario. Acordado tarde, cada formato se resuelve sobre la marcha.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«el panel se queda a cero, como lo volvemos a uno, digamos que eso no, eso no tiene mucha relevancia» (<code>S04@56:31</code>)</p><p>«vamos a hacer un render con toda la ambientación, ten en cuenta la fitotectura, figura humana, pero entonces este render vamos a darle prioridad a la materialidad» (<code>S04@57:17</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: copiar el bloque, llenarlo y dictarlo antes de componer la lámina. Bloque para copiar:</p><pre><code>FORMATO DE ENTREGA — [nombre del proyecto]\nPanel: [A0 | A1]. Registro: [grises | color]. Render: [grises | color].\nMaterialidad: [la propone el modelo | definida: __].\nMobiliario: [sí: __ | no]. Escala humana y fitotectura: [sí | no].</code></pre>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>El panel pasó de tamaño por decisión del modelo, el render salió a color dentro de un panel en grises y la materialidad la propuso el modelo (S04/recap). Dicho al inicio, cada formato queda aprobado antes de trazar.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>El tamaño del panel se declaró irrelevante sobre la marcha (<code>S04@56:31</code>) y el render con ambientación, fitotectura, figura humana y prioridad en la materialidad se pidió al final, con el panel ya compuesto (<code>S04@57:17</code>, S04/recap).</p>"
       }
     ]
   }

@@ -31,6 +31,30 @@ const celdas = [
     <span class="rotulo">Dossier · Arquitectura declarativa</span>
     <span class="rotulo">4 partes</span>
   </div>
+  {(() => {
+    const vigente = celdas.find((c) => c.num === actual)!;
+    const otras = celdas.filter((c) => c.num !== actual);
+    return (
+      <details class="compacto">
+        <summary>
+          <span class="num">{vigente.num}</span>
+          <span class="nombre">{vigente.nombre}</span>
+          <span class="mas" aria-hidden="true"></span>
+        </summary>
+        <ol>
+          {otras.map((c) => (
+            <li>
+              <a href={c.href}>
+                <span class="num">{c.num}</span>
+                <span class="nombre">{c.nombre}</span>
+                <span class="proposito">{c.proposito}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    );
+  })()}
   <ol class="celdas">
     {celdas.map((c) => (
       <li class={c.num === actual ? 'celda-actual' : undefined}>
@@ -71,19 +95,39 @@ const celdas = [
   }
   .cabecera > * { min-width: 0; overflow-wrap: anywhere; }
   .cabecera .lab { color: var(--tinta); }
+  /* Bajo 720 px: una línea con la parte vigente y un pliegue con las otras tres. */
+  .compacto { border-bottom: var(--plumilla-025) solid var(--tinta-3); }
+  .compacto summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: var(--espacio-1) var(--espacio-2);
+  }
+  .compacto summary::-webkit-details-marker { display: none; }
+  .compacto summary:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+  .compacto summary .nombre { font-family: var(--serif); font-size: var(--tipo-3); }
+  .compacto summary .mas { margin-left: auto; font-family: var(--mono); font-size: var(--tipo-1); color: var(--acento); }
+  .compacto summary .mas::before { content: "[+]"; }
+  .compacto[open] summary .mas::before { content: "[–]"; }
+  .compacto ol { list-style: none; margin: 0; padding: 0 var(--espacio-2) var(--espacio-2); display: grid; gap: 0.5rem; }
+  .compacto ol a { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; }
+  @media (min-width: 720px) {
+    .compacto { display: none; }
+  }
   .celdas {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
+    display: none;
   }
-  @media (min-width: 768px) {
-    .celdas { grid-template-columns: repeat(4, 1fr); }
+  @media (min-width: 720px) {
+    .celdas { display: grid; grid-template-columns: repeat(4, 1fr); }
   }
   .celdas li { min-width: 0; border-bottom: var(--plumilla-025) solid var(--tinta-3); }
   .celdas li:last-child { border-bottom: 0; }
-  @media (min-width: 768px) {
+  @media (min-width: 720px) {
     .celdas li { border-bottom: 0; border-right: var(--plumilla-025) solid var(--tinta-3); }
     .celdas li:last-child { border-right: 0; }
   }

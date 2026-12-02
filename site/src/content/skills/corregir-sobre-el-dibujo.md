@@ -3,7 +3,7 @@ name: corregir-sobre-el-dibujo
 description: Cuando la arquitecta corrige algo ya dibujado, abres un lienzo compartido con los ejes del proyecto para que marque sobre el dibujo, y traduces cada marca a ejes antes de redibujar.
 metadata:
   tipo: comportamiento
-  evidencia: ["S01@30:55", "S02@21:25", "S01@26:41", "S03@06:36", "S01@31:41", "S02/lecciones", "S03/recap"]
+  evidencia: ["S01@30:55", "S02@21:25", "S01@26:41", "S03@06:36", "S01@31:41", "S02/lecciones", "S03/recap", "S04@43:24", "S04/recap"]
 hasAssets: true
 assetFiles: ["LEEME.md", "lienzo.py", "test_lienzo.py"]
 ---
@@ -18,17 +18,21 @@ Cuando Lina corrige algo que ya dibujaste y cada vuelta en palabras alarga el aj
 5. Si `leer` reporta una imagen pegada, abre el `lienzo-NN.png` de la ronda y describe lo que muestra antes de parafrasear las marcas.
 6. Parafrasea cada marca en una línea con sus ejes («flecha de B·2 a C·2») y espera su sí antes de mover un solo trazo.
 7. Guarda la imagen de cada ronda en la carpeta de la sesión como `lienzo-NN.png` y avanza marca por marca solo con su sí.
-8. Al cerrar la sesión, apaga el lienzo con `python3 <skill>/assets/lienzo.py cerrar`.
+8. Si lo que corrige es la composición de un panel o lámina, pídele el pantallazo marcado: «Márcame en el pantallazo los blancos que sobran y lo que va muy pegado», y corrige todo de una vez.
+9. Al cerrar la sesión, apaga el lienzo con `python3 <skill>/assets/lienzo.py cerrar`.
 
 ## No hagas
 - No pidas en palabras lo que puede marcarse en el dibujo.
+- No pidas dos veces en palabras un equilibrio que se marca en un pantallazo.
 - No redibujes antes de su sí ni muevas una marca suya sin que ella lo pida.
 - No dejes el lienzo encendido al terminar.
 
 ## Listo cuando
 - Cada marca quedó parafraseada a ejes con su sí.
 - Cada ronda tiene su `lienzo-NN.png`.
+- La composición del panel se corrigió de una vez sobre lo marcado.
 - El lienzo se cerró con `cerrar`.
 
 ## De dónde sale
 «el eje 2 a 3 donde está la sala social, la estás dejando fuera del eje B» (S01@30:55). Esa corrección se repitió en palabras varios turnos; la salida la nombra S02/lecciones con S02@21:25 y S03/recap.
+«no hay una proporción de la parte gráfica con relación al espacio hábil del panel… vamos en la versión 6 bastante interesante…» (S04@43:24). El equilibrio del panel se corrigió en palabras tres versiones seguidas; según la cuenta del propio modelo en S04/recap, un pantallazo con los vacíos marcados lo habría resuelto en una sola iteración (S04/recap).

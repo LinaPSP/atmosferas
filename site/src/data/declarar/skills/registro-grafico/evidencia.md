@@ -15,3 +15,9 @@ Arcos y acotado. Lina declaró: «Acá vemos los arcos, vemos las dimensiones y 
 Corrección de estilo. Lina declaró: «peticiones fueron atendidas, pese a que la representación, el estilo de representación… tiene varias correcciones en cuanto a forma, en cuanto a estética, en cuanto a color» (S03@05:13). Fijar el registro en el arranque evita corregir estilo a mitad del ejercicio (S03/recap).
 
 Planos en grises. Lina declaró: «nosotros más lejamos planos en escala de grises y el objetivo es que esta representación responda de manera adecuada» (S03@08:04). La escala de grises es el registro esperado para despiece, acotado y vistas (S03@09:11, S03/recap).
+
+Composición del panel. Lina declaró: «no hay una proporción de la parte gráfica con relación al espacio hábil del panel» (S04@43:24), y después: «el manejo de la espacialidad dentro del panel tiene que ser equilibrado, hay espacios en blanco, otros recursos visuales están muy pegados…» (S04@45:23). El equilibrio se pidió tres veces en palabras (S04@43:24, S04@45:23, S04@54:31); según la cuenta del propio modelo, faltó un criterio de composición desde el primer panel: retícula, porcentaje de ocupación y una revisión de vacíos antes de entregar (S04/recap).
+
+Formato acordado al inicio. Lina declaró: «en las láminas el objetivo es equilibrar el material visual, los entregables con el espacio hábil dentro del panel…» (S04@56:19). El tamaño de lámina y los grises o el color del render se resolvieron sobre la marcha; según la cuenta del propio modelo, el formato de entrega se acuerda desde el inicio (S04/recap).
+
+Materialidad propuesta. Lina declaró: «acá hay una descripción de la materialidad bien y las ocho versiones de esta iteración…» (S04@58:38). La materialidad la propuso el modelo y en el panel quedó rotulada como propuesta; el render salió a color dentro de un panel en grises (S04/recap).

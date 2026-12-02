@@ -1,6 +1,9 @@
 /* Manual como juego de láminas. Solo tokens del sitio; sin dependencias. */
 .manual { max-width: 72rem; margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-5); }
-.manual > *, .momento > *, .respuesta > *, .grupo-situacion > *, .lamina-cuerpo > *, .arranque > * { min-width: 0; }
+@media (min-width: 1200px) {
+  .manual { max-width: 90rem; }
+}
+.manual > *, .momento > *, .respuesta > *, .grupo-situacion > *, .lamina-cuerpo > *, .arranque > *, .situacion > *, .pregunta > *, .pregunta-cuerpo > * { min-width: 0; }
 .manual > header { max-width: var(--medida-linea); display: grid; gap: var(--espacio-2); }
 .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
@@ -53,6 +56,32 @@ html.js .lamina.calco-abierto .declaraciones > .calco-capa { opacity: 1; visibil
 html.js .declaraciones > .calco-btn { grid-area: 2 / 1; }
 @media (prefers-reduced-motion: reduce) { html.js .declaraciones > .calco-capa { transition: none; } }
 .estado-copia { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+
+/* Controles de plegado: desplegar y recoger todo. */
+.controles-manual { display: flex; flex-wrap: wrap; gap: 0.5rem; border-top: var(--plumilla-050) solid var(--tinta); border-bottom: var(--plumilla-025) solid var(--tinta-3); padding: var(--espacio-2) 0; }
+.controles-manual button { font-family: var(--mono); font-size: var(--tipo-1); background: var(--papel); color: var(--tinta); border: var(--plumilla-025) solid var(--tinta); padding: 0.4rem 0.8rem; cursor: pointer; }
+.controles-manual button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Situación y pregunta: láminas que se pliegan en sitio. */
+.situacion { border: var(--plumilla-050) solid var(--tinta); display: grid; scroll-margin-top: 1rem; }
+.situacion-resumen, .pregunta-resumen { cursor: pointer; list-style: none; }
+.situacion-resumen::-webkit-details-marker, .pregunta-resumen::-webkit-details-marker { display: none; }
+.situacion-resumen::before { content: "[+]"; font-family: var(--mono); font-size: var(--tipo-1); color: var(--acento); }
+.situacion[open] > .situacion-resumen::before { content: "[–]"; }
+.pregunta-resumen::before { content: "▸"; font-family: var(--mono); font-size: var(--tipo-1); color: var(--acento); }
+.pregunta[open] > .pregunta-resumen::before { content: "▾"; }
+.situacion-resumen:focus-visible, .pregunta-resumen:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.situacion-resumen { padding: var(--espacio-2); border-bottom: var(--plumilla-025) solid transparent; display: grid; gap: 0.25rem; }
+.situacion[open] > .situacion-resumen { border-bottom-color: var(--tinta-2); }
+.situacion-resumen .num { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+.situacion-titulo { font-weight: 400; font-size: var(--tipo-4); }
+.situacion-cuando { color: var(--tinta-2); max-width: var(--medida-linea); }
+.situacion-cuenta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+.pregunta { border-top: var(--plumilla-025) solid var(--tinta-3); scroll-margin-top: 1rem; }
+.pregunta:first-of-type { border-top: 0; }
+.pregunta-resumen { padding: var(--espacio-2); font-size: var(--tipo-3); display: flex; gap: 0.6rem; align-items: baseline; }
+.pregunta-cuerpo { padding: 0 var(--espacio-2) var(--espacio-2); display: grid; gap: var(--espacio-2); }
+.pregunta-cuerpo .seccion, .pregunta-cuerpo .ver-lamina { max-width: var(--medida-linea); }
 
 /* Momento: tarjeta-lámina de cada situación. */
 .momento { border: var(--plumilla-050) solid var(--tinta); display: grid; scroll-margin-top: 1rem; }

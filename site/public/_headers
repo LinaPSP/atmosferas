@@ -5,5 +5,5 @@
 
 # El host pages.dev queda fuera de los buscadores; cualquier dominio propio
 # sigue indexable porque esta regla solo aplica a ese host.
-https://atmosferas.pages.dev/*
+https://atmosferas-cym.pages.dev/*
   X-Robots-Tag: noindex

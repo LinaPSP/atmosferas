@@ -16,6 +16,7 @@ const requiredFiles = [
   'sesiones/s01/index.html',
   'sesiones/s02/index.html',
   'sesiones/s03/index.html',
+  'sesiones/s04/index.html',
   'skills/index.html',
   'skills/sesion-declarada/index.html',
   'skills/registro-grafico/index.html',
@@ -36,6 +37,7 @@ const sesiones = readHtml('sesiones/index.html');
 const s01 = readHtml('sesiones/s01/index.html');
 const s02 = readHtml('sesiones/s02/index.html');
 const s03 = readHtml('sesiones/s03/index.html');
+const s04 = readHtml('sesiones/s04/index.html');
 const cuatro = readHtml('skills/index.html');
 const skill = readHtml('skills/sesion-declarada/index.html');
 const english = readHtml('en/lab/declarative-architecture/index.html');
@@ -47,7 +49,7 @@ const arranque = readHtml('manual/arranque/index.html');
 const practicar = readHtml('manual/practicar/index.html');
 for (const [page, name] of [
   [uno, '01'], [manual, '02'], [laminas, '02/laminas'], [arranque, '02/arranque'], [practicar, '02/practicar'],
-  [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'],
+  [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'],
   [cuatro, '04'], [skill, 'sesion-declarada'],
   [readHtml('skills/registro-grafico/index.html'), 'registro-grafico'],
   [readHtml('skills/corregir-sobre-el-dibujo/index.html'), 'corregir-sobre-el-dibujo'],
@@ -129,7 +131,8 @@ const assertions = [
   [sesiones, '/sesiones/s01/', 'sessions S01 link'],
   [sesiones, '/sesiones/s02/', 'sessions S02 link'],
   [sesiones, '/sesiones/s03/', 'sessions S03 link'],
-  [sesiones, 'S01 a S03 registradas; S04 y S05 pendientes.', 'sessions pending line'],
+  [sesiones, '/sesiones/s04/', 'sessions S04 link'],
+  [sesiones, 'S01 a S04 registradas; S05 pendiente.', 'sessions pending line'],
   [s01, 'Gemini', 'S01 model'],
   [s01, 'chat web', 'S01 surface'],
   [s01, '2026-11-30', 'S01 date'],
@@ -160,6 +163,17 @@ const assertions = [
   [s03, 'Fig. S03-1', 'S03 sheet caption'],
   [s03, 'Abrir a tamaño completo', 'S03 full-size sheet link'],
   [s03, 'render conceptual', 'S03 alt text names the render'],
+  [s04, 'Claude Opus 5.5', 'S04 model'],
+  [s04, 'prompt B', 'S04 strategy'],
+  [s04, 'sin fecha publicada', 'S04 undated note'],
+  [s04, 'diseño progresivo y trazable', 'S04 opening prompt'],
+  [s04, 'Recapitula esta conversación para verificarla', 'S04 recap prompt'],
+  [s04, 'Según el recap del modelo', 'S04 neutral account'],
+  [s04, 'Sin registro en vivo publicado', 'S04 no live record note'],
+  [s04, 'loading="lazy"', 'S04 lazy image'],
+  [s04, 'Fig. S04-1', 'S04 sheet caption'],
+  [s04, 'Abrir a tamaño completo', 'S04 full-size sheet link'],
+  [s04, 'materialidad propuesta', 'S04 alt text names the proposed materiality'],
 ];
 for (const [html, expected, label] of assertions) {
   if (!html.includes(expected)) throw new Error(`declarative: missing ${label} (${expected})`);
@@ -202,7 +216,7 @@ const forbidden = [
   'lecciones-organicidad', 'pantalla-con-voz', 'audio-final', 'chat.md',
   'manifiesto', '-recap.txt', '.webm', '.mp3', '.wav',
 ];
-for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03']]) {
+for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04']]) {
   for (const token of forbidden) {
     if (html.includes(token)) throw new Error(`declarative: ${name} references forbidden material (${token})`);
   }
@@ -213,7 +227,8 @@ for (const stem of ['s02-p', 's03-p']) {
 const sesionesDir = join(siteDir, 'src/assets/sesiones');
 const s02Files = readdirSync(join(sesionesDir, 's02'));
 const s03Files = readdirSync(join(sesionesDir, 's03'));
-for (const [files, tag] of [[s02Files, 's02'], [s03Files, 's03']]) {
+const s04Files = readdirSync(join(sesionesDir, 's04'));
+for (const [files, tag] of [[s02Files, 's02'], [s03Files, 's03'], [s04Files, 's04']]) {
   if (files.length !== 1 || !files[0].endsWith('.webp')) {
     throw new Error(`declarative: expected one WebP in sesiones/${tag}, found: ${files.join(', ')}`);
   }

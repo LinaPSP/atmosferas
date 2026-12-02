@@ -14,6 +14,12 @@
   margin: 0;
 }
 .pagina.dossier-pagina { max-width: 72rem; }
+@media (min-width: 1200px) {
+  .pagina.dossier-pagina { max-width: 90rem; }
+}
+/* La prosa guarda la medida; tarjetas, figuras y tablas usan el contenedor. */
+.pagina.dossier-pagina > p, .pagina.dossier-pagina > section { max-width: 100%; }
+.pagina.dossier-pagina > section p { max-width: var(--medida-linea); }
 .dossier h1 {
   font-weight: 400;
   font-size: clamp(2rem, 7vw, 3rem);

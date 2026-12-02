@@ -13,3 +13,9 @@ Pendientes en el plano. Lina declaró: «Hay una aclaración, una nota dentro de
 Verificación del arranque. Lina declaró: «entonces fijamos los parámetros y empezamos. Evaluamos la prófasis del modelo» (S03@02:41) y «verificamos que haya sido claro los primeros lineamientos y empezamos» (S03@02:56). Fijar parámetros y verificar que quedaron claros antes del primer trazo es la puerta del dibujo (S03/recap).
 
 Cierre que verifica. Lina declaró: «le solicitamos una recapitulación de esta conversación, acá están todos los momentos» (S03@13:52). Esa recapitulación trae trazabilidad de versiones, parámetros fijos y provisionales, y pendientes abiertos (S03/recap). El cierre verifica qué se pidió, qué se entendió y dónde se derivó, y pregunta qué pudo hacerse mejor de lado y lado (S01@15:25, S02@40:00, S01/recap, S02/lecciones).
+
+Arranque por partes. Lina declaró: «Vamos a trabajar en una área próxima de 6 metros por 6 metros… y vamos a ir construyendo inicialmente la planta arquitectónica» (S04@02:30). Según la cuenta del propio modelo, pidió solo ese punto del paquete y la ficha de reglas, los nombres y el croquis nunca se volvieron a pedir de forma explícita, así que cada medida constructiva quedó provisional hasta el final (S04/recap).
+
+Pendientes caídos en silencio. Lina declaró: «Estamos hablando que los pendientes P4 a P12 están ligados a los parámetros de fachada…» (S04@10:07). Según la cuenta del propio modelo, P4, P5 y P6 desaparecieron de la lista en V05, lo que contradice la regla de que nada se pierde entre versiones (S04/recap).
+
+Término nuevo, sentido fijado. Lina declaró: «cuando me refiero a parchadas si puede ser un alzado que es sinónimo» (S04@12:13). Cada término nuevo («5 m», «fachada», «contexto», «mobiliario, sí», «render») pidió una vuelta extra hasta quedar fijado; según la cuenta del propio modelo, definir el término cuando aparece por primera vez habría ahorrado esas vueltas (S04/recap).
