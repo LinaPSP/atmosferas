@@ -119,7 +119,9 @@ for (const slug of slugs) {
   }
   const texto = readFileSync(origen, 'utf8');
   const lineas = texto.split('\n');
-  const cuerpo = lineas[0].startsWith('# ') ? lineas.slice(1).join('\n').trimStart() : texto;
+  let cuerpo = lineas[0].startsWith('# ') ? lineas.slice(1).join('\n').trimStart() : texto;
+  // El sitio no publica bitácora.yaml ni sus entradas; conserva las citas a S04/recap y S04@mm:ss.
+  cuerpo = cuerpo.replace(/,?\s*entradas? [0-9–\- y,]+ de la bitácora S04/g, '');
   mkdirSync(resolve(evidenciaDestino, slug), { recursive: true });
   writeFileSync(resolve(evidenciaDestino, slug, 'evidencia.md'), cuerpo.endsWith('\n') ? cuerpo : `${cuerpo}\n`, 'utf8');
   conEvidencia += 1;

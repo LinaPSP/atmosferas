@@ -4,14 +4,14 @@ import TituloDossier from '../../../components/TituloDossier.astro';
 import '../../../styles/manual-arquitectura.css';
 import { entradas, listaSituaciones, porSituacion, seccion, textoPlano, verSesion } from '../../../lib/manual';
 
-const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const NOTA = 'Manual en construcción · S01–S04 · se actualiza con S05';
 const tipos = ['principio', 'patron', 'antipatron', 'plantilla'];
 const buscable = (slug: string) => {
   const e = entradas.find((x) => x.slug === slug)!;
   return textoPlano(e.titulo + ' ' + e.secciones.map((s) => textoPlano(s.html)).join(' ')).toLowerCase();
 };
 ---
-<Base title="Láminas · Manual de arquitectura declarativa" description="Las 16 láminas del manual de lenguaje, agrupadas por momento: principios, patrones, antipatrones y plantillas con su evidencia de sesión.">
+<Base title="Láminas · Manual de arquitectura declarativa" description="Las 20 láminas del manual de lenguaje, agrupadas por momento: principios, patrones, antipatrones y plantillas con su evidencia de sesión.">
   <div class="manual dossier">
     <TituloDossier actual="02" herramientaActual="laminas" />
     <header>

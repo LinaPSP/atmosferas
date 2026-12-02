@@ -4,7 +4,7 @@ import TituloDossier from '../../components/TituloDossier.astro';
 import '../../styles/manual-arquitectura.css';
 import { entradas, listaSituaciones, porSituacion, seccion, textoPlano, verSesion } from '../../lib/manual';
 
-const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const NOTA = 'Manual en construcción · S01–S04 · se actualiza con S05';
 const buscable = (slug: string) => {
   const e = entradas.find((x) => x.slug === slug)!;
   return textoPlano(e.pregunta + ' ' + e.secciones.map((s) => textoPlano(s.html)).join(' ')).toLowerCase();

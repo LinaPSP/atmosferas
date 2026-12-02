@@ -10,4 +10,6 @@ Pendientes en el plano. Lina declaró: «Hay una aclaración, una nota dentro de
 
 Ejes B y C. Lina declaró: «muros perimetrales, realiza ese cambio por favor, no, no estás teniendo en cuenta los ejes B y C» (S01@31:41). La corrección nombra los ejes exactos sobre lo dibujado y pide el cambio ahí, no en palabras sueltas (S01/lecciones).
 
+Composición marcada en el pantallazo. Lina declaró: «no hay una proporción de la parte gráfica con relación al espacio hábil del panel…» (S04@43:24) y «hay unos espacios en blanco que se podrían manejar mejor…» (S04@54:31). El equilibrio del panel se corrigió en palabras tres versiones seguidas; según la cuenta del propio modelo, un pantallazo con los vacíos marcados habría resuelto la composición en una sola iteración (S04/recap).
+
 La primera ronda con imagen pegada. El 2026-12-02 el lienzo tradujo seis marcas con cotas como «E+6,31 m» que nadie dice en obra; ahora cada línea dice qué es la marca (círculo, flecha, nota, imagen pegada, recuadro, trazo), dónde está en bahías y ejes («entre B y C, entre 1 y 2», «en B·2», «fuera de la rejilla, a la derecha de E a 6,5 m») y qué toca («sobre «Sala social»», «de la nota a «Cocina»», «sobre la imagen pegada»). Cuando hay imagen pegada, `leer` cierra con «abre lienzo-NN.png para ver la imagen pegada» y el agente la describe antes de parafrasear.

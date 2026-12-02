@@ -12,7 +12,7 @@ const readHtml = (file) => readFileSync(join(dist, file), 'utf8');
 
 const manual = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/manual.json'), 'utf8'));
 const situaciones = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/situaciones.json'), 'utf8'));
-const NOTA = 'Manual en construcción · S01–S03 · se actualiza con S04 y S05';
+const NOTA = 'Manual en construcción · S01–S04 · se actualiza con S05';
 
 const landing = readHtml('manual/index.html');
 const laminas = readHtml('manual/laminas/index.html');
@@ -103,7 +103,7 @@ for (const esperado of ['Revelar la propuesta y el porqué', 'Tu versión', 'Ant
   if (!practicar.includes(esperado)) throw new Error(`practicas: practicar sin ${esperado}`);
 }
 
-// R4: las 16 láminas conservan su diseño, agrupadas por situación.
+// R4: las 20 láminas conservan su diseño, agrupadas por situación.
 const laminasCount = (laminas.match(/<article class="lamina"/g) ?? []).length;
 if (laminasCount !== manual.length) throw new Error(`practicas: láminas con ${laminasCount} artículos, son ${manual.length}`);
 for (const s of situaciones) {
