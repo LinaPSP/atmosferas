@@ -218,8 +218,48 @@ for (const enlace of ['</sitemap-index.xml>; rel="sitemap"', '</llms.txt>', '</.
   if (!headers.includes(enlace)) fail(`_headers sin Link a ${enlace}`);
 }
 
+// 9. Marca: favicon, iconos PNG y lockup del header con nombre accesible.
+const pngSize = (archivo) => {
+  const buf = readFileSync(archivo);
+  if (buf.length < 33 || buf.readUInt32BE(0) !== 0x89504e47) return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+};
+const favicon = join(dist, 'favicon.svg');
+if (!existsSync(favicon) || statSync(favicon).size < 100) {
+  fail('falta dist/favicon.svg');
+}
+for (const [nombre, lado] of [['apple-touch-icon.png', 180], ['icon-512.png', 512]]) {
+  const archivo = join(dist, nombre);
+  if (!existsSync(archivo)) {
+    fail(`falta dist/${nombre}`);
+    continue;
+  }
+  const tamano = pngSize(archivo);
+  if (!tamano || tamano.width !== lado || tamano.height !== lado) {
+    fail(`dist/${nombre} no mide ${lado}x${lado}`);
+  }
+}
+for (const page of pages) {
+  const html = readFileSync(page, 'utf8');
+  const id = rel(page);
+  if (!/<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg"/.test(html)) {
+    fail(`${id}: sin enlace al favicon SVG`);
+  }
+  if (!/<link rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png"/.test(html)) {
+    fail(`${id}: sin enlace al apple touch icon`);
+  }
+  if (!/<link rel="icon" type="image\/png"[^>]*href="\/icon-512\.png"/.test(html)) {
+    fail(`${id}: sin enlace al icono PNG 512`);
+  }
+  if (!/<a class="marca" href="\/" aria-label="Atmósferas, inicio"[^>]*>/.test(html)) {
+    fail(`${id}: header sin marca con nombre accesible`);
+  } else if (!/<a class="marca"[^>]*>[\s\S]*?<svg[^>]*aria-hidden="true"[\s\S]*?<\/a>/.test(html)) {
+    fail(`${id}: marca del header sin SVG decorativo`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`seo: ${pages.length} página(s), sitemap con ${listadas.length} URL, 4 skills, metadatos y headers verificados`);
+console.log(`seo: ${pages.length} página(s), sitemap con ${listadas.length} URL, 4 skills, metadatos, marca y headers verificados`);
