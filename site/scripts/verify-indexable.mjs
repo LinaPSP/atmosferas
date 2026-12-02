@@ -1,6 +1,6 @@
 // The site is public on its own domain (BLUEPRINT §12.7, phase 4): no page
 // may carry noindex, robots.txt must not block the site, and no global
-// X-Robots-Tag rule may hide it. Only the atmosferas.pages.dev host stays out
+// X-Robots-Tag rule may hide it. Only the atmosferas-cym.pages.dev host stays out
 // of search engines, through a host-scoped _headers rule; any custom domain
 // stays indexable. The CI fails if a page goes out hidden by mistake.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -41,7 +41,7 @@ for (const line of headers.split('\n')) {
     blocks.push(current);
   }
 }
-const HOST_RULE = 'https://atmosferas.pages.dev/*';
+const HOST_RULE = 'https://atmosferas-cym.pages.dev/*';
 const noindexBlocks = blocks.filter((block) =>
   block.headers.some((header) => /^x-robots-tag:\s*noindex/i.test(header)),
 );
