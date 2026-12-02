@@ -406,3 +406,86 @@ contradiga.
 | 6 | Despliegue | URL `*.pages.dev` con `noindex` verificado |
 
 Parar en cada checkpoint y mostrar el resultado antes de seguir.
+
+---
+
+## 12. Ampliación Nov 2026 — Marca + negocio digital
+
+> Decisión de Lina (nov 2026): priorizar un negocio digital de diseño y consultoría por encima de portafolio tradicional o empleo convencional. No reemplaza lo anterior, lo amplía. Todo lo de §1-§11 sigue vigente salvo que esta sección lo extienda explícitamente.
+
+### 12.1 Qué es ahora atmosferas
+
+**atmósferas** deja de ser solo portafolio-laboratorio y pasa a ser **marca de diseño y consultoría arquitectónica digital**, para personas y proyectos que necesitan mejor espacio dentro de restricciones reales (norma, presupuesto, proveedores locales, tiempo).
+
+Promesa (se mantiene):
+> **Misma norma. Mismo costo. Mejor espacio.**
+> La mejor versión del espacio que tu presupuesto puede pagar.
+
+Principio del Lab (se mantiene):
+> La restricción también es materia de diseño.
+
+### 12.2 Público ampliado
+
+| Segmento | Qué busca | Qué le ofrece atmosferas |
+|---|---|---|
+| Particulares con reforma o vivienda | Orden, buen gusto, control de costos y proveedores | Consultoría + packs de diseño + voz de arquitecta |
+| Pequeños constructores / desarrolladores | Optimizar tipologías y costos | Consultoría de diseño + cuantías + proveedores |
+| Arquitectos e interioristas | Apoyo en definición o proveedores | Consultoría puntual + red de proveedores |
+| Clientes remotos (Colombia y LatAm) | Diseño a distancia con seguimiento real | Packs digitales + voz de arquitecta local |
+
+El sitio y el contenido deben hablarle a este público sin perder rigor arquitectónico.
+
+### 12.3 Niveles de servicio
+
+**Nivel 1 — Consultoría de diseño y buen gusto:** sesión pagada (1h o pack 3 sesiones) vía Cal.com. Diagnóstico + recomendaciones de criterio. Entregable: notas + criterios prioritarios + siguientes pasos.
+
+**Nivel 2 — Voz de arquitecta + proveedores locales:** busca, filtra y contacta proveedores locales del cliente. Cotizaciones comparadas + directorio curado + justificación. Puede incluir seguimiento con mandato claro y transparencia.
+
+**Nivel 3 — Diseño completo (pack digital):** bitácora/booklet + planos técnicos según alcance + catálogo de colores y materiales + directorio de proveedores locales + voz de arquitecta en ejecución (alcance/duración por paquete). Opcional: brief + renders honestos (35-50mm, 1,60m).
+
+Cada nivel se vende por separado o combinado. Precios y alcances exactos se definen con Lina (no inventar).
+
+### 12.4 Modelo de ingresos
+
+1. Sesiones de consultoría (Cal.com o similar).
+2. Packs de diseño (único o por fases).
+3. Voz de arquitecta + proveedores (tarifa fija/hora + posible comisión transparente solo si Lina lo aprueba y se comunica al cliente).
+4. Contenido de valor que da autoridad y captura leads (Instagram, LinkedIn, newsletter, sitio).
+
+Principio no negociable: transparencia total en comisiones.
+
+### 12.5 Contenido y presencia
+
+Pilares: (1) restricción como materia de diseño (San Bernardo pieza maestra), (2) decisiones explicadas, (3) presupuesto/norma/proveedores, (4) Lab/IA sin humo.
+
+Sistema: Lina da voz/criterio y aprueba. Jheison (o asistente) estructura/edita/publica. Cadencia realista (ej. 2-3 piezas semanales). Una red prioritaria al inicio + sitio como base de conversión. Lab público solo con preguntas/procesos, nunca conclusiones de tesis no escritas.
+
+### 12.6 Sitio web (evolución)
+
+Se mantiene base (Astro, Pages, tokens papel/tinta, acuarela procedural, noindex en preview).
+
+Nuevas páginas: `/` home de marca, `/servicios` 3 niveles + CTA agenda, `/obra/san-bernardo` evidencia, `/lab` preguntas + bitácora, `/sobre` con su voz, página agenda Cal.com. Cada página de servicio termina en Agendar/Solicitar pack.
+
+### 12.7 Orden de ejecución actualizado
+
+| Fase | Qué se hace | Checkpoint |
+|---|---|---|
+| 1 | Entrevista completa + definición precios/alcances 3 niveles | Ella valida servicios y precios |
+| 2 | Sistema visual + home + servicios (preview privado) | Ella aprueba tono/oferta |
+| 3 | Cal.com + pago básico + primeras piezas contenido | Primera sesión/lead prueba |
+| 4 | Publicación pública (quitar noindex, dominio) | Sí final de ella |
+| 5 | Packs completos + directorio proveedores | Tras demanda real |
+
+### 12.8 Preguntas abiertas con ella
+
+- Precios exactos e inclusiones por nivel.
+- Comisión con proveedores: sí/no y reglas de transparencia.
+- Red prioritaria y cadencia sostenible.
+- Mantener nombre/dominio atmósferas o evaluar opción más comercial.
+- Alcance geográfico inicial (Bogotá / Colombia / LatAm remoto).
+
+### 12.9 Criterio éxito 90 días
+
+- Sitio público con servicios claros y agenda funcionando.
+- Un pilar de contenido activo con voz de Lina.
+- Primeras consultorías/packs vendidos.
