@@ -1,0 +1,82 @@
+/* Estilos compartidos del índice y las fichas de sesiones.
+   Tokens de BLUEPRINT §6; mobile first; gutter de 16 px. */
+.pagina {
+  max-width: var(--medida-linea);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  display: grid;
+  gap: var(--espacio-4);
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  color: var(--tinta-2);
+  margin: 0;
+}
+h1 {
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.subtitulo { font-size: var(--tipo-4); color: var(--tinta-2); margin: 0; }
+section { display: grid; gap: var(--espacio-2); align-content: start; }
+h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+p { margin: 0; }
+a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+/* Ficha de metadatos: término en mono, valor en texto. */
+.meta { display: grid; gap: var(--espacio-1); margin: 0; }
+.meta > div { display: grid; grid-template-columns: 11ch 1fr; gap: var(--espacio-1); }
+.meta dt { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+.meta dd { margin: 0; }
+/* Tarjetas del índice. */
+.tarjetas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
+.tarjetas li {
+  border: var(--plumilla-025) solid var(--tinta);
+  padding: var(--espacio-2) var(--espacio-3);
+  display: grid;
+  gap: var(--espacio-1);
+}
+.tarjetas .codigo { font-family: var(--mono); font-size: var(--tipo-2); }
+/* Prompts verbatim: bloque mono copiable con desplazamiento interno. */
+.prompt-bloque { display: grid; gap: var(--espacio-1); }
+.prompt-bloque .etiqueta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+pre.prompt {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  border: var(--plumilla-025) solid var(--tinta-2);
+  background: var(--papel-2);
+  padding: var(--espacio-2);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.copiar {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  background: none;
+  border: var(--plumilla-025) solid var(--tinta);
+  color: var(--tinta);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+.copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+/* Cuenta del modelo: siempre atribuida, sin veredicto. */
+.recap-cuenta { border-left: var(--plumilla-050) solid var(--acento); padding-left: var(--espacio-3); display: grid; gap: var(--espacio-1); }
+.atribucion { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+/* Procedencia de un dato de la ficha, junto al valor (BLUEPRINT §1.3). */
+.nota { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+/* Lámina densa: enlace al archivo para leer el texto pequeño. */
+.ampliar { margin: 0; padding: var(--espacio-1) var(--espacio-2); font-family: var(--mono); font-size: var(--tipo-1); }
+/* Avisos: retenido y grabación perdida. Borde simple, sin color extra. */
+.aviso { border: var(--plumilla-025) dashed var(--tinta); padding: var(--espacio-2) var(--espacio-3); display: grid; gap: var(--espacio-1); }
+.aviso .aviso-titulo { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta); margin: 0; }
+/* Listas de herramientas y de enlaces. */
+.lista { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.enlaces { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }

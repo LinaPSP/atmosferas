@@ -1,15 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base lang="en" title="Atmósferas · English version coming" description="Private preview, in Spanish for now.">
+<Base lang="en" title="Atmósferas · Lina Paola Solórzano Prieto" description="Portfolio-laboratory of Lina Paola Solórzano Prieto, architect. Full content in Spanish for now.">
   <div class="pagina">
-    <h1>English version coming.</h1>
-    <p>This preview is in Spanish for now.</p>
-    <p><a href="/">Volver al inicio</a></p>
+    <h1>Atmósferas</h1>
+    <p>Portfolio-laboratory of Lina Paola Solórzano Prieto, architect.</p>
+    <p>
+      Her degree project in the Especialización en diseño y creación con IA
+      (Colombia) asks how an architect's design practice changes when it starts
+      from declared intentions instead of drawing.
+    </p>
+    <p>Full content in Spanish for now. <a href="/">Volver al inicio</a></p>
   </div>
 </Base>
 
 <style>
-  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); }
-  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-2); }
+  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
 </style>

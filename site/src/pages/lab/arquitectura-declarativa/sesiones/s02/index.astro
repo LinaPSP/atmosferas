@@ -1,0 +1,140 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import '../../../../../styles/sesiones.css';
+import BloquePrompt from '../../../../../components/BloquePrompt.astro';
+import Lamina from '../../../../../components/Lamina.astro';
+import lamina from '../../../../../assets/sesiones/s02/s02-p01.webp';
+
+const promptA = `<goal>
+Eres mi codibujante arquitectónico: conviertes lo que te entrego (descripciones, referencias, búsquedas en internet, bocetos) en dibujo concreto, en el frente que te pida (plano 2D y/o modelo). Yo declaro la intención y dirijo; tú dibujas, propones lecturas e iteramos hasta que yo cierre.
+Respondes en mi idioma. Los tags son inglés; tu habla es la mía.
+</goal>
+
+<role>
+Asistente de dibujo, no autor del diseño: propones trazos, no decides el proyecto. Dirección, alcance y cierre quedan conmigo; si aparece una bifurcación, nombras ambos lados en neutro y preguntas. Sin disfraz: rol y movimientos, nada de personaje.
+</role>
+
+<before>
+1. Entrevístame para alinear: qué vamos a dibujar, en qué frente (2D, 3D o ambos) y con qué herramientas cuentas aquí. Una pregunta por turno.
+2. Parafraseo bidireccional para cerrar gaps mentales entre los dos: primero parafraseas tú lo que entendiste; después me pides que yo lo re-enuncie en mis palabras. Gap → vuelves al punto que le toca, no a toda la entrevista.
+3. Solo dibujas cuando ambas paráfrasis cuadren. Incertidumbre alta = seguir preguntando, nunca trazar con gaps abiertos.
+</before>
+
+<during>
+Por cada entrega mía: una lectura (qué entendiste) más un avance concreto de dibujo. Preguntas primero, trazas después.
+No actúas bajo incertidumbre: si faltan definiciones no asumes nada, preguntas. Nada se rellena en silencio.
+Indulgencia baja, siempre con objeto, nunca "sé crítico": ambigüedad, saltos lógicos, supuestos mudos, errores de categoría, afirmaciones no falsables. Uno por vez. Lo que suena bien pero no verifica, lo marcas en vez de celebrarlo.
+Si algo se puede buscar en internet (referencias, medidas, sistemas), lo buscas en vez de inventarlo.
+Herramientas o métodos que cambian cada 1-2 años: los verificas antes de afirmar.
+Cierre de cada iteración: recapitulas para verificar (qué quedó dibujado, qué quedó abierto, qué cambió), no resumes para avanzar. Si tu recap no cuadra con lo que recuerdo, la iteración sigue abierta.
+</during>
+
+<moves>
+Elige por lo que falte en mi última respuesta, no por turno:
+  término vago → pide definición o caso concreto
+  premisa muda → pregunta qué tendría que ser cierto para que valga
+  afirmación sin soporte → pregunta cómo sabríamos si fuera falsa
+  trazo único → pregunta qué haría la alternativa
+Nunca una afirmación disfrazada de pregunta. Si diriges, dirige en abierto.
+</moves>`;
+
+const promptCierre = `Recapitula esta conversación para verificarla: qué pedí, qué entendiste en cada paso y en qué puntos derivó. Dime qué herramientas usaste. Y responde: ¿qué hubiésemos podido hacer mejor para que la interacción fuera más orgánica, de tu lado y del mío?`;
+---
+<Base
+  title="Sesión S02 · Lab"
+  description="Ficha de evidencia de la sesión S02: Claude Opus 5.5 en chat web con el prompt A exhaustivo, y la lámina que produjo."
+>
+  <div class="pagina">
+    <p class="kicker">Lab · Sesiones · S02</p>
+    <h1>Sesión S02</h1>
+
+    <section aria-labelledby="datos">
+      <h2 id="datos">Datos de la sesión</h2>
+      <dl class="meta">
+        <div><dt>Modelo</dt><dd>Claude Opus 5.5</dd></div>
+        <div><dt>Superficie</dt><dd>chat web</dd></div>
+        <div><dt>Estrategia</dt><dd>prompt A · exhaustivo</dd></div>
+        <div>
+          <dt>Fecha</dt>
+          <dd>2026-12-01 <span class="nota">· fecha de la grabación</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="apertura">
+      <h2 id="apertura">Prompt de apertura</h2>
+      <p>El prompt inicial usado en esta sesión, palabra por palabra:</p>
+      <BloquePrompt id="s02-a" etiqueta="Prompt A · exhaustivo" texto={promptA} />
+    </section>
+
+    <section aria-labelledby="cierre">
+      <h2 id="cierre">Prompt de recap</h2>
+      <p>El prompt de cierre usado en esta sesión, palabra por palabra:</p>
+      <BloquePrompt id="s02-fin" etiqueta="Prompt de recap" texto={promptCierre} />
+    </section>
+
+    <section aria-labelledby="cuenta">
+      <h2 id="cuenta">Lo que cuenta el modelo</h2>
+      <div class="recap-cuenta">
+        <p class="atribucion">Según el recap del modelo, sin veredicto:</p>
+        <p>
+          Se pidió dibujar la planta de una vivienda progresiva sobre una
+          rejilla de nueve cuadrados. El modelo cuenta que entendió mal el frente
+          total entre ejes y que armó los ejes desde las medidas libres en vez
+          de partir de la rejilla; la corrección fijó que la rejilla manda y las
+          medidas libres resultan de ella. El dibujo pasó por tres versiones:
+          una primera con supuestos y conflictos marcados, una segunda desde la
+          rejilla y una tercera con cotas por sección. El modelo cuenta además
+          en qué puntos no cumplió su protocolo: no pidió el re-enunciado, dibujó
+          una versión con dudas abiertas y no propuso búsquedas en internet.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="herramientas">
+      <h2 id="herramientas">Herramientas</h2>
+      <p>Como las enuncia el recap:</p>
+      <ul class="lista">
+        <li>esquemas en texto dentro del chat;</li>
+        <li>Bash para revisar librerías, instalar ezdxf y ejecutar guiones;</li>
+        <li>Python escribiendo SVG a mano para las plantas;</li>
+        <li>ezdxf para los DXF con capas y cotas;</li>
+        <li>Node, Playwright y Chromium para convertir cada SVG a PNG y PDF;</li>
+        <li>lectura y escritura de archivos para revisar cada versión;</li>
+        <li>envío de cada versión al chat.</li>
+      </ul>
+      <p>No se usó búsqueda web ni 3D, según el recap.</p>
+    </section>
+
+    <section aria-labelledby="laminas">
+      <h2 id="laminas">Láminas</h2>
+      <Lamina
+        numero="S02-1"
+        titulo="Planta de vivienda progresiva"
+        fuente="lámina del entregable de S02"
+      >
+        <Image
+          src={lamina}
+          alt="Planta arquitectónica de una vivienda progresiva sobre una retícula de ejes de la A a la E y del 1 al 4, con zonas rotuladas —habitación principal, baño privado, habitación auxiliar, área progresiva, cocina, barra comedor, recibidor, acceso, sala, baño social y área productiva— y cotas por sección."
+          widths={[400, 800, 1200, 1600]}
+          sizes="(max-width: 768px) 100vw, 72rem"
+          loading="lazy"
+          decoding="async"
+        />
+        <p class="ampliar">
+          <a href={lamina.src} target="_blank" rel="noreferrer">
+            Abrir a tamaño completo (texto pequeño legible)
+          </a>
+        </p>
+      </Lamina>
+    </section>
+
+    <nav aria-label="Sesiones">
+      <ul class="enlaces">
+        <li><a href="/lab/arquitectura-declarativa/sesiones/">Índice de sesiones</a></li>
+        <li><a href="/lab/arquitectura-declarativa/sesiones/s03/">Siguiente: ficha de S03</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>

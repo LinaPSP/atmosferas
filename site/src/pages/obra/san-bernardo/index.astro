@@ -4,148 +4,114 @@ import Lamina from '../../../components/Lamina.astro';
 import FiguraEnCapas from '../../../components/FiguraEnCapas.astro';
 import Cifra from '../../../components/Cifra.astro';
 import { Image } from 'astro:assets';
-import { placa } from '../../../lib/placa';
-import img04 from '../../../assets/laminas/04.webp';
-import img07 from '../../../assets/laminas/07.webp';
-import img12 from '../../../assets/laminas/12.webp';
-import img13 from '../../../assets/laminas/13.webp';
-import img14 from '../../../assets/laminas/14.webp';
-import img15 from '../../../assets/laminas/15.webp';
-import img16 from '../../../assets/laminas/16.webp';
-import img17 from '../../../assets/laminas/17.webp';
-import img18 from '../../../assets/laminas/18.webp';
-import img19 from '../../../assets/laminas/19.webp';
-import img29 from '../../../assets/laminas/29.webp';
-import img40 from '../../../assets/laminas/40.webp';
-import img51 from '../../../assets/laminas/51.webp';
-import img52 from '../../../assets/laminas/52.webp';
-import img53 from '../../../assets/laminas/53.webp';
-import img54 from '../../../assets/laminas/54.webp';
-import img55 from '../../../assets/laminas/55.webp';
-import img57 from '../../../assets/laminas/57.webp';
+import { secciones, cifras, paneles } from '../../../data/san-bernardo/galeria';
 
 const ancha = '(max-width: 768px) 100vw, 72rem';
-const media = '(max-width: 768px) 100vw, 36rem';
-const tiraSizes = '(max-width: 768px) 100vw, 24rem';
-const capasFig7 = [51, 52, 53, 54, 55].map((n, i) => ({
-  src: [img51, img52, img53, img54, img55][i],
-  alt: `Planta arquitectónica acotada y programa por áreas de una tipología de vivienda progresiva (lámina ${n}).`,
-  etiqueta: `Lám. ${n}`,
-}));
-const capasFig6 = [
-  { src: img29, alt: 'Esquema de ejes y volúmenes de ocupación de la manzana MZ1.', etiqueta: '1/500' },
-  { src: img40, alt: 'Planta de la manzana MZ1 con espacio público, mobiliario, vegetación y parqueo.', etiqueta: '1/250' },
-  { src: placa('Lámina 50', 'MZ1 · volumetría 3D'), alt: 'Volumetría de la manzana MZ1: lámina pendiente de revisión.', etiqueta: '3D' },
-];
+const SUBTITULO =
+  'Propuesta de mejoramiento integral del hábitat, en territorios de profunda violencia, desplazamiento y zonas en conflicto';
 ---
-<Base title="San Bernardo · Obra · Atmósferas" description="Revitalización San Bernardo: secuencia editorial de las 9 figuras.">
+<Base
+  title="Renovación San Bernardo · Obra · Atmósferas"
+  description="Renovación San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller."
+>
   <div class="pagina">
     <header class="cabeza">
-      <p class="kicker">Obra · Tesis de pregrado, 2022</p>
-      <h1>Revitalización San Bernardo</h1>
-      <p data-borrador>Plan de mejoramiento integral del hábitat en San Bernardo, contado en nueve momentos con las láminas del portafolio de planos.</p>
+      <p class="kicker">Obra · Trabajo de grado · Bogotá, 2022</p>
+      <h1>Renovación San Bernardo</h1>
+      <p class="subtitulo">{SUBTITULO}</p>
     </header>
 
-    <section class="momento">
-      <h2><span class="n">I</span> Lugar</h2>
-      <div class="par">
-        <Lamina numero="1a" titulo="DETERMINANTES ESCALA MACRO (BOGOTÁ)" escala="1/5000" fuente="Lámina 04">
-          <Image src={img04} alt="Mapas de usos del suelo por manzana de 2012 y 2017 y de sectores normativos de Bogotá, con tabla de porcentajes por uso." widths={[375, 768, 1200]} sizes={media} loading="eager" fetchpriority="high" decoding="async" />
-        </Lamina>
-        <Lamina numero="1b" titulo="DETERMINANTES ESCALA MESO (UPZ 95 LAS CRUCES)" fuente="Lámina 07">
-          <Image src={img07} alt="Plano de sectores normativos de la UPZ 95 Las Cruces con convenciones y tabla de sectores." widths={[375, 768, 1200]} sizes={media} loading="lazy" decoding="async" />
-        </Lamina>
+    {
+      secciones.map((seccion, i) => (
+        <section class="momento" id={seccion.id} aria-labelledby={`${seccion.id}-t`}>
+          <h2 id={`${seccion.id}-t`}>
+            <span class="n">{seccion.indice}</span> {seccion.titulo}
+          </h2>
+          {seccion.citas.map((cita) => (
+            <blockquote class="cita">
+              <p>“{cita.texto}”</p>
+              <cite>{cita.fuente}</cite>
+            </blockquote>
+          ))}
+          {seccion.id === 'plan-urbano' && (
+            <div class="cifras">
+              {cifras.map((cifra) => (
+                <figure class="cifra-fig">
+                  <Cifra valor={cifra.valor} unidad={cifra.unidad} etiqueta={cifra.etiqueta} />
+                  <figcaption>Fuente: {cifra.fuente}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          <div class="figuras">
+            {seccion.figuras.map((figura, j) => (
+              <Lamina
+                numero={`${seccion.indice}.${j + 1}`}
+                titulo={figura.titulo}
+                escala={figura.escala}
+                fuente={figura.fuente}
+              >
+                <Image
+                  src={figura.img}
+                  alt={figura.alt}
+                  widths={[375, 768, 1200, 2000]}
+                  sizes={ancha}
+                  loading={i === 0 && j === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 && j === 0 ? 'high' : undefined}
+                  decoding="async"
+                />
+                {figura.parcial && (
+                  <p class="ampliar">
+                    <a href={figura.img.src} target="_blank" rel="noreferrer">
+                      Abrir a tamaño completo (texto pequeño legible)
+                    </a>
+                  </p>
+                )}
+              </Lamina>
+            ))}
+          </div>
+          {seccion.capas && (
+            <figure class="capas">
+              <FiguraEnCapas
+                capas={seccion.capas.map((capa) => ({ src: capa.figura.img, alt: capa.figura.alt, etiqueta: capa.etiqueta }))}
+              />
+              <figcaption class="rotulo-fig">
+                {seccion.capas.map((capa) => `${capa.etiqueta}: ${capa.figura.titulo} · ${capa.figura.fuente}`).join(' — ')}
+                {seccion.capas.filter((capa) => capa.figura.parcial).map((capa) => (
+                  <span>
+                    {' '}
+                    · <a href={capa.figura.img.src} target="_blank" rel="noreferrer">Abrir {capa.etiqueta} a tamaño completo</a>
+                  </span>
+                ))}
+              </figcaption>
+            </figure>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="momento paneles" aria-labelledby="paneles-t">
+      <h2 id="paneles-t"><span class="n">VII</span> Paneles de entrega</h2>
+      <p class="nota-paneles">
+        Los cuatro paneles del tercer corte, como miniaturas: se abren a tamaño completo en una pestaña nueva.
+      </p>
+      <div class="tira-paneles">
+        {paneles.map((panel) => (
+          <figure class="mini">
+            <a href={panel.img.src} target="_blank" rel="noreferrer" aria-label={`${panel.titulo}: abrir a tamaño completo`}>
+              <Image
+                src={panel.img}
+                alt={panel.alt}
+                widths={[375, 768]}
+                sizes="(max-width: 768px) 100vw, 24rem"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>{panel.titulo}</figcaption>
+          </figure>
+        ))}
       </div>
-      <p data-borrador>San Bernardo se lee primero como tiempo: una línea que va de 1900 a 2015, y un contexto que baja de la escala macro al barrio, en la UPZ 95 Las Cruces.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">II</span> Deterioro</h2>
-      <p class="pendiente-nota">Láminas 10 y 11 en revisión: componentes territoriales y jerarquía del deterioro barrial.</p>
-      <p data-borrador>El deterioro se descompone en componentes territoriales y en una jerarquía que ordena el barrio.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">III</span> Norma</h2>
-      <Lamina numero="3" titulo="OCUPACIÓN 40%" escala="1/2000" fuente="Lámina 15">
-        <Image src={img15} alt="Plano de zonificación y ocupación con huellas de edificios." widths={[375, 768, 1200, 2400]} sizes={ancha} loading="lazy" decoding="async" />
-      </Lamina>
-      <div class="tira">
-        <Lamina numero="3a" titulo="MARCO NORMATIVO MEMORIA" fuente="Lámina 12">
-          <Image src={img12} alt="Esquemas del paso de lote a manzanas y volúmenes del marco normativo." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-        <Lamina numero="3b" titulo="MARCO NORMATIVO" fuente="Lámina 13">
-          <Image src={img13} alt="Tabla de cuantía general por manzana y UAU." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-        <Lamina numero="3c" titulo="APLICACIÓN NORMATIVA" escala="1/2000" fuente="Lámina 14">
-          <Image src={img14} alt="Plano general de aplicación normativa con huellas de edificios y manzanas resaltadas." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-      </div>
-      <div class="cifras" data-borrador>
-        <Cifra valor="10,4" unidad="ha" etiqueta="área bruta" />
-        <Cifra valor="7,3" unidad="ha" etiqueta="neta urbanizable" />
-        <Cifra valor="40" unidad="%" etiqueta="ocupación" />
-        <p class="nota-dato">verificar contra lámina</p>
-      </div>
-      <p data-borrador>La norma fija el marco del barrio y su zonificación de usos.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">IV</span> Concepto</h2>
-      <div class="tira">
-        <Lamina numero="4a" titulo="MARCO CONCEPTUAL" escala="1/3000" fuente="Lámina 16">
-          <Image src={img16} alt="Diagrama conceptual con las palabras articulación, imagen, interrelación, habitabilidad y arraigo." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-        <Lamina numero="4b" titulo="APLICACIÓN CONCEPTUAL" escala="1/2500" fuente="Lámina 17">
-          <Image src={img17} alt="Diagrama de estrategias proyectuales con iconos." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-        <Lamina numero="4c" titulo="ESTRATEGIAS Y ACCIONES PROYECTUALES" escala="1/4000" fuente="Lámina 18">
-          <Image src={img18} alt="Plano de subsectores normativos I, II y III con UAU 1, 2 y 3." widths={[375, 768]} sizes={tiraSizes} loading="lazy" decoding="async" />
-        </Lamina>
-      </div>
-      <p data-borrador>El proyecto declara su marco conceptual y las estrategias proyectuales que salen de él.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">V</span> Planta urbana</h2>
-      <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Lámina 19">
-        <Image src={img19} alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34." widths={[375, 768, 1200, 2400]} sizes={ancha} loading="lazy" decoding="async" />
-      </Lamina>
-      <p data-borrador>Una planta general a 1/1500 que ubica 34 bloques, de H1 a H34.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">VI</span> Una manzana, tres fidelidades</h2>
-      <figure class="capas">
-        <FiguraEnCapas capas={capasFig6} />
-        <figcaption class="rotulo-fig"><span class="fig">Fig. 6</span> · Manzana MZ1 · Láminas 29 y 40 · la volumetría (lámina 50) está en revisión</figcaption>
-      </figure>
-      <p data-borrador>La manzana MZ1 se cuenta tres veces: ocupación, zonificación y volumetría.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">VII</span> Vivienda progresiva</h2>
-      {/* LINA: confirmar qué tipología (A1, A2, B1, B2, C) es cada lámina 51–55 */}
-      <figure class="capas">
-        <FiguraEnCapas capas={capasFig7} />
-        <figcaption class="rotulo-fig"><span class="fig">Fig. 7</span> · Diseño volumétrico de vivienda progresiva · 1/50 y 1/75 · Láminas 51 a 55</figcaption>
-      </figure>
-      <p data-borrador>Cinco tipologías de vivienda progresiva: A1, A2, B1, B2 y C.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">VIII</span> Costo</h2>
-      <Lamina numero="8" titulo="AJUSTE CUANTÍA TOTAL (OCUPACIÓN – DENSIDAD)" fuente="Lámina 57">
-        <Image src={img57} alt="Tabla de ajuste de cuantía total por ocupación y densidad." widths={[375, 768, 1200]} sizes={ancha} loading="lazy" decoding="async" />
-      </Lamina>
-      <p class="pendiente-nota">El presupuesto (láminas 58 y 59) no está en el portafolio de planos.</p>
-      <p data-borrador>El ajuste de cuantía y presupuesto traduce el proyecto a costo.</p>
-    </section>
-
-    <section class="momento">
-      <h2><span class="n">IX</span> Espacio</h2>
-      <p class="pendiente-nota">Lámina 61 en revisión: diecisiete vistas a nivel de calle.</p>
-      <p data-borrador>Las vistas a nivel de calle muestran el espacio que resulta del plan.</p>
     </section>
   </div>
 </Base>
@@ -160,56 +126,24 @@ const capasFig6 = [
   .cabeza { display: grid; gap: var(--espacio-2); padding-bottom: var(--espacio-4); }
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
   h1 { margin: 0; font-weight: 400; font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
-  .momento {
-    display: grid;
-    gap: var(--espacio-3);
-    padding: var(--espacio-5) 0;
-    border-top: var(--plumilla-025) solid var(--tinta);
-    /* A ruled section is a sheet: solid paper, the grid stays in the margins. */
-    background: var(--papel);
-  }
-  @media (min-width: 768px) {
-    .momento { padding-inline: var(--espacio-4); }
-  }
-  h2 {
-    margin: 0;
-    font-weight: 400;
-    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    display: flex;
-    gap: 0.6em;
-    align-items: baseline;
-  }
-  .n {
-    font-family: var(--mono);
-    font-size: var(--tipo-1);
-    letter-spacing: 0.08em;
-    color: var(--tinta-3);
-    min-width: 2.5em;
-  }
-  .par, .tira { display: grid; gap: var(--espacio-3); align-items: start; }
-  @media (min-width: 768px) {
-    .par { grid-template-columns: repeat(2, 1fr); }
-    .tira { grid-template-columns: repeat(3, 1fr); }
-  }
+  .subtitulo { margin: 0; max-width: var(--medida-linea); font-size: var(--tipo-3); line-height: 1.45; color: var(--tinta-2); }
+  .momento { display: grid; gap: var(--espacio-3); padding: var(--espacio-5) 0; border-top: var(--plumilla-025) solid var(--tinta); background: var(--papel); }
+  h2 { margin: 0; font-weight: 400; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.1; display: flex; gap: 0.6em; align-items: baseline; }
+  .n { font-family: var(--mono); font-size: var(--tipo-1); letter-spacing: 0.08em; color: var(--tinta-3); min-width: 2.5em; }
+  .cita { margin: 0; max-width: var(--medida-linea); border-left: var(--plumilla-050) solid var(--acento); padding-left: var(--espacio-3); display: grid; gap: var(--espacio-1); }
+  .cita p { margin: 0; font-size: var(--tipo-2); line-height: 1.6; }
+  .cita cite { font-family: var(--mono); font-style: normal; font-size: var(--tipo-1); color: var(--tinta-3); }
+  .figuras { display: grid; gap: var(--espacio-4); align-items: start; }
+  .ampliar { margin: var(--espacio-1) 0 0; font-family: var(--mono); font-size: var(--tipo-1); }
   .capas { margin: 0; }
-  .rotulo-fig {
-    margin-top: var(--espacio-1);
-    font-family: var(--mono);
-    font-size: var(--tipo-1);
-    line-height: 1.5;
-    color: var(--tinta-2);
-  }
-  .rotulo-fig .fig { color: var(--tinta); }
-  .pendiente-nota {
-    margin: 0;
-    max-width: var(--medida-linea);
-    padding: var(--espacio-2) var(--espacio-3);
-    border: var(--plumilla-025) dotted var(--tinta-2);
-    background: var(--papel);
-    font-family: var(--mono);
-    font-size: var(--tipo-1);
-    color: var(--tinta-2);
-  }
+  .rotulo-fig { margin-top: var(--espacio-1); font-family: var(--mono); font-size: var(--tipo-1); line-height: 1.5; color: var(--tinta-2); }
+  .cifras { display: grid; gap: var(--espacio-3); grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  .cifra-fig { margin: 0; display: grid; gap: var(--espacio-1); }
+  .cifra-fig figcaption { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-3); }
+  .nota-paneles { margin: 0; max-width: var(--medida-linea); color: var(--tinta-2); }
+  .tira-paneles { display: grid; gap: var(--espacio-3); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .mini { margin: 0; display: grid; gap: var(--espacio-1); }
+  .mini a { display: block; border: var(--plumilla-025) solid var(--tinta-2); }
+  .mini img { width: 100%; height: auto; display: block; }
+  .mini figcaption { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
 </style>
