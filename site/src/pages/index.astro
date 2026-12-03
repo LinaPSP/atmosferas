@@ -1,8 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Lamina from '../components/Lamina.astro';
-import { Image } from 'astro:assets';
-import heroPlanta from '../assets/laminas/19-acuarela.webp';
+import HeroCarrusel from '../components/HeroCarrusel.astro';
 import { contacto } from '../data/contacto';
 import { NOMBRE, PROFESION, PROFESION_MIN } from '../data/identidad';
 const persona = {
@@ -26,19 +24,7 @@ const sitio = {
   description={`Portafolio-laboratorio de ${NOMBRE}, ${PROFESION_MIN}.`}
   jsonLd={[persona, sitio]}
 >
-  <section class="hero">
-    <Lamina numero="5" titulo="PLANTA URBANA GENERAL" escala="1/1500" fuente="Fuente: portafolio de planos, lámina 19" herramienta="Acuarela procedural">
-      <Image
-        src={heroPlanta}
-        alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34, con manchas de acuarela procedural en ladrillo sobre los bloques nuevos, verde en el eje y gris azul en el cerro."
-        widths={[375, 768, 1200, 2400]}
-        sizes="(max-width: 768px) 100vw, 76rem"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </Lamina>
-  </section>
+  <HeroCarrusel />
   <section class="firma">
     <h1>Misma norma. Mismo costo. Mejor espacio.</h1>
     <p class="bajada">La mejor versión del espacio que tu presupuesto puede pagar.</p>
@@ -64,17 +50,6 @@ const sitio = {
 </Base>
 
 <style>
-  .hero {
-    --lamina-max: 100%;
-    margin: 0;
-    padding: var(--espacio-4) 0 0;
-  }
-  .hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
   .firma {
     margin: 0 auto;
     padding: var(--espacio-5) 0 0;
