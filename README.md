@@ -38,6 +38,14 @@ El workflow comprueba que la versión sea nueva, corre el CI sobre `main`, despl
 
 Necesita dos secretos en el environment `production` del repo, `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`, y opcionalmente la variable `PAGES_PROJECT` (por defecto `atmosferas`). Para mover el sitio a otra cuenta de Cloudflare basta con cambiar esos valores.
 
+## Licencia
+
+- Código (fuente, scripts y configuración bajo `site/` y `tools/`): Apache 2.0. Ver [LICENSE](LICENSE).
+- Skills (en `site/public/skills/`, `site/src/content/skills/` y `site/src/data/declarar/skills/`): MIT. Ver [LICENSE de los skills](site/public/skills/LICENSE).
+- Contenido (láminas, dibujos, imágenes, textos y manual de lenguaje): CC BY-NC 4.0. Ver [LICENSE-CONTENIDO](LICENSE-CONTENIDO).
+
+Las citas, las portadas de libros y demás material de terceros conservan los derechos de sus autores y no están cubiertos por estas licencias.
+
 ---
 
 Un trabajo de **Lina Paola Solórzano Prieto**, arquitecta · [atmosferas.xyz](https://atmosferas.xyz) · [más trabajos](https://github.com/LinaPSP)

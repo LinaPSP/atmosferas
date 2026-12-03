@@ -24,9 +24,8 @@ if (contacto.github) {
   codigo.push({ etiqueta: 'GitHub', href: contacto.github });
 }
 
-// El año sale de la fecha de build, así se actualiza solo.
-const anio = new Date().getFullYear();
 ---
+
 <footer class="colofon">
   <Image class="plano" src={piePlano} alt="" aria-hidden="true" widths={[768, 1400, 2000]} sizes="100vw" loading="lazy" decoding="async" />
   <div class="contenido">
@@ -70,8 +69,8 @@ const anio = new Date().getFullYear();
       <a href="/sitemap-index.xml">Sitemap</a>
     </nav>
     <div class="legal">
-      <p class="creditos">© {anio} Lina Paola Solórzano Prieto</p>
-      <p class="creditos">Láminas, imágenes y textos: todos los derechos reservados.</p>
+      <p class="creditos">© 2026 Lina Paola Solórzano Prieto</p>
+      <p class="creditos">Código: <a href="https://github.com/LinaPSP/atmosferas/blob/main/LICENSE">Apache 2.0</a> · Skills: <a href="https://github.com/LinaPSP/atmosferas/blob/main/site/public/skills/LICENSE">MIT</a> · Contenido: <a href="https://github.com/LinaPSP/atmosferas/blob/main/LICENSE-CONTENIDO">CC BY-NC 4.0</a></p>
       <p class="creditos">Sin cookies ni analítica.</p>
       <p class="creditos">Versión {version}</p>
       <p class="creditos">Fondo: planta urbana 1/1500, lámina 19 · Hecho en <a href="https://univerlab.org">UniverLab</a></p>

@@ -18,7 +18,7 @@ if (pages.length === 0) fail('no HTML pages in dist');
 const rel = (p) => p.slice(dist.length + 1).replace(/\\/g, '/');
 
 const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
-const anio = String(new Date().getFullYear());
+const anio = '2026';
 
 const descripcion =
   'Portafolio-laboratorio de arquitectura de Lina Paola Solórzano Prieto, arquitecta en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.';
@@ -67,8 +67,19 @@ for (const page of pages) {
   if (!html.includes(`© ${anio} Lina Paola Solórzano Prieto`)) {
     fail(`${id}: sin copyright © ${anio} Lina Paola Solórzano Prieto`);
   }
-  if (!html.includes('Láminas, imágenes y textos: todos los derechos reservados.')) {
-    fail(`${id}: sin la reserva de derechos`);
+  // Fila legal de licencias: Código Apache 2.0, Skills MIT, Contenido CC BY-NC 4.0.
+  const licencias = [
+    ['Apache 2.0', 'https://github.com/LinaPSP/atmosferas/blob/main/LICENSE'],
+    ['MIT', 'https://github.com/LinaPSP/atmosferas/blob/main/site/public/skills/LICENSE'],
+    ['CC BY-NC 4.0', 'https://github.com/LinaPSP/atmosferas/blob/main/LICENSE-CONTENIDO'],
+  ];
+  for (const [nombre, href] of licencias) {
+    if (!html.includes(`href="${href}"`) || !html.includes(`>${nombre}<`)) {
+      fail(`${id}: el pie no enlaza ${nombre} (${href})`);
+    }
+  }
+  if (html.includes('todos los derechos reservados')) {
+    fail(`${id}: el pie aún usa la reserva antigua «todos los derechos reservados»`);
   }
   if (!html.includes('Sin cookies ni analítica.')) {
     fail(`${id}: sin la nota de cookies`);
