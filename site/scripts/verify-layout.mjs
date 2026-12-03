@@ -130,13 +130,20 @@ if (!sobre.includes('class="apertura"') || !sobre.includes('class="presentacion"
   errors.push('/sobre/: falta la apertura en dos columnas');
 }
 
-// 5. Marca ópticamente centrada en la nav y en el colofón (selectores con
-// alcance de Astro: `.marca.astro-x{...}`, por eso `[^{]*`).
+// 5. Header en una sola línea centrada y marca del colofón (selectores con
+// alcance de Astro: `.nav.astro-x{...}`, por eso `[^{]*`). El SVG de la nav
+// es caja en bloque con eje centrado real, sin translateY de compensación.
 if (!/\.marca[^{]*\{[^}]*align-items\s*:\s*center/.test(css)) {
   errors.push('CSS: la marca de la nav no centra ópticamente (.marca sin align-items: center)');
 }
-if (!/\.marca-simbolo[^{]*\{[^}]*translateY\(/.test(css)) {
-  errors.push('CSS: el símbolo de la nav sin compensación óptica (.marca-simbolo sin translateY)');
+if (!/\.nav[^{]*\{[^}]*align-items\s*:\s*center/.test(css)) {
+  errors.push('CSS: el header no comparte una línea centrada (.nav sin align-items: center)');
+}
+if (!/\.nav[^{]*\{[^}]*flex-wrap\s*:\s*nowrap/.test(css)) {
+  errors.push('CSS: el header puede romperse en dos líneas (.nav sin flex-wrap: nowrap)');
+}
+if (/\.marca-simbolo[^{]*\{[^}]*translateY\(/.test(css)) {
+  errors.push('CSS: el símbolo de la nav desplaza el eje centrado (.marca-simbolo con translateY)');
 }
 if (!/\.marca-logo[^{]*\{[^}]*translateY\(/.test(css)) {
   errors.push('CSS: el logo del pie sin compensación óptica (.marca-logo sin translateY)');

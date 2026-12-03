@@ -113,13 +113,30 @@ jobs:
               if curl -sS "$base/robots.txt" | grep -q '^Disallow: /[[:space:]]*$'; then
                 echo "::error::robots.txt still disallows the whole site"; exit 1
               fi
-              echo "ok: $base/ answers 200 and robots.txt is open"; exit 0
+              echo "ok: $base/ answers 200 and robots.txt is open"; break
             fi
             echo "attempt $attempt: waiting for $base ($code)"
             sleep 15
+            if [ "$attempt" = "10" ]; then
+              echo "::error::$base did not answer 200"
+              exit 1
+            fi
           done
-          echo "::error::$base did not answer 200"
-          exit 1
+          # Negociación markdown: la home y /sobre/ con Accept: text/markdown
+          # responden el gemelo como text/markdown; sin Accept siguen en HTML.
+          for path in / /sobre/; do
+            ctype=$(curl -sS -D - -o /dev/null -H 'Accept: text/markdown' "$base$path" | grep -i '^content-type:' | tr -d '\r' || true)
+            echo "$path con Accept: text/markdown -> $ctype"
+            echo "$ctype" | grep -qi '^content-type: text/markdown' || {
+              echo "::error::$base$path no negocia a text/markdown ($ctype)"; exit 1
+            }
+            html=$(curl -sS -D - -o /dev/null "$base$path" | grep -i '^content-type:' | tr -d '\r' || true)
+            echo "$path sin Accept -> $html"
+            echo "$html" | grep -qi '^content-type: text/html' || {
+              echo "::error::$base$path sin Accept no es text/html ($html)"; exit 1
+            }
+          done
+          echo "ok: markdown negotiation answers text/markdown on / and /sobre/"
 
   tag:
     name: Create Release Tag

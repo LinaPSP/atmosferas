@@ -7,6 +7,7 @@ import { contacto } from '../../data/contacto';
 import { NOMBRE, PROFESION, PROFESION_MIN } from '../../data/identidad';
 import panelObra from '../../assets/obra/san-bernardo/01-panel-1-conceptualizacion-proyectual.webp';
 import cajonLab from '../../assets/lab/titulo-dossier.svg';
+import retratoLina from '../../assets/sobre/retrato-lina.webp';
 
 const persona = {
   '@context': 'https://schema.org',
@@ -27,6 +28,15 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
     <header class="apertura">
       <div class="quien">
         <p class="kicker">Sobre</p>
+        <Image
+          class="retrato"
+          src={retratoLina}
+          alt="Retrato en blanco y negro de Lina Paola Solórzano Prieto"
+          widths={[320, 480, 640]}
+          sizes="(max-width: 1099px) 100vw, 32rem"
+          loading="eager"
+          decoding="async"
+        />
         <h1>Lina Paola Solórzano Prieto</h1>
         <p class="rol">{PROFESION}</p>
         <dl class="ficha">
@@ -45,18 +55,19 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
         </dl>
       </div>
       <div class="presentacion">
-        <p>
-          {NOMBRE} es {PROFESION_MIN}. Su proyecto de grado en la
-          Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
-          un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
-          resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
-          Hoy investiga la arquitectura declarativa asistida por IA, una práctica en
-          la que la arquitecta declara intenciones en lenguaje natural y un agente
-          las traduce en código y geometría, manteniendo el juicio de diseño del
-          lado humano.
-        </p>
+        <p class="lead">Pensar el espacio. Interpretar el mundo. Expandir la creación.</p>
+        <p class="campos">Territorio, pensamiento arquitectónico e inteligencia artificial.</p>
+        <p>Mi formación converge en tres campos de conocimiento que, desde distintas escalas y perspectivas, construyen una mirada integral del espacio: la topografía, la arquitectura y el diseño y creación con inteligencia artificial.</p>
+        <p>La topografía aborda el territorio desde su configuración física, geométrica y espacial. Sobre esta lectura territorial, la arquitectura profundiza en las relaciones entre espacio, tiempo, memoria y experiencia humana. En ella encuentro una profunda capacidad de expresión: la posibilidad de convertir la materia en significado y el espacio en una experiencia que conmueve, representa y permanece.</p>
+        <p>En continuidad con esta mirada, el diseño y creación con inteligencia artificial abre un campo de exploración en torno a los vínculos entre pensamiento, tecnología y creación. Me interesa entender cómo esta tecnología interviene en el razonamiento proyectual, transforma los procesos de ideación y ofrece nuevos caminos para concebir la arquitectura, sin desplazar la sensibilidad, el criterio ni la intención humana que le dan sentido.</p>
+        <p class="cierre">Tres campos, una convergencia: conocer el territorio, profundizar en el significado del espacio y expandir las posibilidades del pensamiento creativo.</p>
       </div>
     </header>
+
+    <blockquote class="cita">
+      <p>«Somos lo que habitamos».</p>
+      <footer>— Adaptado de la edición en español de La arquitectura de la felicidad (De Botton, 2008)</footer>
+    </blockquote>
 
     <SeccionEditorial id="obra-lab" titulo="Obra y lab">
       <ul class="dupla">
@@ -184,7 +195,29 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
   .rol { font-size: var(--tipo-4); color: var(--tinta-2); margin: var(--espacio-1) 0 0; }
   .apertura { display: grid; gap: var(--espacio-4); align-content: start; }
   .quien { display: grid; gap: 0; align-content: start; min-width: 0; }
+  .retrato { width: 100%; height: auto; display: block; border: var(--plumilla-025) solid var(--tinta-2); margin-bottom: var(--espacio-3); order: -1; }
+  .presentacion { display: grid; gap: var(--espacio-2); align-content: start; min-width: 0; }
   .presentacion p { margin: 0; }
+  .presentacion .lead { font-size: var(--tipo-5); line-height: 1.25; }
+  .presentacion .campos {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-top: var(--plumilla-050) solid var(--tinta);
+    padding-top: var(--espacio-2);
+  }
+  .presentacion .cierre { border-bottom: var(--plumilla-025) solid var(--tinta-3); padding-bottom: var(--espacio-2); }
+  .cita {
+    margin: 0;
+    padding-left: var(--espacio-3);
+    border-left: var(--plumilla-050) solid var(--acento);
+    display: grid;
+    gap: var(--espacio-1);
+  }
+  .cita p { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.25; margin: 0; }
+  .cita footer { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
   .ficha {
     margin: var(--espacio-3) 0 0;
     padding: 0;

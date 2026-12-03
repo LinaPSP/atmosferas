@@ -34,17 +34,35 @@ check(html.includes('propuesta'), 'onboarding: la página no marca el estado «p
 check(!/<meta name="robots" content="[^"]*noindex/.test(html), 'onboarding: la página lleva noindex');
 check(!html.includes('Por escribir'), 'onboarding: la página trae un marcador «Por escribir»');
 
-// Entradas: home, lab y catálogo de skills enlazan a /onboarding/.
-for (const [nombre, indice] of [
-  ['home', join(dist, 'index.html')],
-  ['lab', join(dist, 'lab', 'index.html')],
-  ['skills', join(dist, 'skills', 'index.html')],
-]) {
-  const existe = existsSync(indice);
-  check(existe, `onboarding: falta dist para ${nombre}`);
-  if (existe) {
-    check(readFileSync(indice, 'utf8').includes('/onboarding/'), `onboarding: ${nombre} no enlaza a /onboarding/`);
-  }
+// /lab es un 302 al dossier y no compila a HTML.
+for (const archivo of ['lab/index.html', 'lab.html']) {
+  check(!existsSync(join(dist, archivo)), `onboarding: dist/${archivo} existe y opacaría el 302`);
+}
+
+// Entradas a /onboarding/: home y skills desde <main>, dossier desde
+// #practicar y pie común desde «Para agentes» (alcance estrecho para no
+// enmascarar un enlace faltante en el cuerpo).
+const principal = (html) => /<main[\s>][\s\S]*?<\/main>/.exec(html)?.[0] ?? '';
+const home = existsSync(join(dist, 'index.html')) ? readFileSync(join(dist, 'index.html'), 'utf8') : '';
+check(home.includes('<main'), 'onboarding: falta dist para home');
+if (home) {
+  check(principal(home).includes('/onboarding/'), 'onboarding: home no enlaza a /onboarding/ en <main>');
+}
+const dossier = join(dist, 'lab', 'arquitectura-declarativa', 'index.html');
+check(existsSync(dossier), 'onboarding: falta dist para el dossier');
+if (existsSync(dossier)) {
+  const uno = readFileSync(dossier, 'utf8');
+  const practicar = /<section[^>]*aria-labelledby="practicar"[\s\S]*?<\/section>/.exec(uno)?.[0] ?? '';
+  check(practicar.includes('/onboarding/'), 'onboarding: #practicar no enlaza a /onboarding/');
+}
+const catalogo = join(dist, 'skills', 'index.html');
+check(existsSync(catalogo), 'onboarding: falta dist para skills');
+if (existsSync(catalogo)) {
+  check(principal(readFileSync(catalogo, 'utf8')).includes('/onboarding/'), 'onboarding: skills no enlaza a /onboarding/ en <main>');
+}
+if (home) {
+  const agentes = /<nav class="columna" aria-label="Para agentes"[\s\S]*?<\/nav>/.exec(home)?.[0] ?? '';
+  check(agentes.includes('/onboarding/'), 'onboarding: Para agentes no enlaza a /onboarding/');
 }
 
 // Texto plano: existe, es el mismo prompt y cabe para pegarlo (< 4.000).

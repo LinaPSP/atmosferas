@@ -1,0 +1,57 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Atmósferas",
+    "identifier": "did:web:atmosferas.xyz"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:atmosferas.xyz:skills:index",
+      "displayName": "Atmósferas Agent Skills index",
+      "description": "Índice de Agent Skills Discovery: las cuatro skills que preparan a un agente para una sesión de diseño declarado, cada una con URL estable y digest SHA-256.",
+      "type": "application/json",
+      "url": "https://atmosferas.xyz/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "qué skills publica Atmósferas",
+        "cómo instalo los skills de arquitectura declarativa",
+        "qué puede hacer un agente con los skills de Atmósferas"
+      ]
+    },
+    {
+      "identifier": "urn:air:atmosferas.xyz:docs:llms",
+      "displayName": "Atmósferas llms.txt",
+      "description": "Índice en lenguaje llano de todo el sitio: qué es Atmósferas, la obra San Bernardo, el lab de arquitectura declarativa, el manual y las sesiones.",
+      "type": "text/plain",
+      "url": "https://atmosferas.xyz/llms.txt",
+      "representativeQueries": [
+        "qué es Atmósferas",
+        "dónde está el manual de arquitectura declarativa",
+        "qué es la revitalización San Bernardo"
+      ]
+    },
+    {
+      "identifier": "urn:air:atmosferas.xyz:docs:onboarding",
+      "displayName": "Atmósferas prompt de arranque",
+      "description": "El prompt de arranque en texto plano para llevar el método de diseño declarado a cualquier IA, junto al paquete de skills que necesita.",
+      "type": "text/plain",
+      "url": "https://atmosferas.xyz/onboarding.txt",
+      "representativeQueries": [
+        "prompt de arranque para arquitectura declarativa",
+        "cómo empiezo una sesión de diseño declarado con una IA",
+        "qué paquete de skills necesito para declarar mi diseño"
+      ]
+    },
+    {
+      "identifier": "urn:air:atmosferas.xyz:repo:skills",
+      "displayName": "Paquete de skills de arquitectura declarativa",
+      "description": "Repositorio público con las cuatro skills de Atmósferas (sesion-declarada, registro-grafico, corregir-sobre-el-dibujo, reparar-el-malentendido), instalables con el CLI skills.",
+      "type": "text/html",
+      "url": "https://github.com/LinaPSP/arquitectura-declarativa-skills",
+      "representativeQueries": [
+        "repositorio de skills de arquitectura declarativa",
+        "cómo instalo un solo skill de Atmósferas",
+        "licencia de los skills de Atmósferas"
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { sesiones } from '../../../data/declarar/sesiones';
 import { contacto } from '../../../data/contacto';
 import { PROFESION } from '../../../data/identidad';
 
-const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
+const entradas = await getCollection('lab', ({ data }) => data.estado !== 'borrador' && data.titulo.trim().length > 0);
 entradas.sort((a, b) => {
   if (!a.data.fecha && !b.data.fecha) return 0;
   if (!a.data.fecha) return 1;
@@ -43,6 +43,7 @@ const investigacion = {
 
     <header class="cabeza-dossier">
       <p class="kicker">Lab · Dossier · 01 Investigación</p>
+      <p class="principio">La restricción también es materia de diseño.</p>
       <h1>Arquitectura declarativa asistida por IA</h1>
       <p class="subtitulo">de dibujar a declarar</p>
       <p>El trabajo de campo está en curso y aquí no se adelantan resultados.</p>
@@ -147,6 +148,9 @@ const investigacion = {
         <li>Bitácora: una entrada por sesión.</li>
         <li>Manual de lenguaje y paquete de <i lang="en">skills</i>.</li>
       </ol>
+      {entradas.length === 0 && (
+        <p class="nota-dato">La bitácora de campo es privada; la evidencia pública está en <a href="/sesiones/">/sesiones/</a>.</p>
+      )}
     </SeccionEditorial>
 
     <SeccionEditorial id="servicio" titulo="Cómo funciona el servicio">
@@ -209,17 +213,18 @@ const investigacion = {
       <p>Las cuatro reglas se leen en cada entrada de la bitácora: la intención que abrió, la vista que volvió, el registro que costó poco y la decisión que cerró.</p>
     </SeccionEditorial>
 
-    <SeccionEditorial id="bitacora" titulo="Bitácora">
-      <ul class="bitacora">
-        {entradas.map((e) => (
-          <li>
-            <span class="titulo">{e.data.titulo || '(sin título)'}</span>
-            <span class="meta">{e.data.estado} · {e.data.fecha ? e.data.fecha.toISOString().slice(0, 10) : '—'}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="nota-dato">1 entrada · plantilla vacía, sin datos</p>
-    </SeccionEditorial>
+    {entradas.length > 0 && (
+      <SeccionEditorial id="bitacora" titulo="Bitácora">
+        <ul class="bitacora">
+          {entradas.map((e) => (
+            <li>
+              <span class="titulo">{e.data.titulo}</span>
+              <span class="meta">{e.data.estado} · {e.data.fecha ? e.data.fecha.toISOString().slice(0, 10) : '—'}</span>
+            </li>
+          ))}
+        </ul>
+      </SeccionEditorial>
+    )}
 
     <SeccionEditorial id="practicar" titulo="02 Practicar">
       <p>
@@ -228,6 +233,7 @@ const investigacion = {
         <a href="/manual/practicar/">Practicar la reformulación</a> entrena tu frase y las
         <a href="/manual/laminas/">20 láminas</a> quedan detrás como fundamento.
       </p>
+      <p class="banda-ia">¿Empiezas una sesión con tu IA? <a href="/onboarding/">Copia el prompt de arranque</a>.</p>
     </SeccionEditorial>
   </div>
 </Base>
@@ -240,6 +246,8 @@ const investigacion = {
   section { display: grid; gap: var(--espacio-2); align-content: start; min-width: 0; }
   header { display: grid; gap: var(--espacio-2); }
   .cabeza-dossier p { max-width: var(--medida-linea); }
+  .principio { font-family: var(--serif); font-style: italic; font-size: var(--tipo-3); color: var(--tinta-2); }
+  .banda-ia { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
   .fuente { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   .fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }

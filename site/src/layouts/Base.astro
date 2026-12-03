@@ -34,6 +34,10 @@ const defaultOgImage =
 const ogImage = `${SITE}/og/${Astro.props.ogImage ?? defaultOgImage}.jpg`;
 const ogUrl = canonical;
 const jsonLd = Astro.props.jsonLd ?? [];
+// Gemelo markdown de esta página (<ruta>/index.md, spec de negociación de
+// contenido). 404 y _estilo no son páginas del sitio: sin gemelo ni anuncio.
+const sinGemelo = pathname === '/404' || pathname.startsWith('/404/') || pathname.startsWith('/_estilo');
+const mdHref = `${canonical.endsWith('/') ? canonical : `${canonical}/`}index.md`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -43,6 +47,7 @@ const jsonLd = Astro.props.jsonLd ?? [];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!sinGemelo && <link rel="alternate" type="text/markdown" href={mdHref} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={ogUrl} />

@@ -6,7 +6,7 @@
   /* Tinta */
   --tinta: #1d1c1a;
   --tinta-2: #4a4743;
-  --tinta-3: #8a857e;
+  --tinta-3: #6f6a64; /* pies, metadatos · AA 4,5:1 en texto pequeño */
   /* Plumillas (grosores de línea como sistema de bordes) */
   --plumilla-013: 0.5px;
   --plumilla-025: 1px;

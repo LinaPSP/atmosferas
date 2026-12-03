@@ -6,3 +6,5 @@
 /lab/arquitectura-declarativa/sesiones/* /sesiones/:splat 301
 /lab/arquitectura-declarativa/skills /skills/ 301
 /lab/arquitectura-declarativa/skills/* /skills/:splat 301
+/lab /lab/arquitectura-declarativa/ 302
+/lab/ /lab/arquitectura-declarativa/ 302
