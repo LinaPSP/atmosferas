@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import BloquePrompt from '../../components/BloquePrompt.astro';
+import { ONBOARDING_EXPLICACION, ONBOARDING_PROMPT } from '../../data/onboarding';
+---
+<Base
+  title="Prompt de arranque · Lleva el método a tu IA"
+  description="Copia el prompt de arranque y pégalo en cualquier IA: entenderá el método de arquitectura declarativa y te pedirá el paquete de arranque antes de dibujar."
+  canonicalPath="/onboarding/"
+>
+  <div class="pagina dossier">
+    <p class="kicker">Lab · Empieza una sesión</p>
+    <h1>Lleva el método a tu IA</h1>
+    <p class="explicacion">{ONBOARDING_EXPLICACION}</p>
+    <BloquePrompt id="prompt-onboarding" etiqueta="Prompt de arranque · propuesta" texto={ONBOARDING_PROMPT} />
+    <p class="nota">
+      Método en estado de «propuesta»: lo que sigue es la puerta de entrada,
+      no resultados. Lee el <a href="/manual/">manual</a>, el
+      <a href="/skills/">paquete de skills</a> y el
+      <a href="/lab/arquitectura-declarativa/">dossier de la investigación</a>.
+      Texto plano en <a href="/onboarding.txt">/onboarding.txt</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .pagina { margin: 0; padding: var(--espacio-4) 0 var(--espacio-6); display: grid; gap: var(--espacio-3); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: var(--medida-linea); }
+  .explicacion { margin: 0; max-width: var(--medida-linea); font-size: var(--tipo-4); }
+  .nota { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; max-width: var(--medida-linea); }
+</style>

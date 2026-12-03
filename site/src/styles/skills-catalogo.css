@@ -20,7 +20,7 @@
   margin: 0;
 }
 .pagina-skills .lead { margin: 0; color: var(--tinta-2); }
-.pagina-skills .fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+.pagina-skills .fuente-abierta, .skill-lamina .fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 .pagina-skills p { margin: 0; overflow-wrap: break-word; }
 
 /* Cómo instalar: marco de ficha, como la cartela del manual. */
@@ -53,7 +53,7 @@
 /* El rótulo al margen trae su propio estilo en layout.css; no hereda el h2 de ficha. */
 .pagina-skills h2:not(.rotulo-seccion) { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
 .pagina-skills h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
-.pagina-skills .mono { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+.pagina-skills .mono, .skill-lamina .mono { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 
 /* El flujo: espina vertical con un nodo por tarjeta. */
 .flujo { list-style: none; margin: 0; padding: 0 0 0 var(--espacio-3); display: grid; gap: var(--espacio-2); border-left: var(--plumilla-025) solid var(--tinta-3); }

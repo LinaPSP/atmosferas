@@ -25,3 +25,11 @@ Cuando la arquitecta pide una vista, una lámina o un panel, o cuando corrige la
 - Lo provisional está marcado como tuyo y numerado.
 - El panel trae sus dos momentos o la arquitecta aceptó otro orden.
 - El panel equilibra material visual y espacio hábil en el formato acordado.
+
+## Instalación
+
+Paquete: https://github.com/LinaPSP/arquitectura-declarativa-skills
+(comando con el CLI `skills`).
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Solo este skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill registro-grafico`

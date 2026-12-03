@@ -1,6 +1,6 @@
 # Atmósferas
 
-Atmósferas es el portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta.
+Atmósferas es el portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta y topógrafa.
 Su firma: misma norma, mismo costo, mejor espacio. Su principio de trabajo:
 la restricción también es materia de diseño.
 
@@ -11,6 +11,19 @@ la restricción también es materia de diseño.
 - [Lab](https://atmosferas.xyz/lab/): líneas de investigación sobre diseño y creación con IA.
 - [Arquitectura declarativa asistida por IA](https://atmosferas.xyz/lab/arquitectura-declarativa/): diseño de la investigación, de dibujar a declarar; trabajo de campo en curso.
 - [Manual de arquitectura declarativa](https://atmosferas.xyz/manual/): manual de lenguaje para declarar intenciones de diseño a un agente.
+- [Prompt de arranque](https://atmosferas.xyz/onboarding/): el prompt para llevar el método a cualquier IA, con botón de copia.
+- [Prompt de arranque (texto plano)](https://atmosferas.xyz/onboarding.txt): el mismo prompt en texto plano, para pegar o descargar.
 - [Sesiones](https://atmosferas.xyz/sesiones/): fichas de evidencia de las sesiones de diseño declarado.
 - [Skills](https://atmosferas.xyz/skills/): cuatro skills que preparan a un agente para una sesión de diseño declarado.
-- [Sobre](https://atmosferas.xyz/sobre/): Lina Paola Solórzano Prieto, arquitecta, y su proyecto de grado.
+- [Sobre](https://atmosferas.xyz/sobre/): Lina Paola Solórzano Prieto, arquitecta y topógrafa, y su proyecto de grado.
+
+## Skills: instalación
+
+El paquete vive en https://github.com/LinaPSP/arquitectura-declarativa-skills
+(carpeta `skills/<nombre>/`, una por skill). Con el CLI `skills`:
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Un solo skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill <nombre>`
+
+Nombres: `sesion-declarada`, `registro-grafico`, `corregir-sobre-el-dibujo`, `reparar-el-malentendido`.
+Detalle y evidencia de cada uno en https://atmosferas.xyz/skills/.

@@ -87,6 +87,9 @@ if (!existsSync(llms)) {
   for (const ruta of ['https://atmosferas.xyz/', 'https://atmosferas.xyz/obra/san-bernardo/', 'https://atmosferas.xyz/lab/']) {
     if (!texto.includes(ruta)) fail(`llms.txt no enlaza ${ruta}`);
   }
+  for (const esperado of ['arquitectura-declarativa-skills', 'npx skills add LinaPSP/arquitectura-declarativa-skills']) {
+    if (!texto.includes(esperado)) fail(`llms.txt no menciona el paquete de skills (${esperado})`);
+  }
 }
 
 // 5. Agent Skills: índice JSON válido + 4 SKILL.md con frontmatter mínimo.

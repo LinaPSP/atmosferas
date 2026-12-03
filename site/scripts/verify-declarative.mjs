@@ -17,6 +17,7 @@ const requiredFiles = [
   'sesiones/s02/index.html',
   'sesiones/s03/index.html',
   'sesiones/s04/index.html',
+  'sesiones/s05/index.html',
   'skills/index.html',
   'skills/sesion-declarada/index.html',
   'skills/registro-grafico/index.html',
@@ -38,6 +39,7 @@ const s01 = readHtml('sesiones/s01/index.html');
 const s02 = readHtml('sesiones/s02/index.html');
 const s03 = readHtml('sesiones/s03/index.html');
 const s04 = readHtml('sesiones/s04/index.html');
+const s05 = readHtml('sesiones/s05/index.html');
 const cuatro = readHtml('skills/index.html');
 const skill = readHtml('skills/sesion-declarada/index.html');
 const english = readHtml('en/lab/declarative-architecture/index.html');
@@ -49,7 +51,7 @@ const arranque = readHtml('manual/arranque/index.html');
 const practicar = readHtml('manual/practicar/index.html');
 for (const [page, name] of [
   [uno, '01'], [manual, '02'], [laminas, '02/laminas'], [arranque, '02/arranque'], [practicar, '02/practicar'],
-  [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'],
+  [sesiones, '03'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'], [s05, 's05'],
   [cuatro, '04'], [skill, 'sesion-declarada'],
   [readHtml('skills/registro-grafico/index.html'), 'registro-grafico'],
   [readHtml('skills/corregir-sobre-el-dibujo/index.html'), 'corregir-sobre-el-dibujo'],
@@ -93,7 +95,7 @@ const assertions = [
   [uno, 'S06 · grafo canopy · sintética', 'timeline S06 row'],
   [uno, 'Nivel 3 · intención → resultado', 'timeline S06 strategy'],
   [uno, 'S06 · grafo de agentes canopy', 'session list S06'],
-  [uno, '4 de 6 sesiones', 'dossier session count'],
+  [uno, '5 de 6 sesiones', 'dossier session count'],
   [uno, 'Tubo del registro de cada sesión', 'pipeline caption'],
   [uno, 'Cómo funciona el servicio', 'blueprint section'],
   [uno, 'Cómo leer la lámina', 'blueprint reading heading'],
@@ -138,7 +140,11 @@ const assertions = [
   [sesiones, '/sesiones/s02/', 'sessions S02 link'],
   [sesiones, '/sesiones/s03/', 'sessions S03 link'],
   [sesiones, '/sesiones/s04/', 'sessions S04 link'],
-  [sesiones, 'S01 a S04 registradas; S05 y S06 pendientes.', 'sessions pending line'],
+  [sesiones, 'S01, S02, S03, S04 y S05', 'sessions registered range'],
+  [sesiones, 'S06 es la siguiente', 'sessions next line'],
+  [sesiones, 'Nivel 3 · sintética: de una intención a un resultado', 'sessions next synthetic'],
+  [sesiones, 'Las citas de Lina se publican textuales', 'sessions timestamp policy'],
+  [sesiones, 'la marca de tiempo que trae el recap', 'sessions timestamp source'],
   [s01, 'Gemini', 'S01 model'],
   [s01, 'chat web', 'S01 surface'],
   [s01, '2026-11-30', 'S01 date'],
@@ -171,7 +177,25 @@ const assertions = [
   [s03, 'render conceptual', 'S03 alt text names the render'],
   [s04, 'Claude Opus 5.5', 'S04 model'],
   [s04, 'prompt B', 'S04 strategy'],
-  [s04, 'sin fecha publicada', 'S04 undated note'],
+  [s04, '2026-12-02', 'S04 date'],
+  [s05, 'Claude Code', 'S05 model'],
+  [s05, 'Opus 5.5', 'S05 model version'],
+  [s05, 'terminal con visor y lienzo', 'S05 surface'],
+  [s05, 'Nivel 2', 'S05 strategy'],
+  [s05, '2026-12-02', 'S05 date'],
+  [s05, 'Cómo empieza la sesión', 'S05 start section'],
+  [s05, 'no tiene prompt de apertura', 'S05 no opening prompt'],
+  [s05, 'guía de la sesión', 'S05 guide attribution'],
+  [s05, 'Según el recap del agente', 'S05 neutral account'],
+  [s05, 'S05@05:49', 'S05 quote mark 1'],
+  [s05, 'p2@31:29', 'S05 quote mark 2'],
+  [s05, 'Puedo delegarte esa tarea a tu recomendación.', 'S05 verbatim quote'],
+  [s05, 'Fig. S05-1', 'S05 first sheet caption'],
+  [s05, 'Fig. S05-16', 'S05 last sheet caption'],
+  [s05, 'Corte A-A', 'S05 sheet title from cartouche'],
+  [s05, 'loading="lazy"', 'S05 lazy images'],
+  [s05, 'Abrir a tamaño completo', 'S05 full-size link'],
+  [s05, 'href="/sesiones/s04/"', 'S05 previous sheet link'],
   [s04, 'diseño progresivo y trazable', 'S04 opening prompt'],
   [s04, 'Recapitula esta conversación para verificarla', 'S04 recap prompt'],
   [s04, 'Según el recap del modelo', 'S04 neutral account'],
@@ -215,6 +239,12 @@ const labAbsences = [
   [uno, 'Por escribir', 'Lina placeholder'],
   [uno, 'Cinco sesiones de dibujo declarativo', 'old five-session paragraph'],
   [sesiones, 'S05 pendiente.', 'old pending line'],
+  [sesiones, 'S01 a S04', 'old registered range'],
+  [sesiones, 'S05 y S06 pendientes', 'old pending sentence'],
+  [sesiones, 'las marcas de tiempo', 'old no-timestamps policy'],
+  [s04, 'sin fecha publicada', 'old S04 undated note'],
+  [s05, 'id="apertura"', 'old opening prompt section in S05'],
+  [s05, 'El prompt de cierre usado en esta sesión', 'old recap prompt in S05'],
 ];
 for (const [html, unexpected, label] of labAbsences) {
   if (html.includes(unexpected)) throw new Error(`declarative: still present ${label} (${unexpected})`);
@@ -227,7 +257,7 @@ const forbidden = [
   'lecciones-organicidad', 'pantalla-con-voz', 'audio-final', 'chat.md',
   'manifiesto', '-recap.txt', '.webm', '.mp3', '.wav',
 ];
-for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04']]) {
+for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'], [s05, 's05']]) {
   for (const token of forbidden) {
     if (html.includes(token)) throw new Error(`declarative: ${name} references forbidden material (${token})`);
   }
@@ -243,6 +273,11 @@ for (const [files, tag] of [[s02Files, 's02'], [s03Files, 's03'], [s04Files, 's0
   if (files.length !== 1 || !files[0].endsWith('.webp')) {
     throw new Error(`declarative: expected one WebP in sesiones/${tag}, found: ${files.join(', ')}`);
   }
+}
+const s05Files = readdirSync(join(sesionesDir, 's05')).filter((f) => f.endsWith('.webp')).sort();
+const s05Esperados = Array.from({ length: 16 }, (_, i) => `s05-l${String(i + 1).padStart(2, '0')}.webp`);
+if (s05Files.length !== 16 || s05Files.some((f, i) => f !== s05Esperados[i])) {
+  throw new Error(`declarative: expected s05-l01.webp … s05-l16.webp in sesiones/s05, found: ${s05Files.join(', ')}`);
 }
 const walkSrc = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

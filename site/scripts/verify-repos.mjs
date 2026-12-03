@@ -44,7 +44,7 @@ for (const [nombre, html] of pages) {
 // Fuente abierta: manual, catálogo de skills y dossier del lab.
 const fuentes = {
   'manual/index.html': `${REPO}/tree/main/site/src/data/declarar`,
-  'skills/index.html': `${REPO}/tree/main/site/src/content/skills`,
+  'skills/index.html': 'https://github.com/LinaPSP/arquitectura-declarativa-skills',
   'lab/arquitectura-declarativa/index.html': REPO,
 };
 for (const [nombre, esperada] of Object.entries(fuentes)) {

@@ -7,7 +7,7 @@
 //   de un elemento con su propio scroll horizontal.
 // - El cajetín colapsa bajo 720 px; "Las dos capas" se apila bajo 600 px;
 //   el contenedor único mide 76 rem en cada página.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
@@ -56,7 +56,16 @@ if (/<section[^>]*class="controles"/.test(manual)) {
 if (/<a href="#(?!sit-)[^"]*">/.test(manual.replace(/<a href="\/manual\/laminas\/#[^"]*">/g, ''))) {
   errors.push('manual: quedan enlaces que saltan a anclas de pregunta');
 }
-if (!/hashchange/.test(manual) || !/location\.hash/.test(manual)) {
+// Los scripts con imports se empaquetan en dist/_astro/*.js en vez de inline:
+// se leen solo los que trae esta página, no todos los del build.
+const manualJs = [...manual.matchAll(/<script[^>]*src="([^"]*\.js)"/g)]
+  .map((m) => (m[1].startsWith('/') ? join(dist, m[1]) : null))
+  .filter((p) => p && existsSync(p))
+  .map((p) => readFileSync(p, 'utf8'))
+  .join('\n');
+const manualInline = [...manual.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const manualTodo = [manual, manualJs, ...manualInline].join('\n');
+if (!/hashchange/.test(manualTodo) || !/location\.hash/.test(manualTodo)) {
   errors.push('manual: falta la apertura de la pregunta por ancla (hash)');
 }
 

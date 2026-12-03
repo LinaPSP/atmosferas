@@ -1,7 +1,7 @@
 // 02 Practicar: el manual como herramienta de un minuto (R1–R5 del spec).
 // Falla el build si una herramienta pierde su contenido, su copia sin JS,
 // su etiquetado (Lina/propuesta) o si aparece texto fuera del JSON.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CAMPOS, FICHA_ORDEN, MAPA_ORDEN, bloqueTexto, huecos, rellenar } from '../src/lib/arranque.mjs';
@@ -12,7 +12,18 @@ const readHtml = (file) => readFileSync(join(dist, file), 'utf8');
 
 const manual = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/manual.json'), 'utf8'));
 const situaciones = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/situaciones.json'), 'utf8'));
-const NOTA = 'Manual en construcción · S01–S04 · pendientes S05 y S06';
+const NOTA = 'Manual en construcción · S01–S05 · pendiente S06';
+// Los scripts con imports (p. ej. el morph compartido de copia) se empaquetan
+// en dist/_astro/*.js en vez de inline. `scriptsDe` reúne solo los scripts
+// que esa página carga, para no dar por bueno el de otra página.
+const scriptsDe = (html) => {
+  const externos = [...html.matchAll(/<script[^>]*src="([^"]*\.js)"/g)]
+    .map((m) => (m[1].startsWith('/') ? join(dist, m[1]) : null))
+    .filter((p) => p && existsSync(p))
+    .map((p) => readFileSync(p, 'utf8'));
+  const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  return [...externos, ...inline].join('\n');
+};
 
 const landing = readHtml('manual/index.html');
 const laminas = readHtml('manual/laminas/index.html');
@@ -83,13 +94,30 @@ if (!lleno.includes('Casa Patio') || !lleno.includes('A, B, C, D, E')) {
 }
 if (!lleno.includes('[por completar]')) throw new Error('practicas: rellenar no marca los huecos sin valor');
 for (const esperado of ['Copiar mensaje', 'atm-arranque-v1', bloqueFicha.split('\n')[0], bloqueMapa.split('\n')[0]]) {
-  if (!arranque.includes(esperado)) throw new Error(`practicas: arranque sin (${esperado.slice(0, 40)})`);
+  if (!`${arranque}\n${scriptsDe(arranque)}`.includes(esperado)) throw new Error(`practicas: arranque sin (${esperado.slice(0, 40)})`);
 }
 for (const num of ['11', '12', '13']) {
   const slug = manual.find((e) => e.numero === num).slug;
   if (!arranque.includes(`/manual/laminas/#${slug}`)) throw new Error(`practicas: arranque sin enlace a la lámina ${num}`);
 }
 if (/fetch\(|<form action/.test(arranque)) throw new Error('practicas: arranque envía datos (fetch o form action)');
+
+// R2/R4: los controles que el CSS esconde sin JavaScript (`html:not(.js)`)
+// necesitan que la página marque el documento como `.js`; si no, quedan
+// ocultos también con JavaScript y el copiado desaparece. Se miran solo los
+// scripts que esa página carga, no todos los del build.
+const marcaJs = /classList\.add\(\s*["'`]js["'`]\s*\)/;
+for (const [html, name, file] of [
+  [landing, 'landing', 'manual/index.html'],
+  [laminas, 'láminas', 'manual/laminas/index.html'],
+  [arranque, 'arranque', 'manual/arranque/index.html'],
+  [practicar, 'practicar', 'manual/practicar/index.html'],
+]) {
+  const conControles = /class="(copiar-btn|calco-btn|controles-practica)"/.test(html);
+  if (conControles && !marcaJs.test(scriptsDe(html))) {
+    throw new Error(`practicas: ${name} esconde sus controles sin marcar html.js (${file} los deja invisibles con JavaScript)`);
+  }
+}
 
 // R3: el entrenador muestra una tarjeta por cita, con intento, revelado y vecinas.
 const tarjetas = manual.filter((e) => dichoDe(e));

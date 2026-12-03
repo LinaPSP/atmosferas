@@ -1,0 +1,228 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TituloDossier from '../../../components/TituloDossier.astro';
+import SeccionEditorial from '../../../components/SeccionEditorial.astro';
+import { Image } from 'astro:assets';
+import '../../../styles/sesiones.css';
+import Lamina from '../../../components/Lamina.astro';
+import { sesiones } from '../../../data/declarar/sesiones';
+import l01 from '../../../assets/sesiones/s05/s05-l01.webp';
+import l02 from '../../../assets/sesiones/s05/s05-l02.webp';
+import l03 from '../../../assets/sesiones/s05/s05-l03.webp';
+import l04 from '../../../assets/sesiones/s05/s05-l04.webp';
+import l05 from '../../../assets/sesiones/s05/s05-l05.webp';
+import l06 from '../../../assets/sesiones/s05/s05-l06.webp';
+import l07 from '../../../assets/sesiones/s05/s05-l07.webp';
+import l08 from '../../../assets/sesiones/s05/s05-l08.webp';
+import l09 from '../../../assets/sesiones/s05/s05-l09.webp';
+import l10 from '../../../assets/sesiones/s05/s05-l10.webp';
+import l11 from '../../../assets/sesiones/s05/s05-l11.webp';
+import l12 from '../../../assets/sesiones/s05/s05-l12.webp';
+import l13 from '../../../assets/sesiones/s05/s05-l13.webp';
+import l14 from '../../../assets/sesiones/s05/s05-l14.webp';
+import l15 from '../../../assets/sesiones/s05/s05-l15.webp';
+import l16 from '../../../assets/sesiones/s05/s05-l16.webp';
+
+const s05 = sesiones.find((s) => s.id === 's05')!;
+const fuente = 'libro A2 de S05';
+const fecha = '2026-12-02';
+const laminas = [
+  { src: l01, numero: 'S05-1', titulo: 'Portada e índice', escala: 'sin escala', alt: 'Render exterior aéreo de la vivienda de una planta: dos alas de cubierta a dos aguas hacia el patio central, teja de barro, muros ocres y terreno verde; a la derecha, el índice del libro.' },
+  { src: l02, numero: 'S05-2', titulo: 'Generalidades del lugar y selección del sitio', escala: 'sin escala', alt: 'Mapa de pendientes alrededor de Sopó con Copernicus GLO-30, curvas cada 25 m y recuadros de 300 por 300 m; tres laderas candidatas A, B y C, el punto descartado de San José y notas de pendiente media.' },
+  { src: l03, numero: 'S05-3', titulo: 'Localización y topografía', escala: '1:1000', alt: 'Curvas de nivel del lote con cotas, la zona propuesta para emplazar de 60 por 60 m y la pendiente media de 9,11 % hacia el occidente.' },
+  { src: l04, numero: 'S05-4', titulo: 'Implantación en la ladera', escala: '1:100', alt: 'Planta de implantación con la plataforma, el cuerpo de la vivienda, escaleras y talud sobre las curvas de nivel.' },
+  { src: l05, numero: 'S05-5', titulo: 'Proceso de diseño', escala: 'sin escala', alt: 'Tres rondas del lienzo: la zonificación sobre el dibujo, la planta técnica V.1 con columnas de 0,30 por 0,30 y la planta V.2, y tres vistas del volumen.' },
+  { src: l06, numero: 'S05-6', titulo: 'Esquema de modulación y áreas (v3)', escala: '1:50', alt: 'Ejes A a D y 1 a 4, luces de 3,00 y 3,30 m, programa y áreas por espacio, patio central de 8,10 m² y galería.' },
+  { src: l07, numero: 'S05-7', titulo: 'Planta arquitectónica', escala: '1:50', alt: 'Planta amoblada con cocina americana, comedor, patio central, galería, estudio 1, estudio 2, baños y circulación, con cotas y ejes.' },
+  { src: l08, numero: 'S05-8', titulo: 'Planta de cubierta', escala: '1:50', alt: 'Cubierta a dos aguas hacia el eje del patio, teja de barro a 15° (27 %), canal a +2,70, aleros y desagüe.' },
+  { src: l09, numero: 'S05-9', titulo: "Corte A-A'", escala: '1:50', alt: 'Corte transversal oriente-occidente por el patio: terraza, comedor, galería y patio, con cotas de canal, muros y alero.' },
+  { src: l10, numero: 'S05-10', titulo: "Corte B-B'", escala: '1:50', alt: 'Corte longitudinal norte-sur por los estudios y el patio: estudio 1, galería, patio, estudio 2 y cielo raso a +2,78.' },
+  { src: l11, numero: 'S05-11', titulo: 'Fachadas', escala: '1:100', alt: 'Cuatro fachadas —sur con acceso principal, norte, oriente y occidente— con vanos, carpintería, zócalo y cubierta.' },
+  { src: l12, numero: 'S05-12', titulo: 'Exterior: vistas aéreas (material adicional)', escala: 'sin escala', alt: 'Dos vistas aéreas del volumen con cubierta de teja y patio central.' },
+  { src: l13, numero: 'S05-13', titulo: 'Exterior: fachadas (material adicional)', escala: 'sin escala', alt: 'Dos vistas exteriores de las fachadas con acceso, pérgola y terreno.' },
+  { src: l14, numero: 'S05-14', titulo: 'Llegada y patio (material adicional)', escala: 'sin escala', alt: 'Una vista exterior de llegada y una vista interior hacia el patio con la pérgola y el árbol.' },
+  { src: l15, numero: 'S05-15', titulo: 'Interior: zona social (material adicional)', escala: 'sin escala', alt: 'Dos vistas interiores de la zona social, el comedor y la galería hacia el patio.' },
+  { src: l16, numero: 'S05-16', titulo: 'Interior: trabajo y descanso (material adicional)', escala: 'sin escala', alt: 'Dos vistas interiores del estudio y la alcoba con vano al paisaje.' },
+];
+const citas = [
+  { texto: 'tenemos una georreferenciación de una parcelación o lote en una vereda o localización llamada San José correspondiente al municipio de Sopó. El objetivo es que nosotros evaluemos la parte topográfica. Vamos a evaluar la altimetría con curvas de nivel índice y curvas de nivel intermedias', marca: 'S05@05:49' },
+  { texto: 'lo fijemos nosotros a cada dos metros curvas de nivel intermedias', marca: 'S05@11:32' },
+  { texto: 'sería interesante trabajar en un terreno con mayor, con una topografía más definida', marca: 'S05@15:45' },
+  { texto: 'Puedo delegarte esa tarea a tu recomendación.', marca: 'S05@18:38' },
+  { texto: 'una familia nuclear de tres integrantes, el padre, la madre y una hija', marca: 'S05@21:40' },
+  { texto: 'el objetivo es que la vivienda tenga un patio central ese patio central va a ser un patio central que va a ser el principio ordenador de la vivienda', marca: 'S05@23:48' },
+  { texto: 'vamos a rayar este plano como se haría en la práctica arquitectónica', marca: 'S05@26:52' },
+  { texto: 'el objetivo no es que se rija a esta cuadrilla, a esta rejilla, a estos ejes', marca: 'S05@46:38' },
+  { texto: 'vamos a trabajar en un área máxima de 110 metros cuadrados construidos cubiertos', marca: 'S05@47:30' },
+  { texto: 'la inclinación a 30 grados me equivoqué. Revísalo por favor y sugiéreme una inclinación adecuada.', marca: 'p2@27:39' },
+  { texto: 'la inclinación de 15 grados, muy bien', marca: 'p2@31:29' },
+  { texto: 'Trabajemos con una teja, con una cubierta española, una teja de barro.', marca: 'p2@32:05' },
+  { texto: 'trabajemos una paleta de colores dentro de la escala de los ocre', marca: 'p2@32:25' },
+  { texto: 'la puerta principal que sea evidente, que se marque el acceso', marca: 'p2@32:42' },
+  { texto: 'te solicito que trabajemos en un bug de planos', marca: 'p2@50:03' },
+  { texto: 'que plantas, cortes, alzados y fachadas los pongas en lenguaje técnico arquitectónico y anexemos al finalizar los renders como material adicional', marca: 'p2@50:53' },
+];
+---
+<Base
+  title="Sesión S05 · Lab"
+  description="Ficha de evidencia de la sesión S05: Claude Code con Opus 5.5, el paquete de skills, subagentes de investigación y revisión, terreno real, CAD por capas y un libro A2 de 16 láminas."
+>
+  <div class="pagina dossier-pagina dossier">
+    <TituloDossier actual="03" />
+    <p class="kicker">Lab · Dossier · 03 Evidencia · S05</p>
+    <h1>Sesión S05</h1>
+
+    <SeccionEditorial id="datos" titulo="Datos de la sesión">
+      <dl class="meta">
+        <div><dt>Modelo</dt><dd>{s05.modelo}</dd></div>
+        <div><dt>Superficie</dt><dd>{s05.superficie}</dd></div>
+        <div><dt>Estrategia</dt><dd>{s05.estrategia}</dd></div>
+        <div>
+          <dt>Fecha</dt>
+          <dd>{s05.fecha} <span class="nota">· fecha de la grabación</span></dd>
+        </div>
+        <div><dt>Objeto</dt><dd>vivienda de una planta con patio central en una ladera de Sopó, según el libro de planos</dd></div>
+      </dl>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="registro" titulo="Sobre el registro">
+      <div class="aviso" role="note">
+        <p class="aviso-titulo">Sin registro en vivo publicado</p>
+        <p>
+          De esta sesión no se publica el video, el audio ni la transcripción.
+          La evidencia que se publica aquí es el recap del agente, la guía de la
+          sesión y el libro de 16 láminas que produjo.
+        </p>
+      </div>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="inicio" titulo="Cómo empieza la sesión">
+      <p>
+        Esta sesión no tiene prompt de apertura. El agente parte de los skills
+        que salieron de S01 a S04 y de un taller detrás: terreno real, CAD por
+        capas, planos, 3D y render.
+      </p>
+      <ol class="lista">
+        <li>El agente abre el visor y el lienzo, se presenta, ubica el punto de la captura y pide el paquete del proyecto con valores por defecto.</li>
+        <li>Pide qué es, dónde queda, programa, retícula, alturas, sistema, qué planos y en qué papel; parafrasea y pide a Lina que lo diga con sus palabras antes de dibujar.</li>
+        <li>El lugar se busca y se baja como curvas de nivel con el sí de Lina; si hay lote o vías en datos abiertos y cuadran, se agregan.</li>
+        <li>Cada pedido es un turno y cada versión aprobada queda guardada a nombre de Lina; las correcciones se hacen en palabras o en el lienzo.</li>
+        <li>El dibujo es un CAD por capas: se pide una capa a escala y sale prendiendo y apagando capas; del mismo dibujo salen el modelo y el render.</li>
+      </ol>
+      <p class="atribucion">Según la guía de la sesión y el recap del agente.</p>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="cierre" titulo="Cierre">
+      <p>
+        El cierre entrega la carpeta con el DXF, el juego de planos, los renders
+        y el archivo de Blender.
+      </p>
+      <p class="atribucion">Según la guía de la sesión.</p>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="cuenta" titulo="Lo que cuenta el agente">
+      <div class="recap-cuenta">
+        <p class="atribucion">Según el recap del agente, sin veredicto.</p>
+        <p>
+          Lugar: captura de Google Earth con marcador estimado, paquete de
+          arranque completo; terreno Copernicus casi plano (3 m de relieve en
+          300 m), búsqueda de laderas, reubicación delegada y ladera B de
+          60 por 60 m.
+        </p>
+        <p>
+          Programa y dibujo: familia nuclear de tres, patio central como
+          principio ordenador, ficha de programa, tres rondas de lienzo
+          (zonificación, circulaciones fijas, límites, adiciones), ejes para
+          viga y columna, tope de 110 m² cubiertos y 108,90 m² a cara exterior.
+        </p>
+        <p>
+          Cierre y libro: cubierta a dos aguas hacia el eje del patio, teja de
+          barro a 15° (≈ 27 %), ocres, acceso marcado, pérgola; libro A2 de 16
+          láminas (generalidades, topografía, implantación, proceso,
+          modulación, planta, cubierta, dos cortes, fachadas y cinco láminas
+          de renders) con DXF por capas, modelo y escenas de Blender.
+        </p>
+      </div>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="lina" titulo="Lo que dice Lina">
+      <p>
+        Palabras textuales del recap, con la marca del momento en que aparecen;
+        no se publica audio ni video.
+      </p>
+      {citas.map((c) => (
+        <figure class="cita">
+          <blockquote>«{c.texto}»</blockquote>
+          <figcaption class="nota">{c.marca}</figcaption>
+        </figure>
+      ))}
+    </SeccionEditorial>
+
+    <SeccionEditorial id="herramientas" titulo="Herramientas">
+      <p>Como las enuncia el recap:</p>
+      <ul class="lista">
+        <li>terreno Copernicus GLO-30 y mapa de pendientes propio;</li>
+        <li>dibujo técnico con Python y ezdxf (DXF por capas) y planos.py;</li>
+        <li>Blender 5.2 con Cycles, con escenas desde los mismos datos que los planos;</li>
+        <li>lienzo compartido Excalidraw, 3 rondas;</li>
+        <li>visor y SumatraPDF para mostrar;</li>
+        <li>búsqueda web (dos consultas); OpenStreetMap y Overpass sin respuesta;</li>
+        <li>subagentes: uno de investigación y tres de revisión visual, en paralelo, uno sin resultado por permisos del arnés;</li>
+        <li>trazabilidad con git local, versiones V04 a V09, y ficha, pendientes, rondas y delegaciones en sesion/.</li>
+      </ul>
+    </SeccionEditorial>
+
+    <SeccionEditorial id="libro" titulo="Libro de planos (16 láminas)">
+      <p>
+        Las 16 láminas A2 del libro, en el orden del índice. Escala y rótulo
+        salen del cartucho de cada lámina.
+      </p>
+      {laminas.map((l) => (
+        <Lamina
+          numero={l.numero}
+          titulo={l.titulo}
+          escala={l.escala}
+          fuente={fuente}
+          fecha={fecha}
+        >
+          <Image
+            src={l.src}
+            alt={l.alt}
+            widths={[400, 800, 1200, 1600]}
+            sizes="(max-width: 768px) 100vw, 76rem"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="ampliar">
+            <a href={l.src.src} target="_blank" rel="noreferrer">
+              Abrir a tamaño completo
+            </a>
+          </p>
+        </Lamina>
+      ))}
+    </SeccionEditorial>
+
+    <nav aria-label="Sesiones">
+      <ul class="enlaces">
+        <li><a href="/sesiones/">Índice de sesiones</a></li>
+        <li><a href="/sesiones/s04/">Anterior: ficha de S04</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  figure.cita {
+    margin: 0 0 var(--espacio-2);
+    border-left: var(--plumilla-050) solid var(--acento);
+    padding-left: var(--espacio-3);
+    display: grid;
+    gap: var(--espacio-1);
+  }
+  figure.cita blockquote { margin: 0; }
+  figcaption.nota {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+  }
+</style>

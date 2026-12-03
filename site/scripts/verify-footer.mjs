@@ -21,7 +21,7 @@ const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
 const anio = '2026';
 
 const descripcion =
-  'Portafolio-laboratorio de arquitectura de Lina Paola Solórzano Prieto, arquitecta en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.';
+  'Portafolio-laboratorio de arquitectura de Lina Paola Solórzano Prieto, arquitecta y topógrafa en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.';
 
 const secciones = [
   ['Obra', '/obra/san-bernardo/'],

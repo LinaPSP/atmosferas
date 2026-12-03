@@ -1,0 +1,65 @@
+---
+/* Botón de copia compartido: icono copia que morfea a check (morphicons),
+   etiqueta accesible que anuncia la copia y mensaje si el portapapeles
+   se niega. El texto a copiar llega literal (`texto`) o por id (`objetivo`);
+   el estado aria-live lo busca el enganche compartido en el grupo padre. */
+import { iconSvg } from '../lib/icon-svg';
+import { copy } from '../lib/copy-icons';
+
+interface Props {
+  texto?: string;
+  objetivo?: string;
+  etiqueta: string;
+  exito?: string;
+  fallo?: string;
+  id?: string;
+}
+const {
+  texto,
+  objetivo,
+  etiqueta,
+  exito = 'Copiado.',
+  fallo = 'No se pudo copiar; selecciona el texto a mano.',
+  id,
+} = Astro.props;
+---
+<button
+  type="button"
+  id={id}
+  class="boton-copiar"
+  data-copy-text={texto}
+  data-copy-target={objetivo}
+  data-copy-label={etiqueta}
+  data-copy-done={exito}
+  data-copy-fail={fallo}
+  aria-label={etiqueta}
+>
+  <span class="copy-icon" data-icon="copy" aria-hidden="true" set:html={iconSvg(copy)} />
+  <span class="boton-copiar-texto"><slot /></span>
+</button>
+
+<script>
+  import { initBotonesCopiar } from '../lib/copy-morph';
+  initBotonesCopiar();
+</script>
+
+<style>
+  .boton-copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    background: none;
+    border: var(--plumilla-025) solid var(--tinta);
+    color: var(--tinta);
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .boton-copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  /* El hueco del icono guarda su caja de 16 px: el morph no mueve el texto. */
+  .boton-copiar .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
+  .boton-copiar .copy-icon > svg, .boton-copiar .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
+  .boton-copiar .copy-icon[data-icon='check'] { color: var(--acento); }
+</style>

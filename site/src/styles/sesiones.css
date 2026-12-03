@@ -42,34 +42,8 @@
   gap: var(--espacio-1);
 }
 .tarjetas .codigo { font-family: var(--mono); font-size: var(--tipo-2); }
-/* Prompts verbatim: bloque mono copiable con desplazamiento interno. */
-.prompt-bloque { display: grid; gap: var(--espacio-1); }
-.prompt-bloque .etiqueta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
-pre.prompt {
-  margin: 0;
-  max-height: 22rem;
-  overflow: auto;
-  border: var(--plumilla-025) solid var(--tinta-2);
-  background: var(--papel-2);
-  padding: var(--espacio-2);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.copiar {
-  justify-self: start;
-  font-family: var(--mono);
-  font-size: var(--tipo-1);
-  background: none;
-  border: var(--plumilla-025) solid var(--tinta);
-  color: var(--tinta);
-  padding: 0.4rem 0.8rem;
-  cursor: pointer;
-}
-.copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-.estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+/* Los estilos del bloque de prompt copiable viven en
+   BloquePrompt.astro, junto al componente que los usa. */
 /* Cuenta del modelo: siempre atribuida, sin veredicto. */
 .recap-cuenta { border-left: var(--plumilla-050) solid var(--acento); padding-left: var(--espacio-3); display: grid; gap: var(--espacio-1); }
 .atribucion { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }

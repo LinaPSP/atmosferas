@@ -24,3 +24,11 @@ Al arrancar cualquier sesión donde una arquitecta declara un diseño por voz y 
 - `ficha.md` existe con rejilla, reglas y vistas, y la arquitecta re-enunció el arranque con sus palabras.
 - Cada versión cierra un paso; `pendientes.md` y `lienzo-NN.png` recogen lo abierto y ningún pendiente se perdió en silencio.
 - El cierre verificó ficha y pendientes y registró la respuesta a la pregunta final.
+
+## Instalación
+
+Paquete: https://github.com/LinaPSP/arquitectura-declarativa-skills
+(comando con el CLI `skills`).
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Solo este skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill sesion-declarada`

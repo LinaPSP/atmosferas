@@ -1,6 +1,11 @@
 ---
 /* Prompt verbatim en bloque mono copiable. El texto llega ya escapado
-   desde la página; el botón copia el contenido tal como se lee. */
+   desde la página; el botón copia el contenido tal como se lee, con el
+   comportamiento compartido (morphicons: copia→check, etiqueta que anuncia,
+   selección manual si el portapapeles se niega). */
+import { iconSvg } from '../lib/icon-svg';
+import { copy } from '../lib/copy-icons';
+
 interface Props {
   id: string;
   etiqueta: string;
@@ -11,22 +16,59 @@ const { id, etiqueta, texto } = Astro.props;
 <div class="prompt-bloque">
   <p class="etiqueta" id={`${id}-etiqueta`}>{etiqueta}</p>
   <pre class="prompt" id={id} tabindex="0" aria-labelledby={`${id}-etiqueta`}>{texto}</pre>
-  <button type="button" class="copiar" data-copia={id}>Copiar</button>
+  <button
+    type="button"
+    class="copiar"
+    data-copy-target={id}
+    data-copy-label="Copiar"
+    data-copy-done="Copiado."
+    data-copy-fail="No se pudo copiar; selecciona el texto a mano."
+    aria-label="Copiar"
+  ><span class="copy-icon" data-icon="copy" aria-hidden="true" set:html={iconSvg(copy)} />Copiar</button>
   <p class="estado" id={`${id}-estado`} aria-live="polite"></p>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copia]').forEach((boton) => {
-    boton.addEventListener('click', async () => {
-      const id = boton.getAttribute('data-copia') ?? '';
-      const pre = document.getElementById(id);
-      const estado = document.getElementById(`${id}-estado`);
-      try {
-        await navigator.clipboard.writeText(pre?.textContent ?? '');
-        if (estado) estado.textContent = 'Copiado.';
-      } catch {
-        if (estado) estado.textContent = 'No se pudo copiar; selecciona el texto a mano.';
-      }
-    });
-  });
+  import { initBotonesCopiar } from '../lib/copy-morph';
+  initBotonesCopiar();
 </script>
+
+<style>
+  /* Estilos del bloque (antes vivían en sesiones.css): el componente los
+     trae consigo para no cargar esa hoja en páginas que solo copian. */
+  .prompt-bloque { display: grid; gap: var(--espacio-1); }
+  .prompt-bloque .etiqueta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  pre.prompt {
+    margin: 0;
+    max-height: 22rem;
+    overflow: auto;
+    border: var(--plumilla-025) solid var(--tinta-2);
+    background: var(--papel-2);
+    padding: var(--espacio-2);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .copiar {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    background: none;
+    border: var(--plumilla-025) solid var(--tinta);
+    color: var(--tinta);
+    padding: 0.4rem 0.8rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  /* El hueco del icono guarda su caja de 16 px: el morph no mueve el texto. */
+  .copiar .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
+  .copiar .copy-icon > svg, .copiar .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
+  .copiar .copy-icon[data-icon='check'] { color: var(--acento); }
+  .estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+</style>

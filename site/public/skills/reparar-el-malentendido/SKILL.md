@@ -26,3 +26,11 @@ Cuando la arquitecta dice que no la entiendes, repite una corrección que ya dio
 - Ninguna corrección cerrada se deshizo en la versión nueva.
 - Lo propuesto en abierto quedó marcado provisional o fijado con su sí.
 - Cada turno trae una lectura, un dibujo y una pregunta.
+
+## Instalación
+
+Paquete: https://github.com/LinaPSP/arquitectura-declarativa-skills
+(comando con el CLI `skills`).
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Solo este skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill reparar-el-malentendido`

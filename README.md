@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Cloudflare_Pages-1d1c1a?style=flat-square&logo=cloudflarepages&logoColor=ffffff&labelColor=1d1c1a" alt="Cloudflare Pages" />
 </p>
 
-Sitio público de Lina Paola Solórzano Prieto, arquitecta, en [atmosferas.xyz](https://atmosferas.xyz). Reúne su obra (revitalización urbana San Bernardo, Bogotá), el lab de arquitectura declarativa asistida por IA, las sesiones registradas, el manual de lenguaje y un paquete de skills para agentes.
+Sitio público de Lina Paola Solórzano Prieto, arquitecta y topógrafa, en [atmosferas.xyz](https://atmosferas.xyz). Reúne su obra (revitalización urbana San Bernardo, Bogotá), el lab de arquitectura declarativa asistida por IA, las sesiones registradas, el manual de lenguaje y un paquete de skills para agentes.
 
 - `BLUEPRINT.md`: contexto, reglas y fases del proyecto. Léelo antes de tocar nada.
 - `site/`: sitio Astro estático.
@@ -48,4 +48,4 @@ Las citas, las portadas de libros y demás material de terceros conservan los de
 
 ---
 
-Un trabajo de **Lina Paola Solórzano Prieto**, arquitecta · [atmosferas.xyz](https://atmosferas.xyz) · [más trabajos](https://github.com/LinaPSP)
+Un trabajo de **Lina Paola Solórzano Prieto**, arquitecta y topógrafa · [atmosferas.xyz](https://atmosferas.xyz) · [más trabajos](https://github.com/LinaPSP)

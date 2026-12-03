@@ -10,6 +10,7 @@ import TablasServicio from '../../../components/TablasServicio.astro';
 import { getCollection } from 'astro:content';
 import { sesiones } from '../../../data/declarar/sesiones';
 import { contacto } from '../../../data/contacto';
+import { PROFESION } from '../../../data/identidad';
 
 const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
 entradas.sort((a, b) => {
@@ -31,7 +32,7 @@ const investigacion = {
   author: {
     '@type': 'Person',
     name: 'Lina Paola Solórzano Prieto',
-    jobTitle: 'Arquitecta',
+    jobTitle: PROFESION,
     url: 'https://atmosferas.xyz/',
   },
 };

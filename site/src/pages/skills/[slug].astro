@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ComandoCopiable from '../../components/ComandoCopiable.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
 import SeccionEditorial from '../../components/SeccionEditorial.astro';
+import { skillInstallCommand, skillRepoUrl } from '../../data/skills';
 import '../../styles/skills-catalogo.css';
 
 export async function getStaticPaths() {
@@ -35,6 +37,12 @@ const { Content: Evidencia } = entrada ? await render(entrada) : { Content: null
         <li>{ref}</li>
       ))}
     </ul>
+
+    <div class="instalacion">
+      <p class="nombre">Instalación · con el CLI <span class="mono">skills</span></p>
+      <ComandoCopiable comando={skillInstallCommand(skill.id)} />
+      <p class="fuente-abierta">Carpeta del skill en <a href={skillRepoUrl(skill.id)} target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
 
     <div class="skill-cuerpo">
       <Content />

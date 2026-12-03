@@ -1,23 +1,34 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import BotonCopiar from '../../components/BotonCopiar.astro';
 import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import { contacto } from '../../data/contacto';
+import { NOMBRE, PROFESION, PROFESION_MIN } from '../../data/identidad';
 import panelObra from '../../assets/obra/san-bernardo/01-panel-1-conceptualizacion-proyectual.webp';
 import cajonLab from '../../assets/lab/titulo-dossier.svg';
+
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: NOMBRE,
+  jobTitle: PROFESION,
+  url: 'https://atmosferas.xyz/sobre/',
+  sameAs: [...(contacto.github ? [contacto.github] : []), ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
+};
 
 const whatsappHref = contacto.whatsapp
   ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
   : null;
 const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
 ---
-<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta.">
+<Base title="Sobre · Atmósferas" description={`Sobre ${NOMBRE}, ${PROFESION_MIN}.`} jsonLd={[persona]}>
   <div class="pagina-sobre dossier">
     <header class="apertura">
       <div class="quien">
         <p class="kicker">Sobre</p>
         <h1>Lina Paola Solórzano Prieto</h1>
-        <p class="rol">Arquitecta</p>
+        <p class="rol">{PROFESION}</p>
         <dl class="ficha">
           <div>
             <dt>Formación</dt>
@@ -35,7 +46,7 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
       </div>
       <div class="presentacion">
         <p>
-          Lina Paola Solórzano Prieto es arquitecta. Su proyecto de grado en la
+          {NOMBRE} es {PROFESION_MIN}. Su proyecto de grado en la
           Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
           un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
           resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
@@ -155,7 +166,7 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
         {contacto.email && (
           <p class="correo">
             <a id="correo-valor" href={`mailto:${contacto.email}`}>{contacto.email}</a>
-            <button type="button" id="copiar-correo">Copiar</button>
+            <BotonCopiar id="copiar-correo" objetivo="correo-valor" etiqueta="Copiar correo" exito="Copiado" fallo="Correo seleccionado; copia con tu teclado.">Copiar</BotonCopiar>
             <span class="estado-copia" id="estado-correo" aria-live="polite"></span>
           </p>
         )}
@@ -164,23 +175,7 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
   </div>
 </Base>
 
-<script>
-const boton = document.querySelector('#copiar-correo');
-boton?.addEventListener('click', async () => {
-  const estado = document.querySelector('#estado-correo');
-  const correo = (document.querySelector('#correo-valor')?.textContent ?? '').trim();
-  try {
-    await navigator.clipboard.writeText(correo);
-    if (estado) estado.textContent = 'Copiado';
-  } catch {
-    const seleccion = window.getSelection();
-    seleccion?.removeAllRanges();
-    const nodo = document.querySelector('#correo-valor');
-    if (nodo) seleccion?.selectAllChildren(nodo);
-    if (estado) estado.textContent = 'Correo seleccionado; copia con tu teclado.';
-  }
-});
-</script>
+
 
 <style>
   .pagina-sobre { margin: 0; padding: var(--espacio-4) 0 var(--espacio-6); display: grid; gap: var(--espacio-5); }
