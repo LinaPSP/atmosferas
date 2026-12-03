@@ -4,11 +4,12 @@ import Lamina from '../components/Lamina.astro';
 import { Image } from 'astro:assets';
 import heroPlanta from '../assets/laminas/19-acuarela.webp';
 import { contacto } from '../data/contacto';
+import { NOMBRE, PROFESION, PROFESION_MIN } from '../data/identidad';
 const persona = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Lina Paola Solórzano Prieto',
-  jobTitle: 'Arquitecta',
+  name: NOMBRE,
+  jobTitle: PROFESION,
   url: 'https://atmosferas.xyz/',
   sameAs: [...(contacto.github ? [contacto.github] : []), ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
 };
@@ -22,7 +23,7 @@ const sitio = {
 ---
 <Base
   title="Atmósferas · Lina Paola Solórzano Prieto"
-  description="Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta."
+  description={`Portafolio-laboratorio de ${NOMBRE}, ${PROFESION_MIN}.`}
   jsonLd={[persona, sitio]}
 >
   <section class="hero">
@@ -56,7 +57,7 @@ const sitio = {
     <a class="entrada" href="/sobre">
       <span class="num">03 · Sobre</span>
       <span class="titulo">Lina Paola Solórzano Prieto</span>
-      <span class="nota">Arquitecta</span>
+      <span class="nota">{PROFESION}</span>
     </a>
   </nav>
 </Base>

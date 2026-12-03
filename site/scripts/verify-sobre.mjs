@@ -37,6 +37,8 @@ check(html.includes('La arquitectura de la felicidad'), 'falta la entrada de La 
 check(html.includes('En su investigaci'), 'falta el subtitulo "En su investigación"');
 // Apertura compuesta: nombre, rol y las tres celdas.
 check(html.includes('Lina Paola Solórzano Prieto'), 'falta el nombre en la apertura');
+check(/<p class="rol"[^>]*>Arquitecta y topógrafa<\/p>/.test(html), 'el rol no dice «Arquitecta y topógrafa»');
+check(!/<p class="rol"[^>]*>Arquitecta<\/p>/.test(html), 'el rol sigue diciendo solo «Arquitecta»');
 check(html.includes('Formación') && html.includes('Universidad La Gran Colombia'), 'falta la celda de Formación');
 check(html.includes('Especialización en diseño y creación con IA'), 'falta la celda de Hoy');
 check(html.includes('atmosferas.xyz'), 'falta la celda de Portafolio');

@@ -5,6 +5,7 @@ import FiguraEnCapas from '../../../components/FiguraEnCapas.astro';
 import Cifra from '../../../components/Cifra.astro';
 import { Image } from 'astro:assets';
 import { secciones, cifras, paneles } from '../../../data/san-bernardo/galeria';
+import { PROFESION } from '../../../data/identidad';
 
 const ancha = '(max-width: 768px) 100vw, 76rem';
 const SUBTITULO =
@@ -20,7 +21,7 @@ const obra = {
   author: {
     '@type': 'Person',
     name: 'Lina Paola Solórzano Prieto',
-    jobTitle: 'Arquitecta',
+    jobTitle: PROFESION,
     url: 'https://atmosferas.xyz/',
   },
 };

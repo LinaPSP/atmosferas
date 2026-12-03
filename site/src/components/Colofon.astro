@@ -5,7 +5,9 @@
 import { Image } from 'astro:assets';
 import piePlano from '../assets/pie-plano.webp';
 import { contacto } from '../data/contacto';
+import { NOMBRE, PROFESION_MIN } from '../data/identidad';
 import { version } from '../../package.json';
+const descripcionPie = `Portafolio-laboratorio de arquitectura de ${NOMBRE}, ${PROFESION_MIN} en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.`;
 
 const canales: { etiqueta: string; href: string }[] = [];
 if (contacto.email) {
@@ -34,7 +36,7 @@ if (contacto.github) {
         <img class="marca-logo" src="/logo/atmosferas-marca-oscuro.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />
         <span>Atmósferas</span>
       </p>
-      <p class="sub">Portafolio-laboratorio de arquitectura de Lina Paola Solórzano Prieto, arquitecta en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.</p>
+      <p class="sub">{descripcionPie}</p>
     </div>
     <nav class="columna" aria-label="Secciones">
       <p class="rotulo">Secciones</p>

@@ -3,21 +3,31 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import { contacto } from '../../data/contacto';
+import { NOMBRE, PROFESION, PROFESION_MIN } from '../../data/identidad';
 import panelObra from '../../assets/obra/san-bernardo/01-panel-1-conceptualizacion-proyectual.webp';
 import cajonLab from '../../assets/lab/titulo-dossier.svg';
+
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: NOMBRE,
+  jobTitle: PROFESION,
+  url: 'https://atmosferas.xyz/sobre/',
+  sameAs: [...(contacto.github ? [contacto.github] : []), ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
+};
 
 const whatsappHref = contacto.whatsapp
   ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
   : null;
 const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
 ---
-<Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta.">
+<Base title="Sobre · Atmósferas" description={`Sobre ${NOMBRE}, ${PROFESION_MIN}.`} jsonLd={[persona]}>
   <div class="pagina-sobre dossier">
     <header class="apertura">
       <div class="quien">
         <p class="kicker">Sobre</p>
         <h1>Lina Paola Solórzano Prieto</h1>
-        <p class="rol">Arquitecta</p>
+        <p class="rol">{PROFESION}</p>
         <dl class="ficha">
           <div>
             <dt>Formación</dt>
@@ -35,7 +45,7 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
       </div>
       <div class="presentacion">
         <p>
-          Lina Paola Solórzano Prieto es arquitecta. Su proyecto de grado en la
+          {NOMBRE} es {PROFESION_MIN}. Su proyecto de grado en la
           Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
           un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
           resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
