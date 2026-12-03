@@ -245,6 +245,7 @@ const investigacion = {
   /* Bajo 600 px "Las dos capas" apila: una tarjeta por capa, etiqueta antes del valor. */
   @media (max-width: 599px) {
     .capas { overflow-x: visible; }
+    .capas caption { display: block; }
     .capas table, .capas tbody, .capas tr, .capas td { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
     .capas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .capas tbody { display: grid; gap: var(--espacio-2); }

@@ -116,6 +116,9 @@ if (!/data-label="Quién declara"/.test(lamina)) {
 if (!/\.capas/.test(tras(mqMax(599)))) {
   errors.push('capas: falta el apilado bajo 600 px');
 }
+if (!/\.capas[^{]*caption[^{]*\{[^}]*display\s*:\s*block/.test(tras(mqMax(599)))) {
+  errors.push('capas: la leyenda (caption) no es un bloque bajo 600 px');
+}
 
 // 6. Ningún min-width mayor de 390 px fuera de un scroller propio.
 const A_PX = { px: 1, rem: 16, em: 16, ch: 8 };
