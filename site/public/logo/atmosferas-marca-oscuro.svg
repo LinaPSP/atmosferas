@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Atmósferas">
   <title>Atmósferas</title>
-  <circle cx="60" cy="60" r="50" fill="none" stroke="#fbf9f4" stroke-width="2.5"/>
-  <path d="M4 76H116" stroke="#fbf9f4" stroke-width="2.5" stroke-linecap="square"/>
-  <path d="M38 76V52A22 22 0 0 1 82 52V76" fill="none" stroke="#b0603f" stroke-width="5" stroke-linecap="butt"/>
+<defs><pattern id="mh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#fbf9f4" stroke-width="1.7"/></pattern><clipPath id="mc"><circle cx="60" cy="64" r="44"/></clipPath></defs>
+<g transform="translate(0 0)">
+  <g clip-path="url(#mc)"><rect x="0" y="80" width="120" height="40" fill="url(#mh)"/></g>
+  <circle cx="60" cy="64" r="44" fill="none" stroke="#fbf9f4" stroke-width="2.8"/>
+  <path d="M6 80H114" stroke="#fbf9f4" stroke-width="2.8"/>
+  <path d="M60 25V118" stroke="#b0603f" stroke-width="2.2" stroke-dasharray="12 3.5 2.5 3.5"/>
+  <circle cx="60" cy="13" r="11" fill="#1d1c1a" stroke="#b0603f" stroke-width="2.2"/>
+  <path d="M55.2 19L60 6.8L64.8 19M56.9 14.6H63.1" fill="none" stroke="#b0603f" stroke-width="1.9" stroke-linejoin="miter"/>
+</g>
 </svg>
