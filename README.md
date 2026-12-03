@@ -1,12 +1,22 @@
-# Atmósferas
+<p align="center">
+  <img src=".github/header.svg" alt="Atmósferas" />
+</p>
 
-Portafolio-laboratorio de Lina Paola Solórzano Prieto, arquitecta. Es público e indexable; el dominio propio llega con el despliegue.
+<p align="center">
+  <a href="https://atmosferas.xyz">
+    <img src="https://img.shields.io/badge/atmosferas.xyz-b0603f?style=flat-square&labelColor=1d1c1a" alt="Sitio en vivo" />
+  </a>
+  <img src="https://img.shields.io/badge/Astro-1d1c1a?style=flat-square&logo=astro&logoColor=ffffff&labelColor=1d1c1a" alt="Astro" />
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-1d1c1a?style=flat-square&logo=cloudflarepages&logoColor=ffffff&labelColor=1d1c1a" alt="Cloudflare Pages" />
+</p>
+
+Sitio público de Lina Paola Solórzano Prieto, arquitecta, en [atmosferas.xyz](https://atmosferas.xyz). Reúne su obra (revitalización urbana San Bernardo, Bogotá), el lab de arquitectura declarativa asistida por IA, las sesiones registradas, el manual de lenguaje y un paquete de skills para agentes.
 
 - `BLUEPRINT.md`: contexto, reglas y fases del proyecto. Léelo antes de tocar nada.
 - `site/`: sitio Astro estático.
 - `tools/`: scripts de procesamiento del material (Python, se corren a mano).
 - `assets/`: salidas procesadas, listas para el sitio.
-- `source/`: copias del material original. No se versionan, salvo `INVENTARIO.md`.
+- `source/`: copias del material original. No se versionan.
 
 ## Trabajar en local
 
@@ -24,6 +34,10 @@ Nada se publica al hacer merge. Para desplegar:
 1. Sube la versión en `site/package.json` (`npm version patch --no-git-tag-version` dentro de `site/`) y llévala a `main` por PR.
 2. En GitHub: *Actions → Deploy → Run workflow* sobre `main`.
 
-El workflow comprueba que la versión es nueva, corre el CI, despliega en Cloudflare Pages, verifica que el preview siga sin indexarse y crea el tag.
+El workflow comprueba que la versión sea nueva, corre el CI sobre `main`, despliega en Cloudflare Pages, verifica que el sitio responda y que `robots.txt` esté abierto, y crea el tag.
 
-Necesita dos secretos en el environment `production` del repo (que solo acepta `main`), `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`, y opcionalmente la variable `PAGES_PROJECT` (por defecto `atmosferas`). Para mover el sitio a otra cuenta de Cloudflare basta con cambiar esos valores.
+Necesita dos secretos en el environment `production` del repo, `CLOUDFLARE_API_TOKEN` (permiso Pages: Edit) y `CLOUDFLARE_ACCOUNT_ID`, y opcionalmente la variable `PAGES_PROJECT` (por defecto `atmosferas`). Para mover el sitio a otra cuenta de Cloudflare basta con cambiar esos valores.
+
+---
+
+Un trabajo de **Lina Paola Solórzano Prieto**, arquitecta · [atmosferas.xyz](https://atmosferas.xyz) · [más trabajos](https://github.com/LinaPSP)
