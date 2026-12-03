@@ -1,6 +1,49 @@
+# Atmósferas — sitio público. Postura: search=yes, ai-input=yes, ai-train=no.
+# El ai-train=no se expresa con Content-Signal en cada grupo; no hay ningún
+# Disallow: el sitio sigue abierto a los buscadores (lo exige verify-indexable).
+
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Búsqueda y fetchers bajo demanda: permitidos.
+User-agent: OAI-SearchBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: ChatGPT-User
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Claude-SearchBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Claude-User
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: PerplexityBot
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Crawlers de entrenamiento: siguen ai-train=no vía Content-Signal.
+User-agent: GPTBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: ClaudeBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: CCBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://atmosferas.xyz/sitemap-index.xml
 
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+# Agentic Resource Discovery (ARD / AI Catalog). El manifiesto lista lo que un
+# agente puede usar aquí — el índice de Agent Skills, llms.txt, el prompt de
+# arranque y el repositorio público de skills — para que un crawler que lea
+# este archivo lo encuentre sin sondear rutas .well-known.
+Agentmap: https://atmosferas.xyz/.well-known/ai-catalog.json
