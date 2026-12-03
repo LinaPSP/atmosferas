@@ -14,3 +14,14 @@ la restricción también es materia de diseño.
 - [Sesiones](https://atmosferas.xyz/sesiones/): fichas de evidencia de las sesiones de diseño declarado.
 - [Skills](https://atmosferas.xyz/skills/): cuatro skills que preparan a un agente para una sesión de diseño declarado.
 - [Sobre](https://atmosferas.xyz/sobre/): Lina Paola Solórzano Prieto, arquitecta y topógrafa, y su proyecto de grado.
+
+## Skills: instalación
+
+El paquete vive en https://github.com/LinaPSP/arquitectura-declarativa-skills
+(carpeta `skills/<nombre>/`, una por skill). Con el CLI `skills`:
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Un solo skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill <nombre>`
+
+Nombres: `sesion-declarada`, `registro-grafico`, `corregir-sobre-el-dibujo`, `reparar-el-malentendido`.
+Detalle y evidencia de cada uno en https://atmosferas.xyz/skills/.

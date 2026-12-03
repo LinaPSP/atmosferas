@@ -60,6 +60,9 @@ pre.prompt {
 }
 .copiar {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--mono);
   font-size: var(--tipo-1);
   background: none;
@@ -69,6 +72,10 @@ pre.prompt {
   cursor: pointer;
 }
 .copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* El hueco del icono guarda su caja de 16 px: el morph no mueve el texto. */
+.copiar .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
+.copiar .copy-icon > svg, .copiar .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
+.copiar .copy-icon[data-icon='check'] { color: var(--acento); }
 .estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
 /* Cuenta del modelo: siempre atribuida, sin veredicto. */
 .recap-cuenta { border-left: var(--plumilla-050) solid var(--acento); padding-left: var(--espacio-3); display: grid; gap: var(--espacio-1); }

@@ -1,5 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { iconSvg } from '../../../lib/icon-svg';
+import { copy } from '../../../lib/copy-icons';
 import TituloDossier from '../../../components/TituloDossier.astro';
 import '../../../styles/manual-arquitectura.css';
 import { entradas } from '../../../lib/manual';
@@ -42,7 +44,7 @@ const grupos = [...new Set(CAMPOS.map((c) => c.grupo))];
           <pre id="bloque-mapa">{bloqueMapa}</pre>
         </output>
         <div>
-          <button type="button" class="copiar-btn" id="copiar-mensaje">Copiar mensaje</button>
+          <button type="button" class="copiar-btn" id="copiar-mensaje" aria-label="Copiar mensaje"><span class="copy-icon" data-icon="copy" aria-hidden="true" set:html={iconSvg(copy)} />Copiar mensaje</button>
           <p class="estado-copia" id="estado-mensaje" aria-live="polite"></p>
         </div>
         <p class="nota-js">Sin JavaScript ves aquí los bloques originales; el copiado y el borrador automático necesitan JavaScript. Nada se envía a ningún servidor: el borrador vive solo en tu navegador.</p>
@@ -69,7 +71,9 @@ const grupos = [...new Set(CAMPOS.map((c) => c.grupo))];
 ></script>
 <script>
 import { rellenar } from '../../../lib/arranque.mjs';
+import { COPY_DONE_MS, setCopyState } from '../../../lib/copy-morph';
 
+document.documentElement.classList.add('js');
 const data = JSON.parse(document.getElementById('arranque-data').textContent);
 const { bloqueFicha, bloqueMapa, fichaOrden, mapaOrden } = data;
 const CLAVE = 'atm-arranque-v1';
@@ -93,14 +97,22 @@ campos.forEach((c) => c.addEventListener('input', () => {
   componer();
   try { localStorage.setItem(CLAVE, JSON.stringify(leer())); } catch { /* sin almacenamiento: se sigue sin guardar */ }
 }));
-document.querySelector('#copiar-mensaje').addEventListener('click', async () => {
+const botonMensaje = document.querySelector('#copiar-mensaje');
+botonMensaje.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(salida.innerText);
+    setCopyState(botonMensaje, true);
+    botonMensaje.setAttribute('aria-label', 'Mensaje copiado.');
     estado.textContent = 'Mensaje copiado.';
+    window.setTimeout(() => {
+      setCopyState(botonMensaje, false);
+      botonMensaje.setAttribute('aria-label', 'Copiar mensaje');
+    }, COPY_DONE_MS);
   } catch {
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.selectAllChildren(salida);
+    botonMensaje.setAttribute('aria-label', 'Mensaje seleccionado; copia con tu teclado.');
     estado.textContent = 'Mensaje seleccionado; copia con tu teclado.';
   }
 });

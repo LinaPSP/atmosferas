@@ -1,0 +1,46 @@
+---
+/* Comando instalable con botón de copia: el comando en `<code>`
+   seleccionable y un BotonCopiar al lado, con estado aria-live que anuncia
+   el éxito o el fallo. Requiere JavaScript para copiar; el comando siempre
+   se puede seleccionar a mano. */
+import BotonCopiar from './BotonCopiar.astro';
+
+interface Props {
+  comando: string;
+  etiqueta?: string;
+}
+const { comando, etiqueta = 'Copiar comando de instalación' } = Astro.props;
+---
+<div class="comando-copiable" data-copy-grupo>
+  <code>{comando}</code>
+  <BotonCopiar texto={comando} etiqueta={etiqueta}>Copiar</BotonCopiar>
+  <p class="estado-copia" aria-live="polite"></p>
+</div>
+
+<style>
+  .comando-copiable {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    border: var(--plumilla-025) solid var(--tinta-2);
+    background: var(--papel-2);
+    padding: var(--espacio-2);
+    min-width: 0;
+  }
+  .comando-copiable code {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1 1 16rem;
+  }
+  .comando-copiable .estado-copia {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: var(--tinta-2);
+    margin: 0;
+    min-height: 1.4em;
+    flex-basis: 100%;
+  }
+</style>

@@ -26,3 +26,11 @@ Cuando la arquitecta corrige algo que ya dibujaste y cada vuelta en palabras ala
 - Cada ronda tiene su `lienzo-NN.png`.
 - La composición del panel se corrigió de una vez sobre lo marcado.
 - El lienzo quedó guardado y cerrado.
+
+## Instalación
+
+Paquete: https://github.com/LinaPSP/arquitectura-declarativa-skills
+(comando con el CLI `skills`).
+
+- Paquete completo: `npx skills add LinaPSP/arquitectura-declarativa-skills`
+- Solo este skill: `npx skills add LinaPSP/arquitectura-declarativa-skills --skill corregir-sobre-el-dibujo`

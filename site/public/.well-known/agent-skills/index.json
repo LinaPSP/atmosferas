@@ -6,28 +6,28 @@
       "type": "skill-md",
       "description": "Al arrancar una sesión donde una arquitecta declara su diseño por voz y texto, carga este flujo primero: fija la ficha, declara por turnos, valida el esquema, dibuja, corrige y cierra.",
       "url": "https://atmosferas.xyz/skills/sesion-declarada/SKILL.md",
-      "digest": "sha256:a873d3417b7bcae50ad8aacd1b416d8ef96388cc48d86c8fe5376bfabab08489"
+      "digest": "sha256:6b59fcd1f1a092e72c85033d471f479ff84c31285decad82a89c9f18d7ec48a9"
     },
     {
       "name": "registro-grafico",
       "type": "skill-md",
       "description": "Cuando la arquitecta pide una vista o una lámina, trazas a escala desde el primer trazo en grises con jerarquía de línea y dejas que el dibujo explique con texto corto.",
       "url": "https://atmosferas.xyz/skills/registro-grafico/SKILL.md",
-      "digest": "sha256:70ae1381e4ca49f14c378fe66b79971ab018504c30a089256cc104b64a5c259b"
+      "digest": "sha256:1d59a2a26c8ed905416a823b9b428e99b2e80e1da33ea9248a333c075f5ab5a5"
     },
     {
       "name": "corregir-sobre-el-dibujo",
       "type": "skill-md",
       "description": "Cuando la arquitecta corrige algo ya dibujado, abres un lienzo compartido con los ejes del proyecto para que marque sobre el dibujo, y traduces cada marca a ejes antes de redibujar.",
       "url": "https://atmosferas.xyz/skills/corregir-sobre-el-dibujo/SKILL.md",
-      "digest": "sha256:6fd4f8309f430f83675ad1d12ca2412dee58908703fb25745764459699121b80"
+      "digest": "sha256:23a0fe7ec7d2c53263af61ce3e83751bdc71ca3565560a23567b1edd90da569b"
     },
     {
       "name": "reparar-el-malentendido",
       "type": "skill-md",
       "description": "Cuando la arquitecta dice que no la entiendes, repite una corrección o deja una pregunta sin respuesta, cambias de táctica: fijas su regla, pesas lo acordado y propones en abierto.",
       "url": "https://atmosferas.xyz/skills/reparar-el-malentendido/SKILL.md",
-      "digest": "sha256:fe225066715f90db5602922a71ae4002dced64d2bc25cc24a3006fe45990fb57"
+      "digest": "sha256:61ea114556c1d1717141ca7ba1078337b98b9240fc9cc4d95d6eae5a3d5b48ea"
     }
   ]
 }

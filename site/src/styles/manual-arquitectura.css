@@ -74,6 +74,11 @@ html:not(.js) .controles, html:not(.js) .calco-btn, html:not(.js) .copiar-btn { 
 /* Calco: papel de calco sobre la declaración impresa; sin gradiente ni sombra. */
 .declaraciones { display: grid; gap: var(--espacio-2); }
 .calco-btn, .copiar-btn { font-family: var(--mono); font-size: var(--tipo-1); background: var(--papel); color: var(--tinta); border: var(--plumilla-025) solid var(--tinta); padding: 0.4rem 0.8rem; cursor: pointer; justify-self: start; }
+.copiar-btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+/* El hueco del icono guarda su caja de 16 px: el morph no mueve el texto. */
+.copiar-btn .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
+.copiar-btn .copy-icon > svg, .copiar-btn .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
+.copiar-btn .copy-icon[data-icon='check'] { color: var(--acento); }
 .calco-capa { background: var(--papel-2); border: var(--plumilla-025) dashed var(--tinta-2); padding: var(--espacio-2); }
 html.js .declaraciones { grid-template-columns: minmax(0, 1fr); }
 html.js .declaraciones > .declaracion-impresa, html.js .declaraciones > .calco-capa { grid-area: 1 / 1; }
