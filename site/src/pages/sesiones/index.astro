@@ -6,22 +6,24 @@ import '../../styles/sesiones.css';
 import { sesiones } from '../../data/declarar/sesiones';
 
 const registradas = sesiones.filter((s) => s.registrada);
+const pendientes = sesiones.filter((s) => !s.registrada);
+const codigos = registradas.map((s) => s.codigo);
+const ultimo = codigos.at(-1);
 const linea = (s: { modelo: string; superficie: string | null; estrategia: string }) =>
   [s.modelo, s.superficie, s.estrategia].filter(Boolean).join(' · ');
 ---
 <Base
   title="Sesiones registradas · Lab"
-  description="Índice de las sesiones de dibujo declarativo registradas: S01, S02, S03 y S04, con modelo, superficie y estrategia."
+  description="Índice de las sesiones de dibujo declarativo registradas: S01, S02, S03, S04 y S05, con modelo, superficie y estrategia."
 >
   <div class="pagina dossier-pagina dossier">
     <TituloDossier actual="03" />
     <p class="kicker">Lab · Dossier · 03 Evidencia</p>
     <h1>Sesiones registradas</h1>
     <p class="subtitulo">
-      Una ficha de evidencia por sesión registrada: S01, S02, S03 y S04. Cada ficha
-      muestra el modelo, la superficie y la estrategia, los prompts usados
-      palabra por palabra, la cuenta del propio modelo y las láminas que
-      produjo.
+      Una ficha de evidencia por sesión registrada: S01, S02, S03, S04 y S05. Cada ficha
+      muestra el modelo, la superficie y la estrategia, los prompts y el arranque,
+      la cuenta del propio modelo y las láminas que produjo.
     </p>
 
     <SeccionEditorial id="indice" titulo="Índice">
@@ -34,13 +36,14 @@ const linea = (s: { modelo: string; superficie: string | null; estrategia: strin
           </li>
         ))}
       </ul>
-      <p>S01 a S04 registradas; S05 y S06 pendientes.</p>
+      <p>{codigos.slice(0, -1).join(', ')} y {ultimo} registradas; {pendientes[0].codigo} es la siguiente · {pendientes[0].estrategia}.</p>
     </SeccionEditorial>
 
     <SeccionEditorial id="fuera" titulo="Lo que no se publica">
       <p>
         No se publican el audio, el video, el registro en vivo de la sesión,
-        las marcas de tiempo, las notas de entrevista ni el chat exportado.
+        las notas de entrevista ni el chat exportado. Las citas de Lina se
+        publican textuales, con la marca de tiempo que trae el recap.
       </p>
     </SeccionEditorial>
   </div>

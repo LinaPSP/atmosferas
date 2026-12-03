@@ -78,6 +78,7 @@ const conSeccion = [
   'sesiones/s02/index.html',
   'sesiones/s03/index.html',
   'sesiones/s04/index.html',
+  'sesiones/s05/index.html',
   'skills/index.html',
 ];
 for (const rel of conSeccion) {

@@ -12,7 +12,7 @@ const readHtml = (file) => readFileSync(join(dist, file), 'utf8');
 
 const manual = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/manual.json'), 'utf8'));
 const situaciones = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/situaciones.json'), 'utf8'));
-const NOTA = 'Manual en construcción · S01–S04 · pendientes S05 y S06';
+const NOTA = 'Manual en construcción · S01–S05 · pendiente S06';
 
 const landing = readHtml('manual/index.html');
 const laminas = readHtml('manual/laminas/index.html');
