@@ -6,7 +6,7 @@ import Cifra from '../../../components/Cifra.astro';
 import { Image } from 'astro:assets';
 import { secciones, cifras, paneles } from '../../../data/san-bernardo/galeria';
 
-const ancha = '(max-width: 768px) 100vw, 72rem';
+const ancha = '(max-width: 768px) 100vw, 76rem';
 const SUBTITULO =
   'Propuesta de mejoramiento integral del hábitat, en territorios de profunda violencia, desplazamiento y zonas en conflicto';
 const obra = {
@@ -136,9 +136,8 @@ const obra = {
 <style>
   .pagina {
     --lamina-max: none;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+    margin: 0;
+    padding: var(--espacio-4) 0 var(--espacio-6);
   }
   .cabeza { display: grid; gap: var(--espacio-2); padding-bottom: var(--espacio-4); }
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }

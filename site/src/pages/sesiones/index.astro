@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
+import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import '../../styles/sesiones.css';
 import { sesiones } from '../../data/declarar/sesiones';
 
@@ -23,8 +24,7 @@ const linea = (s: { modelo: string; superficie: string | null; estrategia: strin
       produjo.
     </p>
 
-    <section aria-labelledby="indice">
-      <h2 id="indice">Índice</h2>
+    <SeccionEditorial id="indice" titulo="Índice">
       <ul class="tarjetas">
         {registradas.map((s) => (
           <li>
@@ -35,14 +35,13 @@ const linea = (s: { modelo: string; superficie: string | null; estrategia: strin
         ))}
       </ul>
       <p>S01 a S04 registradas; S05 pendiente.</p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="fuera">
-      <h2 id="fuera">Lo que no se publica</h2>
+    <SeccionEditorial id="fuera" titulo="Lo que no se publica">
       <p>
         No se publican el audio, el video, el registro en vivo de la sesión,
         las marcas de tiempo, las notas de entrevista ni el chat exportado.
       </p>
-    </section>
+    </SeccionEditorial>
   </div>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TituloDossier from '../../../components/TituloDossier.astro';
+import SeccionEditorial from '../../../components/SeccionEditorial.astro';
 import { Image } from 'astro:assets';
 import '../../../styles/sesiones.css';
 import BloquePrompt from '../../../components/BloquePrompt.astro';
@@ -67,8 +68,7 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
     <p class="kicker">Lab · Dossier · 03 Evidencia · S03</p>
     <h1>Sesión S03</h1>
 
-    <section aria-labelledby="datos">
-      <h2 id="datos">Datos de la sesión</h2>
+    <SeccionEditorial id="datos" titulo="Datos de la sesión">
       <dl class="meta">
         <div><dt>Modelo</dt><dd>Gemini</dd></div>
         <div><dt>Superficie</dt><dd>chat web</dd></div>
@@ -79,10 +79,9 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
         </div>
         <div><dt>Objeto</dt><dd>bóveda de crucería sexpartita de 6 × 6 m, según el recap</dd></div>
       </dl>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="registro">
-      <h2 id="registro">Sobre el registro</h2>
+    <SeccionEditorial id="registro" titulo="Sobre el registro">
       <div class="aviso" role="note">
         <p class="aviso-titulo">Grabación en vivo perdida</p>
         <p>
@@ -90,22 +89,19 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
           publica aquí es la revisión narrada por Lina.
         </p>
       </div>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="apertura">
-      <h2 id="apertura">Prompt de apertura</h2>
+    <SeccionEditorial id="apertura" titulo="Prompt de apertura">
       <p>El prompt inicial usado en esta sesión, palabra por palabra:</p>
       <BloquePrompt id="s03-b" etiqueta="Prompt B · progresivo y trazable" texto={promptB} />
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="cierre">
-      <h2 id="cierre">Prompt de recap</h2>
+    <SeccionEditorial id="cierre" titulo="Prompt de recap">
       <p>El prompt de cierre usado en esta sesión, palabra por palabra:</p>
       <BloquePrompt id="s03-fin" etiqueta="Prompt de recap" texto={promptCierre} />
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="cuenta">
-      <h2 id="cuenta">Lo que cuenta el modelo</h2>
+    <SeccionEditorial id="cuenta" titulo="Lo que cuenta el modelo">
       <div class="recap-cuenta">
         <p class="atribucion">Según el recap del modelo, sin veredicto:</p>
         <p>
@@ -120,10 +116,9 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
           confirmación de la cota, de las secciones y de la materialidad.
         </p>
       </div>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="herramientas">
-      <h2 id="herramientas">Herramientas</h2>
+    <SeccionEditorial id="herramientas" titulo="Herramientas">
       <p>Como las enuncia el recap:</p>
       <ul class="lista">
         <li>búsqueda web y referencias para verificar tipologías y nomenclatura;</li>
@@ -132,10 +127,9 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
         <li>registro de trazabilidad por versión;</li>
         <li>generación de imagen solo para el render conceptual del panel final.</li>
       </ul>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="laminas">
-      <h2 id="laminas">Láminas</h2>
+    <SeccionEditorial id="laminas" titulo="Láminas">
       <Lamina
         numero="S03-1"
         titulo="Panel de bóveda de crucería sexpartita"
@@ -145,7 +139,7 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
           src={lamina}
           alt="Panel arquitectónico de una bóveda de crucería sexpartita de 6 por 6 metros: axonometría explotada en capas, planta con nomenclatura de arcos y pilares, corte, fachada longitudinal ambientada, dos vistas axonométricas complementarias y un render conceptual de materialidad provisional."
           widths={[400, 800, 1200, 1600]}
-          sizes="(max-width: 768px) 100vw, 90rem"
+          sizes="(max-width: 768px) 100vw, 76rem"
           loading="lazy"
           decoding="async"
         />
@@ -155,7 +149,7 @@ const promptCierre = `Recapitula esta conversación para verificarla: qué pedí
           </a>
         </p>
       </Lamina>
-    </section>
+    </SeccionEditorial>
 
     <nav aria-label="Sesiones">
       <ul class="enlaces">

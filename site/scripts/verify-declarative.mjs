@@ -179,7 +179,7 @@ for (const [html, expected, label] of assertions) {
   if (!html.includes(expected)) throw new Error(`declarative: missing ${label} (${expected})`);
 }
 
-const sinMovimientos = sinCajetin(uno).replace(/<section aria-labelledby="practicar"[\s\S]*?<\/section>/, '');
+const sinMovimientos = sinCajetin(uno).replace(/<section[^>]*aria-labelledby="practicar"[\s\S]*?<\/section>/, '');
 for (const href of ['href="/manual/"', 'href="/sesiones/"', 'href="/skills/"']) {
   if (sinMovimientos.includes(href)) throw new Error(`declarative: 01 mueve fuera del cajetín (${href})`);
 }

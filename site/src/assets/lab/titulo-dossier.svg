@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Cajetín del dossier: cuatro partes, Investigación, Practicar, Evidencia y Entregables">
+  <rect x="8" y="8" width="1184" height="614" fill="#fbf9f4" stroke="#1d1c1a" stroke-width="6"/>
+  <line x1="8" y1="120" x2="1192" y2="120" stroke="#1d1c1a" stroke-width="2"/>
+  <text x="48" y="78" font-family="monospace" font-size="34" fill="#4a4743">Dossier · Arquitectura declarativa</text>
+  <text x="1052" y="78" font-family="monospace" font-size="34" fill="#4a4743">4 partes</text>
+  <line x1="308" y1="120" x2="308" y2="622" stroke="#1d1c1a" stroke-width="2"/>
+  <line x1="606" y1="120" x2="606" y2="622" stroke="#1d1c1a" stroke-width="2"/>
+  <line x1="904" y1="120" x2="904" y2="622" stroke="#1d1c1a" stroke-width="2"/>
+  <g font-family="monospace" font-size="32" fill="#4a4743">
+    <text x="48" y="190">01</text>
+    <text x="346" y="190">02</text>
+    <text x="644" y="190">03</text>
+    <text x="942" y="190">04</text>
+  </g>
+  <g font-family="Georgia, serif" font-size="52" fill="#1d1c1a">
+    <text x="48" y="270">Investi-</text>
+    <text x="48" y="330">gación</text>
+    <text x="346" y="270">Practicar</text>
+    <text x="644" y="270">Evidencia</text>
+    <text x="942" y="270">Entrega-</text>
+    <text x="942" y="330">bles</text>
+  </g>
+  <rect x="48" y="380" width="180" height="10" fill="#b0603f"/>
+  <g font-family="monospace" font-size="28" fill="#4a4743">
+    <text x="48" y="440">En curso</text>
+    <text x="346" y="440">Manual</text>
+    <text x="644" y="440">Sesiones</text>
+    <text x="942" y="440">Skills</text>
+  </g>
+</svg>

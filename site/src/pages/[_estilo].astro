@@ -70,7 +70,7 @@ const plumillas = ['--plumilla-013', '--plumilla-025', '--plumilla-050'];
     <section aria-labelledby="t-tipo">
       <h2 id="t-tipo">Tipo</h2>
       <p class="display">Display Newsreader 400 · −0.02em · 1.1</p>
-      <p class="texto">Texto a 18px/1.55: la misma serif para leer largo, con medida de 65ch.</p>
+      <p class="texto">Texto a 18px/1.55: la misma serif para leer largo, con medida de 68ch.</p>
       <p class="datos">Datos y cotas en IBM Plex Mono 400/500 · Fig. 0 · 1/500 · Aa 0123456789</p>
       <ul class="escala">
         {tipos.map((t) => (
@@ -113,7 +113,7 @@ const plumillas = ['--plumilla-013', '--plumilla-025', '--plumilla-050'];
       <h2 id="t-otros">Otros tokens</h2>
       <ul class="lista">
         <li><span class="nombre">Espaciado</span> --paso 4px · --espacio-1…7 · --gutter 16px</li>
-        <li><span class="nombre">Medida</span> --medida-linea: 65ch</li>
+        <li><span class="nombre">Medida</span> --medida-linea: 68ch · --ancho-pagina: 76rem</li>
         <li><span class="nombre">Breakpoints</span> --bp-movil 480px · --bp-tablet 768px · --bp-escritorio 1024px · --bp-ancho 1440px</li>
       </ul>
     </section>
@@ -122,9 +122,8 @@ const plumillas = ['--plumilla-013', '--plumilla-025', '--plumilla-050'];
 
 <style>
   .estilo {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--espacio-4) var(--gutter) var(--espacio-7);
+    margin: 0;
+    padding: var(--espacio-4) 0 var(--espacio-7);
   }
   header { margin-bottom: var(--espacio-5); }
   .kicker {

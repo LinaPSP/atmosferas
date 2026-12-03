@@ -1,8 +1,7 @@
 /* Catálogo de skills: índice y página individual. Solo tokens del sitio. */
 .pagina-skills {
-  max-width: var(--medida-linea);
-  margin: 0 auto;
-  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  margin: 0;
+  padding: var(--espacio-4) 0 var(--espacio-6);
   display: grid;
   gap: var(--espacio-5);
   min-width: 0;
@@ -45,15 +44,13 @@
 }
 .instalacion p { font-size: var(--tipo-2); color: var(--tinta); }
 
-.pagina-skills.dossier-pagina { max-width: 72rem; }
-@media (min-width: 1200px) {
-  .pagina-skills.dossier-pagina, .skill-lamina { max-width: 90rem; }
-}
+/* La lámina individual guarda su borde de cartela; el contenedor lo pone el <main>. */
 /* La prosa guarda la medida; flujo, tablas y tarjetas usan el contenedor. */
 .pagina-skills > p, .skill-cuerpo p { max-width: var(--medida-linea); }
 .pagina-skills .flujo, .pagina-skills section, .skill-cuerpo table { max-width: 100%; }
-.pagina-skills section { display: grid; gap: var(--espacio-2); align-content: start; }
-.pagina-skills h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.pagina-skills section:not(.seccion-editorial) { display: grid; gap: var(--espacio-2); align-content: start; }
+/* El rótulo al margen trae su propio estilo en layout.css; no hereda el h2 de ficha. */
+.pagina-skills h2:not(.rotulo-seccion) { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
 .pagina-skills h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
 .pagina-skills .mono { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 
@@ -85,9 +82,8 @@
 
 /* Página individual: lámina con cartela de título. */
 .skill-lamina {
-  max-width: var(--medida-linea);
-  margin: 0 auto;
-  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  margin: 0;
+  padding: var(--espacio-4) 0 var(--espacio-6);
   display: grid;
   gap: var(--espacio-4);
   min-width: 0;

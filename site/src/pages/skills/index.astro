@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
+import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import '../../styles/skills-catalogo.css';
 
 const skills = await getCollection('skills');
@@ -30,8 +31,7 @@ const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'moment
       agente lo reconstruye.
     </p>
 
-    <section aria-labelledby="flujo">
-      <h2 id="flujo">El flujo</h2>
+    <SeccionEditorial id="flujo" titulo="El flujo">
       <ol class="flujo">
         <li class="nodo-entrada">
           <a href={`/skills/${entrada.id}/`}>
@@ -54,15 +54,13 @@ const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'moment
           </li>
         ))}
       </ol>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="instalacion">
-      <h2 id="instalacion">Instalación</h2>
+    <SeccionEditorial id="instalacion" titulo="Instalación">
       <p>Copia la carpeta de un skill al directorio de skills de tu agente.</p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="herramientas">
-      <h2 id="herramientas">Herramientas</h2>
+    <SeccionEditorial id="herramientas" titulo="Herramientas">
       <h3>Herramienta de seguimiento</h3>
       <p>
         Las sesiones se registran con una herramienta web autocontenida: un solo
@@ -83,6 +81,6 @@ const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'moment
         marca correcciones; cada marca se traduce a ejes antes de redibujar.
       </p>
       <p class="mono">Vive en corregir-sobre-el-dibujo/assets/lienzo.py.</p>
-    </section>
+    </SeccionEditorial>
   </div>
 </Base>

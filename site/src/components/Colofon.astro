@@ -64,14 +64,12 @@ if (contacto.linkedin) {
   }
   .contenido {
     position: relative;
-    max-width: 72rem;
+    max-width: var(--ancho-pagina);
+    box-sizing: border-box;
     margin: 0 auto;
     padding: 12rem var(--gutter) var(--espacio-4);
     display: grid;
     gap: var(--espacio-4);
-  }
-  @media (min-width: 1200px) {
-    .contenido { max-width: 90rem; }
   }
   .marca { display: grid; gap: var(--espacio-1); }
   .titulo {

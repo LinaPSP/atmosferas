@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
+import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import '../../styles/skills-catalogo.css';
 
 export async function getStaticPaths() {
@@ -40,23 +41,21 @@ const { Content: Evidencia } = entrada ? await render(entrada) : { Content: null
     </div>
 
     {Evidencia && (
-      <section aria-labelledby="evidencia">
-        <h2 id="evidencia">De dónde sale, completo</h2>
+      <SeccionEditorial id="evidencia" titulo="De dónde sale, completo">
         <div class="skill-cuerpo">
           <Evidencia />
         </div>
-      </section>
+      </SeccionEditorial>
     )}
 
     {hasAssets && (
-      <section class="assets" aria-labelledby="assets">
-        <h2 id="assets">Archivos del skill</h2>
+      <SeccionEditorial id="assets" titulo="Archivos del skill">
         <ul class="assets-lista">
           {assetFiles.map((archivo) => (
             <li>{archivo}</li>
           ))}
         </ul>
-      </section>
+      </SeccionEditorial>
     )}
 
     <p>

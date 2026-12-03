@@ -1,9 +1,8 @@
 /* Estilos compartidos del índice y las fichas de sesiones.
    Tokens de BLUEPRINT §6; mobile first; gutter de 16 px. */
 .pagina {
-  max-width: var(--medida-linea);
-  margin: 0 auto;
-  padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+  margin: 0;
+  padding: var(--espacio-4) 0 var(--espacio-6);
   display: grid;
   gap: var(--espacio-4);
 }
@@ -13,12 +12,9 @@
   color: var(--tinta-2);
   margin: 0;
 }
-.pagina.dossier-pagina { max-width: 72rem; }
-@media (min-width: 1200px) {
-  .pagina.dossier-pagina { max-width: 90rem; }
-}
 /* La prosa guarda la medida; tarjetas, figuras y tablas usan el contenedor. */
-.pagina.dossier-pagina > p, .pagina.dossier-pagina > section { max-width: 100%; }
+.pagina.dossier-pagina > section { max-width: 100%; }
+.pagina.dossier-pagina > p { max-width: var(--medida-linea); }
 .pagina.dossier-pagina > section p { max-width: var(--medida-linea); }
 .dossier h1 {
   font-weight: 400;
@@ -28,8 +24,9 @@
   margin: 0;
 }
 .dossier .subtitulo { font-size: var(--tipo-4); color: var(--tinta-2); margin: 0; }
-.dossier section { display: grid; gap: var(--espacio-2); align-content: start; }
-.dossier h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
+.dossier section:not(.seccion-editorial) { display: grid; gap: var(--espacio-2); align-content: start; }
+/* El rótulo al margen trae su propio estilo en layout.css; no hereda el h2 de ficha. */
+.dossier h2:not(.rotulo-seccion) { font-weight: 400; font-size: var(--tipo-4); margin: 0; }
 .dossier p { margin: 0; }
 /* Ficha de metadatos: término en mono, valor en texto. */
 .meta { display: grid; gap: var(--espacio-1); margin: 0; }

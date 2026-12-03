@@ -3,25 +3,26 @@ import Base from '../../layouts/Base.astro';
 import TarjetaLinea from '../../components/TarjetaLinea.astro';
 ---
 <Base title="Lab · Atmósferas" description="Laboratorio: una línea de investigación, arquitectura declarativa asistida por IA.">
-  <div class="pagina dossier">
-    <p class="kicker">Lab · Líneas de investigación</p>
-    <h1>La restricción también es materia de diseño.</h1>
+  <div class="pagina dossier lab-apertura">
+    <div class="lab-principio">
+      <p class="kicker">Lab · Líneas de investigación</p>
+      <h1>La restricción también es materia de diseño.</h1>
+    </div>
 
-    <TarjetaLinea
-      numero="01"
-      titulo="Arquitectura declarativa"
-      estado="en curso"
-      frase="De dibujar a declarar: la arquitecta declara la intención y un agente la traduce a código y geometría."
-      href="/lab/arquitectura-declarativa/"
-    />
+    <div class="lab-lineas">
+      <TarjetaLinea
+        numero="01"
+        titulo="Arquitectura declarativa"
+        estado="en curso"
+        frase="De dibujar a declarar: la arquitecta declara la intención y un agente la traduce a código y geometría."
+        href="/lab/arquitectura-declarativa/"
+      />
+    </div>
   </div>
 </Base>
 
 <style>
-  .pagina { max-width: 72rem; margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
-  @media (min-width: 1200px) {
-    .pagina { max-width: 90rem; }
-  }
-  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  .pagina { margin: 0; padding: var(--espacio-4) 0 var(--espacio-6); display: grid; gap: var(--espacio-4); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0 0 var(--espacio-2); }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
 </style>

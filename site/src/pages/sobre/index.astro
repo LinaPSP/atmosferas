@@ -1,64 +1,92 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import SeccionEditorial from '../../components/SeccionEditorial.astro';
 import { contacto } from '../../data/contacto';
+import panelObra from '../../assets/obra/san-bernardo/01-panel-1-conceptualizacion-proyectual.webp';
+import cajonLab from '../../assets/lab/titulo-dossier.svg';
 
-interface Canal {
-  etiqueta: string;
-  href: string;
-  externo?: boolean;
-}
-
-const canales: Canal[] = [];
-if (contacto.whatsapp) {
-  canales.push({
-    etiqueta: 'WhatsApp',
-    href: `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`,
-    externo: true,
-  });
-}
-if (contacto.email) {
-  canales.push({ etiqueta: contacto.email, href: `mailto:${contacto.email}` });
-}
-if (contacto.linkedin) {
-  // La URL de LinkedIn lleva `ó`: se percent-encodea para un href válido.
-  canales.push({ etiqueta: 'LinkedIn', href: encodeURI(contacto.linkedin), externo: true });
-}
+const whatsappHref = contacto.whatsapp
+  ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
+  : null;
 ---
 <Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta.">
-  <div class="pagina">
-    <header class="cabeza">
-      <h1>Lina Paola Solórzano Prieto</h1>
-      <p>Arquitecta.</p>
-      <p>
-        El lab reúne las preguntas abiertas de su investigación declarativa
-        con IA. <a href="/lab/">Ver el lab</a>.
-      </p>
+  <div class="pagina-sobre dossier">
+    <header class="apertura">
+      <div class="quien">
+        <p class="kicker">Sobre</p>
+        <h1>Lina Paola Solórzano Prieto</h1>
+        <p class="rol">Arquitecta</p>
+        <dl class="ficha">
+          <div>
+            <dt>Formación</dt>
+            <dd>Arquitectura, Universidad La Gran Colombia, 2022</dd>
+          </div>
+          <div>
+            <dt>Hoy</dt>
+            <dd>Especialización en diseño y creación con IA, en curso</dd>
+          </div>
+          <div>
+            <dt>Portafolio</dt>
+            <dd>atmosferas.xyz</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="presentacion">
+        <p>
+          Lina Paola Solórzano Prieto es arquitecta. Su proyecto de grado en la
+          Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
+          un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
+          resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
+          Hoy investiga la arquitectura declarativa asistida por IA, una práctica en
+          la que la arquitecta declara intenciones en lenguaje natural y un agente
+          las traduce en código y geometría, manteniendo el juicio de diseño del
+          lado humano.
+        </p>
+      </div>
     </header>
 
-    <section class="presentacion">
-      <p>
-        Lina Paola Solórzano Prieto es arquitecta. Su proyecto de grado en la
-        Universidad La Gran Colombia (2022) fue <em>Revitalización San Bernardo</em>:
-        un plan de mejoramiento integral del hábitat para diez manzanas del barrio,
-        resuelto en norma, cuantías y cinco tipologías de vivienda progresiva.
-        Hoy investiga la arquitectura declarativa asistida por IA, una práctica en
-        la que la arquitecta declara intenciones en lenguaje natural y un agente
-        las traduce en código y geometría, manteniendo el juicio de diseño del
-        lado humano.
-      </p>
-    </section>
+    <SeccionEditorial id="obra-lab" titulo="Obra y lab">
+      <ul class="dupla">
+        <li>
+          <a class="tarjeta" href="/obra/san-bernardo/">
+            <Image
+              src={panelObra}
+              alt="Panel 1 de la entrega de San Bernardo: conceptualización proyectual"
+              widths={[400, 800, 1200]}
+              sizes="(max-width: 720px) 100vw, 36rem"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tarjeta-nombre">Revitalización San Bernardo</span>
+            <span class="tarjeta-nota">Obra · plan de mejoramiento integral del hábitat</span>
+          </a>
+        </li>
+        <li>
+          <a class="tarjeta" href="/lab/arquitectura-declarativa/">
+            <img
+              src={cajonLab.src}
+              alt="Cajetín del dossier: Investigación, Practicar, Evidencia y Entregables"
+              width={cajonLab.width}
+              height={cajonLab.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tarjeta-nombre">Arquitectura declarativa</span>
+            <span class="tarjeta-nota">Lab · dossier de investigación en curso</span>
+          </a>
+        </li>
+      </ul>
+    </SeccionEditorial>
 
     {contacto.postura && (
-      <section>
-        <h2>Postura</h2>
+      <SeccionEditorial id="postura" titulo="Postura">
         <p>{contacto.postura}</p>
-      </section>
+      </SeccionEditorial>
     )}
 
     {contacto.cv && contacto.cv.length > 0 && (
-      <section>
-        <h2>CV</h2>
+      <SeccionEditorial id="cv" titulo="CV">
         <ul class="cv">
           {contacto.cv.map((entrada) => (
             <li>
@@ -67,24 +95,21 @@ if (contacto.linkedin) {
             </li>
           ))}
         </ul>
-      </section>
+      </SeccionEditorial>
     )}
 
-    <section class="lecturas">
-      <h2>Lecturas</h2>
-      <ul class="lecturas-lista">
-        <li>
-          <span class="titulo"><em>La arquitectura de la felicidad</em></span>
-          <span class="detalle">Alain de Botton · 2006</span>
-          <p>
-            Los edificios no son neutrales: hablan de las cualidades y de la vida
-            que quienes los habitan esperan alcanzar. La arquitectura puede
-            enunciar —o contradecir— la clase de vida que se desea vivir.
-          </p>
-        </li>
-      </ul>
+    <SeccionEditorial id="lecturas" titulo="Lecturas">
+      <article class="destacada">
+        <p class="titulo"><em>La arquitectura de la felicidad</em></p>
+        <p class="detalle">Alain de Botton · 2006</p>
+        <p>
+          Los edificios no son neutrales: hablan de las cualidades y de la vida
+          que quienes los habitan esperan alcanzar. La arquitectura puede
+          enunciar —o contradecir— la clase de vida que se desea vivir.
+        </p>
+      </article>
       <h3>En su investigación</h3>
-      <ul class="lecturas-lista">
+      <ul class="trio">
         <li>
           <span class="titulo">Understanding Design Rationale and Intent through Natural Language Processing analysis: A search for Consensus</span>
           <span class="detalle">Simon Wyke y Søren Munch Lindhard · 2025 · <a href="https://doi.org/10.36680/j.itcon.2025.026" target="_blank" rel="noopener">doi.org</a></span>
@@ -113,80 +138,137 @@ if (contacto.linkedin) {
           </p>
         </li>
       </ul>
-    </section>
+    </SeccionEditorial>
 
-    {(contacto.foto || canales.length > 0) && (
-      <section id="contacto" class="contacto">
-        <h2>Contacto</h2>
-        <div class="ficha">
-          {contacto.foto && (
-            <Image
-              src={contacto.foto}
-              alt="Lina Paola Solórzano Prieto"
-              widths={[320, 640]}
-              sizes="(max-width: 480px) calc(100vw - 32px), 320px"
-            />
-          )}
-          {canales.length > 0 && (
-            <ul class="canales">
-              {canales.map((canal) => (
-                <li>
-                  {canal.externo ? (
-                    <a class="enlace" href={canal.href} target="_blank" rel="noopener">{canal.etiqueta}</a>
-                  ) : (
-                    <a class="enlace" href={canal.href}>{canal.etiqueta}</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-    )}
+    <SeccionEditorial id="contacto" titulo="Contacto">
+      <div class="tira-contacto">
+        {whatsappHref && (
+          <a class="boton-ladrillo" href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+        )}
+        {contacto.email && (
+          <p class="correo">
+            <a id="correo-valor" href={`mailto:${contacto.email}`}>{contacto.email}</a>
+            <button type="button" id="copiar-correo">Copiar</button>
+            <span class="estado-copia" id="estado-correo" aria-live="polite"></span>
+          </p>
+        )}
+      </div>
+    </SeccionEditorial>
   </div>
 </Base>
 
+<script>
+const boton = document.querySelector('#copiar-correo');
+boton?.addEventListener('click', async () => {
+  const estado = document.querySelector('#estado-correo');
+  const correo = (document.querySelector('#correo-valor')?.textContent ?? '').trim();
+  try {
+    await navigator.clipboard.writeText(correo);
+    if (estado) estado.textContent = 'Copiado';
+  } catch {
+    const seleccion = window.getSelection();
+    seleccion?.removeAllRanges();
+    const nodo = document.querySelector('#correo-valor');
+    if (nodo) seleccion?.selectAllChildren(nodo);
+    if (estado) estado.textContent = 'Correo seleccionado; copia con tu teclado.';
+  }
+});
+</script>
+
 <style>
-  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-4); }
-  .cabeza { display: grid; gap: var(--espacio-2); }
-  .cabeza p { margin: 0; }
+  .pagina-sobre { margin: 0; padding: var(--espacio-4) 0 var(--espacio-6); display: grid; gap: var(--espacio-5); }
+  .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0 0 var(--espacio-2); text-transform: uppercase; letter-spacing: 0.08em; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
-  h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
-  section { display: grid; gap: var(--espacio-2); }
-  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+  .rol { font-size: var(--tipo-4); color: var(--tinta-2); margin: var(--espacio-1) 0 0; }
+  .apertura { display: grid; gap: var(--espacio-4); align-content: start; }
+  .quien { display: grid; gap: 0; align-content: start; min-width: 0; }
+  .presentacion p { margin: 0; }
+  .ficha {
+    margin: var(--espacio-3) 0 0;
+    padding: 0;
+    display: grid;
+    border: var(--plumilla-050) solid var(--tinta);
+    background: var(--papel);
+  }
+  .ficha > div { display: grid; gap: 0.25rem; padding: var(--espacio-2); }
+  .ficha > div + div { border-top: var(--plumilla-025) solid var(--tinta-3); }
+  .ficha dt { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ficha dd { margin: 0; }
+  .dupla { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-3); }
+  .tarjeta {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--tinta);
+    text-decoration: none;
+    border-top: var(--plumilla-050) solid var(--tinta);
+    padding-top: var(--espacio-2);
+  }
+  .tarjeta img { width: 100%; height: 12rem; object-fit: cover; display: block; border: var(--plumilla-025) solid var(--tinta-2); }
+  .tarjeta-nombre { font-size: var(--tipo-3); }
+  .tarjeta-nota { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .tarjeta:hover .tarjeta-nombre { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
   .cv { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
   .cv li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
   .cv .titulo { font-size: var(--tipo-3); }
   .cv .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
-  .presentacion p { margin: 0; }
-  .lecturas h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
-  .lecturas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-2); }
-  .lecturas-lista li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
-  .lecturas-lista .titulo { font-size: var(--tipo-3); }
-  .lecturas-lista .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
-  .lecturas-lista p { margin: 0; }
-  .contacto {
-    scroll-margin-top: var(--espacio-4);
-    padding: var(--espacio-3);
-    background: var(--papel);
-    border-top: var(--plumilla-050) solid var(--tinta);
-  }
-  .ficha { display: grid; gap: var(--espacio-3); }
-  .canales {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .destacada {
     display: grid;
-    gap: var(--espacio-2);
+    gap: 0.25rem;
+    border-top: var(--plumilla-050) solid var(--acento);
+    padding-top: var(--espacio-2);
   }
-  .enlace {
+  .destacada .titulo, .trio .titulo { font-size: var(--tipo-3); }
+  .destacada .detalle, .trio .detalle { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  .destacada p, .trio p { margin: 0; }
+  h3 { font-weight: 400; font-size: var(--tipo-3); margin: var(--espacio-2) 0 0; }
+  .trio { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-3); }
+  .trio li { display: grid; gap: 0.25rem; border-top: var(--plumilla-025) solid var(--tinta-3); padding-top: var(--espacio-1); }
+  .tira-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2) var(--espacio-3);
+    align-items: center;
+    border: var(--plumilla-050) solid var(--tinta);
+    background: var(--papel);
+    padding: var(--espacio-3);
+  }
+  .boton-ladrillo {
     font-family: var(--mono);
     font-size: var(--tipo-3);
-    color: var(--tinta);
-    overflow-wrap: anywhere;
+    /* Ladrillo oscurecido al 88 %: mismo matiz, contraste ≥4,5:1 con papel (AA). */
+    background: color-mix(in srgb, var(--ladrillo) 88%, black);
+    color: var(--papel);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
-  .enlace:hover { text-decoration-color: var(--acento); }
-  @media (min-width: 768px) {
-    .ficha { grid-template-columns: minmax(12rem, 1fr) 1.4fr; align-items: start; }
+  .boton-ladrillo:hover, .boton-ladrillo:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .correo { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-family: var(--mono); font-size: var(--tipo-2); }
+  .correo a { color: var(--tinta); overflow-wrap: anywhere; }
+  .correo button {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    background: none;
+    border: var(--plumilla-025) solid var(--tinta);
+    color: var(--tinta);
+    padding: 0.4rem 0.8rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .correo button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .estado-copia { font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+  a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 0.2em; }
+  @media (min-width: 720px) {
+    .dupla { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .trio { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .apertura { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--espacio-4); }
+    .quien { grid-column: 1 / 6; }
+    .presentacion { grid-column: 6 / 13; align-self: start; }
   }
 </style>

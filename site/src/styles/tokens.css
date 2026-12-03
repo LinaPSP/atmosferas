@@ -43,8 +43,10 @@
   --tipo-5: 2rem;
   --tipo-6: 3rem;
   --tipo-7: 4.5rem;
-  /* Medida: longitud máxima de línea */
-  --medida-linea: 65ch;
+  /* Medida: longitud máxima de línea (~68 caracteres de texto corrido) */
+  --medida-linea: 68ch;
+  /* Contenedor único del sitio (una sola columna centrada en cada página) */
+  --ancho-pagina: 76rem;
 
   /* Breakpoints (documentación; los @media usan los px literales) */
   --bp-movil: 480px;

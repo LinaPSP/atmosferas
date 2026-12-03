@@ -1,0 +1,111 @@
+/* Contenedor único y rejilla editorial (12 columnas desde 1100 px).
+   El <main> de Base.astro es el contenedor de cada página: 76 rem centrado
+   con los gutters del sitio. La fila interior del header, el cajetín, cada
+   cuerpo y la fila interior del footer comparten sus bordes exteriores. */
+
+main {
+  max-width: var(--ancho-pagina);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+
+/* Sección editorial: rótulo al margen y contenido al lado.
+   Bajo 1100 px se apila en una columna, como hasta ahora. */
+.seccion-editorial {
+  display: grid;
+  gap: var(--espacio-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.rotulo-seccion {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--tipo-1);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-2);
+  overflow-wrap: anywhere;
+}
+
+.cuerpo-seccion {
+  display: grid;
+  gap: var(--espacio-2);
+  align-content: start;
+  min-width: 0;
+}
+
+/* El texto corrido guarda la medida; láminas, tablas, blueprints,
+   tarjetas y secciones del manual usan el ancho de la zona 4–12. */
+.cuerpo-seccion > p,
+.cuerpo-seccion > ul,
+.cuerpo-seccion > ol,
+.cuerpo-seccion > blockquote,
+.cuerpo-seccion > dl {
+  max-width: var(--medida-linea);
+}
+
+.cuerpo-seccion > .lamina,
+.cuerpo-seccion > .tabla-desborde,
+.cuerpo-seccion > .lamina-ancha,
+.cuerpo-seccion > .tarjetas,
+.cuerpo-seccion > .flujo,
+.cuerpo-seccion > ul.tarjetas,
+.cuerpo-seccion > ol.flujo,
+.cuerpo-seccion > ul.dupla,
+.cuerpo-seccion > ul.trio {
+  max-width: 100%;
+}
+
+@media (min-width: 1100px) {
+  .seccion-editorial {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--espacio-4);
+  }
+
+  .rotulo-seccion {
+    grid-column: 1 / 4;
+    position: sticky;
+    top: var(--espacio-4);
+    align-self: start;
+    /* El rótulo pegado no tapa el título al navegar por ancla. */
+    scroll-margin-top: var(--espacio-4);
+  }
+
+  .cuerpo-seccion {
+    grid-column: 4 / 13;
+  }
+}
+
+/* Apertura del /lab/: el principio en 1–5, las líneas en 6–12. */
+.lab-apertura {
+  display: grid;
+  gap: var(--espacio-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.lab-lineas {
+  display: grid;
+  gap: var(--espacio-3);
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .lab-apertura {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--espacio-4);
+  }
+
+  .lab-principio {
+    grid-column: 1 / 6;
+  }
+
+  .lab-lineas {
+    grid-column: 6 / 13;
+  }
+}

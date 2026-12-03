@@ -1,0 +1,15 @@
+---
+/* Una sección editorial: el encabezado como rótulo al margen (columnas 1–3,
+   mono, sticky) y el contenido en las columnas 4–12. Bajo 1100 px se apila. */
+
+interface Props {
+  id: string;
+  titulo: string;
+}
+
+const { id, titulo } = Astro.props;
+---
+<section class="seccion-editorial" aria-labelledby={id}>
+  <h2 id={id} class="rotulo-seccion">{titulo}</h2>
+  <div class="cuerpo-seccion"><slot /></div>
+</section>
