@@ -120,8 +120,8 @@ for (const slug of slugs) {
   const texto = readFileSync(origen, 'utf8');
   const lineas = texto.split('\n');
   let cuerpo = lineas[0].startsWith('# ') ? lineas.slice(1).join('\n').trimStart() : texto;
-  // El sitio no publica bitácora.yaml ni sus entradas; conserva las citas a S04/recap y S04@mm:ss.
-  cuerpo = cuerpo.replace(/,?\s*entradas? [0-9–\- y,]+ de la bitácora S04/g, '');
+  // El sitio no publica bitácora.yaml ni sus entradas; conserva las citas a SNN/recap y SNN@mm:ss.
+  cuerpo = cuerpo.replace(/,?\s*entradas? [0-9–\- y,]+ de la bitácora S\d\d/g, '');
   mkdirSync(resolve(evidenciaDestino, slug), { recursive: true });
   writeFileSync(resolve(evidenciaDestino, slug, 'evidencia.md'), cuerpo.endsWith('\n') ? cuerpo : `${cuerpo}\n`, 'utf8');
   conEvidencia += 1;
@@ -134,8 +134,13 @@ for (const f of readdirSync(skillsDestino)) {
     rmSync(resolve(skillsDestino, f));
   }
 }
+// La licencia MIT de las skills viaja con ellas (declarar/skills/LICENSE).
+const licenciaSkills = resolve(skillsOrigen, 'LICENSE');
+if (existsSync(licenciaSkills)) cpSync(licenciaSkills, resolve(evidenciaDestino, 'LICENSE'));
+
 // Limpieza: desaparecen las carpetas de evidencia de skills eliminadas.
 for (const f of readdirSync(evidenciaDestino)) {
+  if (!statSync(resolve(evidenciaDestino, f)).isDirectory()) continue;
   if (!slugs.includes(f)) {
     rmSync(resolve(evidenciaDestino, f), { recursive: true, force: true });
   }

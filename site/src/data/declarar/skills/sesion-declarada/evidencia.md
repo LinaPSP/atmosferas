@@ -19,3 +19,11 @@ Arranque por partes. Lina declaró: «Vamos a trabajar en una área próxima de 
 Pendientes caídos en silencio. Lina declaró: «Estamos hablando que los pendientes P4 a P12 están ligados a los parámetros de fachada…» (S04@10:07). Según la cuenta del propio modelo, P4, P5 y P6 desaparecieron de la lista en V05, lo que contradice la regla de que nada se pierde entre versiones (S04/recap).
 
 Término nuevo, sentido fijado. Lina declaró: «cuando me refiero a parchadas si puede ser un alzado que es sinónimo» (S04@12:13). Cada término nuevo («5 m», «fachada», «contexto», «mobiliario, sí», «render») pidió una vuelta extra hasta quedar fijado; según la cuenta del propio modelo, definir el término cuando aparece por primera vez habría ahorrado esas vueltas (S04/recap).
+
+Terreno sin el sí. Lina declaró: «tenemos una georreferenciación de una parcelación o lote en una vereda o localización llamada San José correspondiente al municipio de Sopó» (S05@05:49). Según la cuenta del propio modelo, bajó el terreno sin el sí explícito al punto; el relieve salió casi plano (3 m en 300 m) y se lo dijo a Lina, que pidió curvas cada 2 m y después la reubicación (S05/recap).
+
+Delegación a recomendación. Lina declaró: «puedo delegarte esa tarea a tu recomendación» (S05@18:38). La indagación delegada devolvió que no hay catastro abierto ni topografía más fina que 30 m para Sopó; el agente propuso la ladera B y Lina la aprobó, y el punto inicial se descartó (S05/recap).
+
+Rejilla que no manda. Lina declaró: «el objetivo no es que se rija a esta cuadrilla, a esta rejilla, a estos ejes» (S05@46:38) y «vamos a trabajar en un área máxima de 110 metros cuadrados construidos cubiertos» (S05@47:30). Los ejes se ajustan al programa con una modulación que funcione para viga-columna y el tope queda fijado en la ficha (S05/recap).
+
+Cierre sin respuesta en la conversación. Lina declaró: «ya con esto haríamos finalizado el proyecto de vivienda» (S05/p2@51:18). Según la cuenta del propio modelo, la pregunta de organicidad no tuvo respuesta en la conversación y las palabras de cierre de Lina están en el audio final (S05/recap).

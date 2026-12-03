@@ -7,3 +7,7 @@ Proponer en abierto. Lina declaró: «2.12 es el área de la sección que tendr�
 Preguntar dibujando. Lina declaró: «se le solicitó al modelo también en una primera aproximación a una fachada con los elementos arquitectónicos que se deben presentar» (S04@10:07). La fachada no se dibujó por faltar alturas y vista, y la duda se preguntó en texto (a/b/c); según la cuenta del propio modelo, en V03 y V04 la duda podía resolverse mostrando las dos opciones dibujadas, y los «continuemos» de Lina fueron la señal de que había preguntado de más (S04/recap).
 
 Un problema por turno. Según la cuenta del propio modelo, los mensajes se acortan a una lectura, un dibujo y una pregunta, porque a veces marcó varios problemas en un mismo turno cuando la regla era uno por vez (S04/recap).
+
+Intervalo sin fijar. Lina declaró: «que lo fijemos nosotros a cada dos metros… curvas de nivel intermedia» (S05@11:32). Según la cuenta del propio modelo, preguntó entre 2 m y 0,50 m, la pregunta quedó sin respuesta y en la ladera nueva quedó como supuesto suyo 1 m con índice cada 5 m; la regla de fondo se fija con Lina antes de seguir (S05/recap).
+
+Grados, no porcentaje. Lina declaró: «revisa lo por favor y sugiéreme una… inclinación adecuada» (S05/p2@27:39) y «la inclinación de 15 grados, muy bien» (S05/p2@31:29). Según la cuenta del propio modelo, propuso 15 %, Lina respondió 15 grados y aplicó 15°; la propuesta va en la unidad que usa Lina (S05/recap).

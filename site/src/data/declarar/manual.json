@@ -314,7 +314,9 @@
       "S02/lecciones",
       "S03@02:03",
       "S04@03:28",
-      "S04/recap"
+      "S04/recap",
+      "S05@09:16",
+      "S05/recap"
     ],
     "secciones": [
       {
@@ -335,7 +337,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Lina declaró la modulación y los ejes (<code>S02@05:16</code>) y después tuvo que fijar la medida real, 12 metros lineales de A a E, y pedir que se ajustaran las áreas (<code>S02@11:22</code>, S02/recap). Con la regla fijada, los números que Lina dictó después ubicaron cada sección sin nuevas cuentas (<code>S02@13:47</code>, S02/recap).</p><p>En S04 pasó lo contrario: Lina condicionó la grilla («En respuesta a los datos solicitados se va a condicionar una grilla», <code>S04@03:28</code>) y ordenó trazar sobre ella los ejes longitudinales y transversales con su metraje lineal («Con base a esta grilla vamos a empezar a trabajar entonces los ejes longitudinales», <code>S04@03:57</code>), pero la ficha completa nunca se dictó. El modelo reconoce: «Pedí solo la grilla, y la ficha de reglas nunca llegó: por eso cada medida constructiva quedó provisional hasta el final» (S04/recap); los pendientes P4, P5 y P6 (ficha de reglas, nombres, croquis) se dejaron caer en silencio (S04/recap).</p>"
+        "html": "<p>Lina declaró la modulación y los ejes (<code>S02@05:16</code>) y después tuvo que fijar la medida real, 12 metros lineales de A a E, y pedir que se ajustaran las áreas (<code>S02@11:22</code>, S02/recap). Con la regla fijada, los números que Lina dictó después ubicaron cada sección sin nuevas cuentas (<code>S02@13:47</code>, S02/recap).</p><p>En S04 pasó lo contrario: Lina condicionó la grilla («En respuesta a los datos solicitados se va a condicionar una grilla», <code>S04@03:28</code>) y ordenó trazar sobre ella los ejes longitudinales y transversales con su metraje lineal («Con base a esta grilla vamos a empezar a trabajar entonces los ejes longitudinales», <code>S04@03:57</code>), pero la ficha completa nunca se dictó. El modelo reconoce: «Pedí solo la grilla, y la ficha de reglas nunca llegó: por eso cada medida constructiva quedó provisional hasta el final» (S04/recap); los pendientes P4, P5 y P6 (ficha de reglas, nombres, croquis) se dejaron caer en silencio (S04/recap).</p><p>En S05 la ficha se dictó con el registro gráfico incluido: «registro de gráfico y entrega, escala de grises, grosores por capa, acotados» (<code>S05@09:16</code>), con localización 1:500 y panel 1 con propuesta de renderizado de maqueta (<code>S05@09:24</code>, S05/recap). La ficha del proyecto guardó esas reglas y las actualizaciones del terreno (S05/recap).</p>"
       }
     ]
   },
@@ -468,7 +470,9 @@
       "S03@09:11",
       "S03/recap",
       "S04@19:27",
-      "S04/recap"
+      "S04/recap",
+      "S05@09:16",
+      "S05/recap"
     ],
     "secciones": [
       {
@@ -489,7 +493,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Según su narración, las versiones anteriores salían en un lenguaje colorido y fuerte que pedía correcciones de forma, estética y color (<code>S03@05:12</code>, <code>S03@07:35</code>). Según el recap, el panel final salió monocromático, con memoria en 4 pasos y explotada en 4 capas (S03/recap). En S04 el registro se declaró dentro del pedido: «maneja escala de grises con intensidad de línea, línea segmentada y la explicación y el nombre de cada elemento que vas a trabajar» (<code>S04@19:27</code>, S04/recap).</p>"
+        "html": "<p>Según su narración, las versiones anteriores salían en un lenguaje colorido y fuerte que pedía correcciones de forma, estética y color (<code>S03@05:12</code>, <code>S03@07:35</code>). Según el recap, el panel final salió monocromático, con memoria en 4 pasos y explotada en 4 capas (S03/recap). En S04 el registro se declaró dentro del pedido: «maneja escala de grises con intensidad de línea, línea segmentada y la explicación y el nombre de cada elemento que vas a trabajar» (<code>S04@19:27</code>, S04/recap).</p><p>En S05 el registro quedó en la ficha desde el arranque: «registro de gráfico y entrega, escala de grises, grosores por capa, acotados» (<code>S05@09:16</code>), y la escena a color con vanos, ocres y zócalo de piedra llegó después como materialidad aprobada (S05/recap).</p>"
       }
     ]
   },
@@ -651,7 +655,10 @@
     "estado": "propuesta",
     "evidencia": [
       "S04@34:54",
-      "S04/recap"
+      "S04/recap",
+      "S05@11:32",
+      "S05@18:38",
+      "S05/recap"
     ],
     "secciones": [
       {
@@ -672,7 +679,7 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>Lina sometió a prueba el arranque en +0.76 para respetar la altura libre de 5 metros (<code>S04@34:54</code>) y en el turno siguiente lo cerró: trasladar el concepto no pide una estructura robusta, así está bien y funciona (<code>S04@35:39</code>, S04/recap).</p>"
+        "html": "<p>Lina sometió a prueba el arranque en +0.76 para respetar la altura libre de 5 metros (<code>S04@34:54</code>) y en el turno siguiente lo cerró: trasladar el concepto no pide una estructura robusta, así está bien y funciona (<code>S04@35:39</code>, S04/recap).</p><p>En S05 se ven las dos caras. Lina fijó el intervalo —«el que lo fijemos nosotros a cada dos metros» (<code>S05@11:32</code>)— y la pregunta del agente entre 2 m y 0,50 m quedó sin respuesta; el intervalo aplicado quedó como supuesto del agente (S05/recap). En cambio la reubicación sí se delegó con criterio en el mismo turno: «puedo delegarte esa tarea a tu recomendación» (<code>S05@18:38</code>), y el trabajo siguió sobre la sugerencia aprobada (S05/recap).</p>"
       }
     ]
   },
@@ -723,7 +730,10 @@
     "estado": "propuesta",
     "evidencia": [
       "S04@56:31",
-      "S04/recap"
+      "S04/recap",
+      "S05@09:16",
+      "S05/p2@50:53",
+      "S05/recap"
     ],
     "secciones": [
       {
@@ -744,7 +754,119 @@
       },
       {
         "titulo": "En la sesión",
-        "html": "<p>El tamaño del panel se declaró irrelevante sobre la marcha (<code>S04@56:31</code>) y el render con ambientación, fitotectura, figura humana y prioridad en la materialidad se pidió al final, con el panel ya compuesto (<code>S04@57:17</code>, S04/recap).</p>"
+        "html": "<p>El tamaño del panel se declaró irrelevante sobre la marcha (<code>S04@56:31</code>) y el render con ambientación, fitotectura, figura humana y prioridad en la materialidad se pidió al final, con el panel ya compuesto (<code>S04@57:17</code>, S04/recap).</p><p>En S05 el formato se acordó al inicio —«registro de gráfico y entrega… localización sí 1 500… panel 1 y propuesta renderizado maqueta» (<code>S05@09:16</code>, <code>S05@09:24</code>)— y el cierre compiló todo en un libro: «plantas cortes alzados y fachadas los pongas… en lenguaje técnico arquitectónico y anexemos al finalizar los renders como material adicional» (S05/p2@50:53, S05/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "21",
+    "slug": "delegar-con-criterio",
+    "titulo": "Delegar con criterio: qué se delega y con qué se decide",
+    "tipo": "patron",
+    "fase": "F1",
+    "situacion": "arrancar",
+    "pregunta": "¿Cómo delego una decisión en el agente sin soltar el criterio?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S05@18:38",
+      "S05/recap",
+      "S05/manifiesto"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Delegar nombra la tarea y el criterio con que el agente decide: qué investiga, qué sugiere y sobre qué se sigue trabajando. Delegar sin criterio deja la decisión flotando hasta que alguien la apruebe.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«puedo delegarte esa tarea a tu recomendación» (<code>S05@18:38</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Te delego [la tarea]: investiga [dónde] y sugiere [qué]. Mi criterio es [__]. Trabajamos sobre tu sugerencia una vez aprobada».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La reubicación pedía un terreno con topografía más definida y Lina la puso en manos del agente con su recomendación como criterio (S05/recap). Delegado así, el trabajo siguió sobre la sugerencia una vez aprobada, sin rondas de ida y vuelta sobre el sitio.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina pidió la alternativa con mayor información topográfica y delegó la reubicación: «entonces te pido que lo sugieras y empezamos… a trabajar con el emplazamiento en la sugerencia del nuevo emplazamiento» (<code>S05@18:53</code>, S05/recap). Después aprobó la medida sugerida: «la medida que sugieres con 60… metros por 60 si está bien» (<code>S05@21:11</code>, S05/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "22",
+    "slug": "corregir-en-rondas-sobre-el-lienzo",
+    "titulo": "Corregir en rondas sobre el lienzo, cada marca con su color",
+    "tipo": "patron",
+    "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo corrijo el dibujo con el agente sin perder lo ya aprobado?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S05@26:52",
+      "S05/p2@00:28",
+      "S05/recap",
+      "S05/manifiesto"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Cada corrección se raya sobre el dibujo compartido, en rondas: lo que no cambia se declara fijo y cada tipo de marca lleva su color. Rayado por rondas, lo aprobado queda protegido y cada vuelta trae pocos cambios.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«vamos a rayar este plano como se haría en la práctica… arquitectónica» (<code>S05@26:52</code>)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Ronda [__] sobre el lienzo: en verde [circulaciones fijas, lo que no cambia], en rojo [límites hasta dónde llega cada zona], en azul [lo que no funciona y se mueve]. Lo aprobado en rondas anteriores no se toca».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La primera ronda fijó la zonificación sobre el dibujo y la segunda las circulaciones en verde como lo que no puede cambiar, con límites en rojo y espacios sin uso en azul (S05/recap). Con lo fijo declarado por colores, cada ronda ajustó poco y el dibujo avanzó sin devolverse.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>La primera ronda rayó la zonificación como se hace en la práctica (<code>S05@26:52</code>, S05/recap). La segunda ordenó los ajustes sobre la planta: «voy a realizar estas marcas dentro de esta planta» (S05/p2@00:59), con las circulaciones en verde, los límites en rojo y los espacios sin uso en azul, y pidió el volumétrico para revisar (S05/p2@05:39, S05/recap). La tercera extendió las habitaciones hasta el muro de los estudios y fijó la cubierta a dos aguas (S05/p2@21:39, S05/recap).</p>"
+      }
+    ]
+  },
+  {
+    "numero": "23",
+    "slug": "lo-propuesto-se-aprueba-en-voz-alta",
+    "titulo": "Lo propuesto se aprueba o se ajusta en voz alta",
+    "tipo": "patron",
+    "fase": "F4",
+    "situacion": "corregir",
+    "pregunta": "¿Cómo respondo a lo que el agente propone sin que quede flotando?",
+    "estado": "propuesta",
+    "evidencia": [
+      "S05/p2@32:14",
+      "S05/p2@41:04",
+      "S05/recap"
+    ],
+    "secciones": [
+      {
+        "titulo": "La idea",
+        "html": "<p>Toda propuesta del agente se responde en voz alta: se aprueba con su nombre o se ajusta con medida y dirección. Lo propuesto sin respuesta queda flotando hasta el cierre.</p>"
+      },
+      {
+        "titulo": "Así se dijo",
+        "html": "<p>«si quieres teja de barro entonces aprobado» (S05/p2@32:14)</p>"
+      },
+      {
+        "titulo": "Así se entiende mejor",
+        "html": "<p>Propuesta: «Aprobado: [la teja de barro]. Ajustar: [la pérgola], más [pequeña y sobria], a [medida y posición]. Lo que no apruebo ni ajusto queda pendiente con su nombre».</p>"
+      },
+      {
+        "titulo": "Por qué",
+        "html": "<p>La teja que el agente sugirió quedó aprobada con su nombre y la fachada se trabajó con ella (S05/recap). La pérgola, en cambio, salió sobrepuesta y fuera de escala, y hubo que ajustarla con medida: más sobria y más pequeña (S05/p2@41:04, S05/recap). Nombrar qué se aprueba y qué se ajusta deja cada propuesta con su veredicto.</p>"
+      },
+      {
+        "titulo": "En la sesión",
+        "html": "<p>Lina aprobó la sugerencia —«tú me la sugieres… si quieres teja de barro entonces aprobado» (S05/p2@32:14)— y pidió la paleta en ocres con vanos grandes y acceso marcado (S05/p2@32:34, S05/recap). Después ajustó la pérgola: «está sobrepuesta… creo que está fuera de escala… más pequeña» (S05/p2@41:04), y quedó dentro del vano del patio por debajo del canal (S05/recap).</p>"
       }
     ]
   }
