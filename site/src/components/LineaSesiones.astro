@@ -1,5 +1,5 @@
 ---
-/* Línea de sesiones S01–S05 contra los momentos F1–F5 (informe, cap. metodología).
+/* Línea de sesiones S01–S06 contra los momentos F1–F5 (informe, cap. metodología).
    Cada sesión recorre los cinco momentos; el dibujo no inventa asignaciones.
    El equivalente textual vive en la página que lo incluye. */
 const sesiones = [
@@ -7,21 +7,22 @@ const sesiones = [
   { id: 'S02', linea1: 'S02 · Claude Opus 5.5 · chat web', linea2: 'Prompt A · exhaustivo' },
   { id: 'S03', linea1: 'S03 · Gemini · chat web', linea2: 'Prompt B · progresivo y trazable' },
   { id: 'S04', linea1: 'S04 · Claude · chat web', linea2: 'Prompt B · progresivo y trazable' },
-  { id: 'S05', linea1: 'S05 · agente de terminal', linea2: 'Nivel 2 · con skills' },
+  { id: 'S05', linea1: 'S05 · Claude Code · Opus 5.5', linea2: 'Nivel 2 · skills, subagentes, canopy' },
+  { id: 'S06', linea1: 'S06 · grafo canopy · sintética', linea2: 'Nivel 3 · intención → resultado' },
 ];
 const momentos = ['F1', 'F2', 'F3', 'F4', 'F5'];
 const filas = sesiones.map((_, i) => 110 + i * 80);
 ---
 <svg
   class="linea-sesiones"
-  viewBox="0 0 360 500"
+  viewBox="0 0 360 580"
   role="img"
   aria-labelledby="tl-titulo tl-desc"
   preserveAspectRatio="xMidYMid meet"
 >
-  <title id="tl-titulo">Línea de las cinco sesiones frente a los cinco momentos</title>
+  <title id="tl-titulo">Línea de las seis sesiones frente a los cinco momentos</title>
   <desc id="tl-desc">
-    Cinco filas, una por sesión de la S01 a la S05. Cada fila cruza la franja
+    Seis filas, una por sesión de la S01 a la S06. Cada fila cruza la franja
     de los momentos F1 a F5: ambiente, traducción, materialización 3D,
     curaduría y consolidación.
   </desc>
@@ -36,12 +37,12 @@ const filas = sesiones.map((_, i) => 110 + i * 80);
       x1={64 + i * 57}
       y1="28"
       x2={64 + i * 57}
-      y2="478"
+      y2="558"
       stroke="var(--tinta-3)"
       stroke-width="0.5"
     />
   ))}
-  <line x1="28" y1="66" x2="28" y2="462" stroke="var(--tinta)" stroke-width="1" />
+  <line x1="28" y1="66" x2="28" y2="542" stroke="var(--tinta)" stroke-width="1" />
   {sesiones.map((s, i) => (
     <g>
       <line x1="28" y1={filas[i]} x2="64" y2={filas[i]} stroke="var(--tinta)" stroke-width="1" />

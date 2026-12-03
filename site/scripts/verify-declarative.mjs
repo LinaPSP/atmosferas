@@ -87,7 +87,13 @@ const assertions = [
   [uno, 'href="/manual/arranque/"', '02 arranque tool link'],
   [uno, 'href="/manual/practicar/"', '02 practicar tool link'],
   [uno, 'href="/manual/laminas/"', '02 laminas link'],
-  [uno, 'Línea de las cinco sesiones frente a los cinco momentos', 'timeline caption'],
+  [uno, 'Línea de las seis sesiones frente a los cinco momentos', 'timeline caption'],
+  [uno, 'S05 · Claude Code · Opus 5.5', 'timeline S05 row'],
+  [uno, 'Nivel 2 · skills, subagentes, canopy', 'timeline S05 strategy'],
+  [uno, 'S06 · grafo canopy · sintética', 'timeline S06 row'],
+  [uno, 'Nivel 3 · intención → resultado', 'timeline S06 strategy'],
+  [uno, 'S06 · grafo de agentes canopy', 'session list S06'],
+  [uno, '4 de 6 sesiones', 'dossier session count'],
   [uno, 'Tubo del registro de cada sesión', 'pipeline caption'],
   [uno, 'Cómo funciona el servicio', 'blueprint section'],
   [uno, 'Cómo leer la lámina', 'blueprint reading heading'],
@@ -132,7 +138,7 @@ const assertions = [
   [sesiones, '/sesiones/s02/', 'sessions S02 link'],
   [sesiones, '/sesiones/s03/', 'sessions S03 link'],
   [sesiones, '/sesiones/s04/', 'sessions S04 link'],
-  [sesiones, 'S01 a S04 registradas; S05 pendiente.', 'sessions pending line'],
+  [sesiones, 'S01 a S04 registradas; S05 y S06 pendientes.', 'sessions pending line'],
   [s01, 'Gemini', 'S01 model'],
   [s01, 'chat web', 'S01 surface'],
   [s01, '2026-11-30', 'S01 date'],
@@ -204,6 +210,8 @@ const labAbsences = [
   [uno, 'id="preguntas"', 'old open questions'],
   [uno, 'Python → CAD', 'old layer wording'],
   [uno, 'Por escribir', 'Lina placeholder'],
+  [uno, 'Cinco sesiones de dibujo declarativo', 'old five-session paragraph'],
+  [sesiones, 'S05 pendiente.', 'old pending line'],
 ];
 for (const [html, unexpected, label] of labAbsences) {
   if (html.includes(unexpected)) throw new Error(`declarative: still present ${label} (${unexpected})`);
