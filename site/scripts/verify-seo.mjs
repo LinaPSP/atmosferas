@@ -175,7 +175,22 @@ for (const ruta of ['obra/san-bernardo/index.html', 'lab/arquitectura-declarativ
   }
 }
 for (const bloque of [...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]) {
-  void bloque;
+  try {
+    const doc = JSON.parse(bloque[1]);
+    const docs = Array.isArray(doc) ? doc : [doc];
+    const persona = docs.find((d) => d['@type'] === 'Person');
+    if (persona) {
+      const sameAs = Array.isArray(persona.sameAs) ? persona.sameAs.join(' ') : String(persona.sameAs ?? '');
+      if (!sameAs.includes('linkedin.com/in/lina-paola-sol')) {
+        fail('index.html: el JSON-LD Person no lista LinkedIn en sameAs');
+      }
+      if (!sameAs.includes('github.com/LinaPSP')) {
+        fail('index.html: el JSON-LD Person no lista GitHub en sameAs');
+      }
+    }
+  } catch {
+    // El parseo y su error ya se cubren en el chequeo general de JSON-LD.
+  }
 }
 const lds = pages.flatMap((page) =>
   [...readFileSync(page, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => ({ page: rel(page), cuerpo: m[1] })),
@@ -228,6 +243,10 @@ const favicon = join(dist, 'favicon.svg');
 if (!existsSync(favicon) || statSync(favicon).size < 100) {
   fail('falta dist/favicon.svg');
 }
+const ico = join(dist, 'favicon.ico');
+if (!existsSync(ico) || statSync(ico).size < 100) {
+  fail('falta dist/favicon.ico');
+}
 for (const [nombre, lado] of [['apple-touch-icon.png', 180], ['icon-512.png', 512]]) {
   const archivo = join(dist, nombre);
   if (!existsSync(archivo)) {
@@ -242,19 +261,35 @@ for (const [nombre, lado] of [['apple-touch-icon.png', 180], ['icon-512.png', 51
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
   const id = rel(page);
-  if (!/<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg"/.test(html)) {
-    fail(`${id}: sin enlace al favicon SVG`);
+  if (!/<link rel="icon" href="\/favicon\.ico\?v=2"[^>]*sizes="48x48"/.test(html)) {
+    fail(`${id}: sin enlace al favicon ICO versionado`);
   }
-  if (!/<link rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png"/.test(html)) {
-    fail(`${id}: sin enlace al apple touch icon`);
+  if (!/<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg\?v=2"/.test(html)) {
+    fail(`${id}: sin enlace al favicon SVG versionado`);
   }
-  if (!/<link rel="icon" type="image\/png"[^>]*href="\/icon-512\.png"/.test(html)) {
-    fail(`${id}: sin enlace al icono PNG 512`);
+  if (html.indexOf('/favicon.ico?v=2') > html.indexOf('/favicon.svg?v=2')) {
+    fail(`${id}: el enlace ICO debe ir antes que el SVG`);
+  }
+  if (!/<link rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png\?v=2"/.test(html)) {
+    fail(`${id}: sin enlace al apple touch icon versionado`);
+  }
+  if (!/<link rel="icon" type="image\/png"[^>]*href="\/icon-512\.png\?v=2"/.test(html)) {
+    fail(`${id}: sin enlace al icono PNG 512 versionado`);
   }
   if (!/<a class="marca" href="\/" aria-label="Atmósferas, inicio"[^>]*>/.test(html)) {
     fail(`${id}: header sin marca con nombre accesible`);
   } else if (!/<a class="marca"[^>]*>[\s\S]*?<svg[^>]*aria-hidden="true"[\s\S]*?<\/a>/.test(html)) {
     fail(`${id}: marca del header sin SVG decorativo`);
+  }
+}
+
+// 10. Marca vieja: el arco anterior no aparece en HTML ni SVG (trozos por partes).
+const arcoViejo = ['A22 22 0 0 1 82', ' 52'].join('');
+const arcoFavicon = ['A6 6 0 0 1 22', ' 14'].join('');
+for (const archivo of walk(dist).filter((p) => p.endsWith('.html') || p.endsWith('.svg'))) {
+  const texto = readFileSync(archivo, 'utf8');
+  if (texto.includes(arcoViejo) || texto.includes(arcoFavicon)) {
+    fail(`${rel(archivo)}: trae el arco anterior de la marca`);
   }
 }
 

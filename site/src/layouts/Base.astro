@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import '../styles/layout.css';
 import '../styles/fonts.css';
 import '../styles/borrador.css';
 import '../styles/dossier.css';
@@ -53,9 +54,10 @@ const jsonLd = Astro.props.jsonLd ?? [];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=2" />
     {jsonLd.map((bloque) => <script type="application/ld+json" set:html={JSON.stringify(bloque)} />)}
   </head>
   <body>

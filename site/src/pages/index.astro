@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import Lamina from '../components/Lamina.astro';
 import { Image } from 'astro:assets';
 import heroPlanta from '../assets/laminas/19-acuarela.webp';
+import { contacto } from '../data/contacto';
 const persona = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Lina Paola Solórzano Prieto',
   jobTitle: 'Arquitecta',
   url: 'https://atmosferas.xyz/',
-  sameAs: ['https://github.com/LinaPSP'],
+  sameAs: [...(contacto.github ? [contacto.github] : []), ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
 };
 const sitio = {
   '@context': 'https://schema.org',
@@ -30,7 +31,7 @@ const sitio = {
         src={heroPlanta}
         alt="Planta urbana general de la propuesta de revitalización de San Bernardo: dibujo en línea con los bloques H1 a H34, con manchas de acuarela procedural en ladrillo sobre los bloques nuevos, verde en el eje y gris azul en el cerro."
         widths={[375, 768, 1200, 2400]}
-        sizes="(max-width: 768px) 100vw, 72rem"
+        sizes="(max-width: 768px) 100vw, 76rem"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -62,10 +63,9 @@ const sitio = {
 
 <style>
   .hero {
-    --medida-linea: 72rem;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--espacio-4) var(--gutter) 0;
+    --lamina-max: 100%;
+    margin: 0;
+    padding: var(--espacio-4) 0 0;
   }
   .hero img {
     width: 100%;
@@ -74,9 +74,10 @@ const sitio = {
     display: block;
   }
   .firma {
-    max-width: var(--medida-linea);
     margin: 0 auto;
-    padding: var(--espacio-5) var(--gutter) 0;
+    padding: var(--espacio-5) 0 0;
+    text-align: center;
+    max-width: var(--medida-linea);
   }
   h1 {
     margin: 0;
@@ -90,9 +91,8 @@ const sitio = {
     color: var(--tinta-2);
   }
   .entradas {
-    max-width: 72rem;
-    margin: var(--espacio-5) auto var(--espacio-6);
-    padding: var(--espacio-3) var(--gutter);
+    margin: var(--espacio-5) 0 var(--espacio-6);
+    padding: var(--espacio-3) 0;
     display: grid;
     gap: 0 var(--espacio-4);
     /* Ruled entries over the drafting grid clash with it: a solid sheet. */

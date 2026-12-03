@@ -71,6 +71,13 @@ for (const [slug, fragmento] of Object.entries(evidencias)) {
   }
 }
 
+if (!catalogo.includes('https://github.com/LinaPSP/atmosferas/blob/main/site/public/skills/LICENSE')) {
+  throw new Error('skills: el catálogo no enlaza la LICENSE MIT en GitHub');
+}
+if (!catalogo.includes('MIT')) {
+  throw new Error('skills: el catálogo no declara la licencia MIT');
+}
+
 for (const vieja of ['lab/arquitectura-declarativa/skills', 'skills/recap-que-verifica']) {
   if (existsSync(join(dist, vieja))) throw new Error(`skills: la ruta vieja sigue construida (${vieja})`);
 }

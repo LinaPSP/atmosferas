@@ -5,9 +5,11 @@ import LineaSesiones from '../../../components/LineaSesiones.astro';
 import TuboRegistro from '../../../components/TuboRegistro.astro';
 import Blueprint from '../../../components/Blueprint.astro';
 import Lamina from '../../../components/Lamina.astro';
+import SeccionEditorial from '../../../components/SeccionEditorial.astro';
 import TablasServicio from '../../../components/TablasServicio.astro';
 import { getCollection } from 'astro:content';
 import { sesiones } from '../../../data/declarar/sesiones';
+import { contacto } from '../../../data/contacto';
 
 const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
 entradas.sort((a, b) => {
@@ -38,24 +40,25 @@ const investigacion = {
   <div class="dossier-pagina dossier">
     <TituloDossier actual="01" />
 
-    <header class="dossier-texto">
+    <header class="cabeza-dossier">
       <p class="kicker">Lab · Dossier · 01 Investigación</p>
       <h1>Arquitectura declarativa asistida por IA</h1>
       <p class="subtitulo">de dibujar a declarar</p>
       <p>El trabajo de campo está en curso y aquí no se adelantan resultados.</p>
+      {contacto.repositorio && (
+        <p class="fuente-abierta">Fuente abierta: <a href={contacto.repositorio} target="_blank" rel="noopener">el repositorio del sitio</a>.</p>
+      )}
     </header>
 
-    <section aria-labelledby="pregunta" class="dossier-texto">
-      <h2 id="pregunta">La pregunta</h2>
+    <SeccionEditorial id="pregunta" titulo="La pregunta">
       <blockquote>
         ¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de
         comenzar por el dibujo y comienza por declarar intenciones que un
         agente de IA traduce a código y geometría?
       </blockquote>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="objetivos" class="dossier-texto">
-      <h2 id="objetivos">Objetivos</h2>
+    <SeccionEditorial id="objetivos" titulo="Objetivos">
       <p class="fuente">Objetivo general del proyecto de grado:</p>
       <p>
         Formular una metodología de diseño arquitectónico declarativo asistido
@@ -71,10 +74,9 @@ const investigacion = {
         <li>Contrastar las combinaciones de modelo, herramienta y <i lang="en">skill</i> frente a lo declarado.</li>
         <li>Sistematizar los hallazgos en un manual de lenguaje, un paquete de <i lang="en">skills</i> y una metodología.</li>
       </ol>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="capas" class="dossier-texto">
-      <h2 id="capas">Las dos capas</h2>
+    <SeccionEditorial id="capas" titulo="Las dos capas">
       <p>
         Arquitectura declarativa es la práctica de redactar primero lo que un
         espacio debe cumplir, en palabras que la arquitecta puede revisar y que
@@ -93,28 +95,26 @@ const investigacion = {
         </tbody>
       </table>
       </div>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="alcance" class="dossier-texto">
-      <h2 id="alcance">Qué queda fuera</h2>
+    <SeccionEditorial id="alcance" titulo="Qué queda fuera">
       <p>
         Quedan fuera el cálculo estructural, la radicación ante curaduría y la
         comparación entre marcas.
       </p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="sesiones">
-      <h2 id="sesiones">Cómo corre la investigación</h2>
+    <SeccionEditorial id="sesiones" titulo="Cómo corre la investigación">
       <div class="dossier-texto">
       <p>
-        Cinco sesiones de dibujo declarativo —S01 a S05— cruzan los cinco
+        Seis sesiones de dibujo declarativo —S01 a S06— cruzan los cinco
         momentos del servicio: F1 Vibe, F2 traducción, F3 materialización
         3D, F4 curaduría y F5 consolidación.
       </p>
       </div>
       <Lamina
         numero="1"
-        titulo="Línea de las cinco sesiones frente a los cinco momentos"
+        titulo="Línea de las seis sesiones frente a los cinco momentos"
         fuente="informe, capítulo de metodología"
       >
         <LineaSesiones />
@@ -123,10 +123,9 @@ const investigacion = {
         {sesiones.map((s) => (<li>{ficha(s)}</li>))}
       </ul>
       <p class="dossier-texto">Las sesiones registradas tienen ficha de evidencia.</p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="registro">
-      <h2 id="registro">Cómo se registra</h2>
+    <SeccionEditorial id="registro" titulo="Cómo se registra">
       <div class="dossier-texto">
       <p>
         Cada sesión grabada se transcribe, se asienta como una entrada de la
@@ -147,10 +146,9 @@ const investigacion = {
         <li>Bitácora: una entrada por sesión.</li>
         <li>Manual de lenguaje y paquete de <i lang="en">skills</i>.</li>
       </ol>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="servicio">
-      <h2 id="servicio">Cómo funciona el servicio</h2>
+    <SeccionEditorial id="servicio" titulo="Cómo funciona el servicio">
       <div class="dossier-texto">
       <p>
         El servicio que se mapea es la experimentación y consolidación de una
@@ -190,12 +188,13 @@ const investigacion = {
           derecha: primero lo que la arquitecta vive, después lo que lo sostiene.
         </p>
       </section>
-    </section>
+    </SeccionEditorial>
 
-    <TablasServicio />
+    <div class="tablas-servicio">
+      <TablasServicio />
+    </div>
 
-    <section aria-labelledby="protocolo" class="dossier-texto">
-      <h2 id="protocolo">Protocolo de cuatro reglas</h2>
+    <SeccionEditorial id="protocolo" titulo="Protocolo de cuatro reglas">
       <p>
         Cuatro reglas gobiernan cada intento, venga de la hoja que venga. Cada
         una nombra su razón y la sección del marco del informe que la sostiene.
@@ -207,10 +206,9 @@ const investigacion = {
         <li><strong>La arquitecta decide.</strong> El agente propone y contrasta; la arquitecta selecciona, descarta, aborta a mano si el lenguaje verbal colapsa, y concluye. Abortar a mano es también curaduría. Según la Oficina de Derecho de Autor de EE. UU., las instrucciones por sí solas no dan control suficiente para ser autora del resultado, y el control hay que poder mostrarlo: la bitácora cumple también esa función (sección 2.6 del informe).</li>
       </ol>
       <p>Las cuatro reglas se leen en cada entrada de la bitácora: la intención que abrió, la vista que volvió, el registro que costó poco y la decisión que cerró.</p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="bitacora" class="dossier-texto">
-      <h2 id="bitacora">Bitácora</h2>
+    <SeccionEditorial id="bitacora" titulo="Bitácora">
       <ul class="bitacora">
         {entradas.map((e) => (
           <li>
@@ -220,17 +218,16 @@ const investigacion = {
         ))}
       </ul>
       <p class="nota-dato">1 entrada · plantilla vacía, sin datos</p>
-    </section>
+    </SeccionEditorial>
 
-    <section aria-labelledby="practicar" class="dossier-texto">
-      <h2 id="practicar">02 Practicar</h2>
+    <SeccionEditorial id="practicar" titulo="02 Practicar">
       <p>
         El manual de lenguaje se usa en un minuto: <a href="/manual/">¿Qué digo cuando…?</a> parte
         de tu momento, <a href="/manual/arranque/">Componer el arranque</a> arma el mensaje inicial,
         <a href="/manual/practicar/">Practicar la reformulación</a> entrena tu frase y las
         <a href="/manual/laminas/">20 láminas</a> quedan detrás como fundamento.
       </p>
-    </section>
+    </SeccionEditorial>
   </div>
 </Base>
 
@@ -241,7 +238,9 @@ const investigacion = {
   h2 { font-weight: 400; font-size: var(--tipo-4); margin: 0 0 var(--espacio-2); }
   section { display: grid; gap: var(--espacio-2); align-content: start; min-width: 0; }
   header { display: grid; gap: var(--espacio-2); }
+  .cabeza-dossier p { max-width: var(--medida-linea); }
   .fuente { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  .fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }
   p { margin: 0; }
   table { width: 100%; border-collapse: collapse; font-size: var(--tipo-2); overflow-wrap: anywhere; }
@@ -251,6 +250,7 @@ const investigacion = {
   /* Bajo 600 px "Las dos capas" apila: una tarjeta por capa, etiqueta antes del valor. */
   @media (max-width: 599px) {
     .capas { overflow-x: visible; }
+    .capas caption { display: block; }
     .capas table, .capas tbody, .capas tr, .capas td { display: block; width: 100%; min-width: 0; box-sizing: border-box; }
     .capas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .capas tbody { display: grid; gap: var(--espacio-2); }

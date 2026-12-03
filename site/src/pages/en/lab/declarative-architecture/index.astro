@@ -1,26 +1,29 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import TituloDossier from '../../../../components/TituloDossier.astro';
+import SeccionEditorial from '../../../../components/SeccionEditorial.astro';
 ---
 <Base lang="en" title="Declarative architecture · Lab" description="Research design: from drawing to declaring. Field work pending; the language manual is in Spanish.">
   <div class="pagina dossier-pagina dossier">
     <TituloDossier actual="01" />
     <p class="kicker">Lab · Dossier · 01 Investigación</p>
     <h1>Declarative architecture assisted by AI</h1>
-    <p>From drawing to declaring: the architect states what a space must fulfil, in words she can revise, and an agent derives code and geometry from it.</p>
-    <p>
-      This page presents the study design. Field work is pending and no
-      results are reported here. The research question, objectives and scope
-      are stated in Spanish on the research entry page.
-      The working material is a language manual in Spanish that reads as a set
-      of drawing sheets.
-    </p>
-    <p class="nota">The manual is in Spanish.</p>
+    <SeccionEditorial id="note" titulo="Note">
+      <p>From drawing to declaring: the architect states what a space must fulfil, in words she can revise, and an agent derives code and geometry from it.</p>
+      <p>
+        This page presents the study design. Field work is pending and no
+        results are reported here. The research question, objectives and scope
+        are stated in Spanish on the research entry page.
+        The working material is a language manual in Spanish that reads as a set
+        of drawing sheets.
+      </p>
+      <p class="nota">The manual is in Spanish.</p>
+    </SeccionEditorial>
   </div>
 </Base>
 
 <style>
-  .pagina { max-width: var(--medida-linea); margin: 0 auto; padding: var(--espacio-4) var(--gutter) var(--espacio-6); display: grid; gap: var(--espacio-3); }
+  .pagina { margin: 0; padding: var(--espacio-4) 0 var(--espacio-6); display: grid; gap: var(--espacio-3); }
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
   p { margin: 0; }

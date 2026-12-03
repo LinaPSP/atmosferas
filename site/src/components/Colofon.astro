@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import piePlano from '../assets/pie-plano.webp';
 import { contacto } from '../data/contacto';
+import { version } from '../../package.json';
 
 const canales: { etiqueta: string; href: string }[] = [];
 if (contacto.email) {
@@ -14,19 +15,35 @@ if (contacto.linkedin) {
   // La URL de LinkedIn lleva `ó`: se percent-encodea para un href válido.
   canales.push({ etiqueta: 'LinkedIn', href: encodeURI(contacto.linkedin) });
 }
+
+const codigo: { etiqueta: string; href: string }[] = [];
+if (contacto.repositorio) {
+  codigo.push({ etiqueta: 'Repositorio del sitio', href: contacto.repositorio });
+}
+if (contacto.github) {
+  codigo.push({ etiqueta: 'GitHub', href: contacto.github });
+}
+
 ---
+
 <footer class="colofon">
   <Image class="plano" src={piePlano} alt="" aria-hidden="true" widths={[768, 1400, 2000]} sizes="100vw" loading="lazy" decoding="async" />
   <div class="contenido">
     <div class="marca">
-      <p class="titulo">Atmósferas</p>
-      <p class="sub">Portafolio-laboratorio de arquitectura</p>
+      <p class="titulo">
+        <img class="marca-logo" src="/logo/atmosferas-marca-oscuro.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />
+        <span>Atmósferas</span>
+      </p>
+      <p class="sub">Portafolio-laboratorio de arquitectura de Lina Paola Solórzano Prieto, arquitecta en Colombia: su obra, el lab de arquitectura declarativa asistida por IA, un manual de lenguaje y un paquete de skills para agentes.</p>
     </div>
     <nav class="columna" aria-label="Secciones">
       <p class="rotulo">Secciones</p>
-      <a href="/obra/san-bernardo">Obra</a>
-      <a href="/lab">Lab</a>
-      <a href="/sobre">Sobre</a>
+      <a href="/obra/san-bernardo/">Obra</a>
+      <a href="/lab/">Lab</a>
+      <a href="/sesiones/">Sesiones</a>
+      <a href="/manual/">Manual</a>
+      <a href="/skills/">Skills</a>
+      <a href="/sobre/">Sobre</a>
     </nav>
     {canales.length > 0 && (
       <div class="columna">
@@ -38,7 +55,26 @@ if (contacto.linkedin) {
         ))}
       </div>
     )}
-    <p class="creditos">Fondo: planta urbana 1/1500, lámina 19 · Hecho en <a href="https://univerlab.org">UniverLab</a></p>
+    {codigo.length > 0 && (
+      <div class="columna">
+        <p class="rotulo">Código</p>
+        {codigo.map((enlace) => (
+          <a href={enlace.href} target="_blank" rel="noopener">{enlace.etiqueta}</a>
+        ))}
+      </div>
+    )}
+    <nav class="columna" aria-label="Para agentes">
+      <p class="rotulo">Para agentes</p>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/sitemap-index.xml">Sitemap</a>
+    </nav>
+    <div class="legal">
+      <p class="creditos">© 2026 Lina Paola Solórzano Prieto</p>
+      <p class="creditos">Código: <a href="https://github.com/LinaPSP/atmosferas/blob/main/LICENSE">Apache 2.0</a> · Skills: <a href="https://github.com/LinaPSP/atmosferas/blob/main/site/public/skills/LICENSE">MIT</a> · Contenido: <a href="https://github.com/LinaPSP/atmosferas/blob/main/LICENSE-CONTENIDO">CC BY-NC 4.0</a></p>
+      <p class="creditos">Sin cookies ni analítica.</p>
+      <p class="creditos">Versión {version}</p>
+      <p class="creditos">Fondo: planta urbana 1/1500, lámina 19 · Hecho en <a href="https://univerlab.org">UniverLab</a></p>
+    </div>
   </div>
 </footer>
 
@@ -64,41 +100,57 @@ if (contacto.linkedin) {
   }
   .contenido {
     position: relative;
-    max-width: 72rem;
+    max-width: var(--ancho-pagina);
+    box-sizing: border-box;
     margin: 0 auto;
     padding: 12rem var(--gutter) var(--espacio-4);
     display: grid;
     gap: var(--espacio-4);
+    min-width: 0;
   }
-  @media (min-width: 1200px) {
-    .contenido { max-width: 90rem; }
-  }
-  .marca { display: grid; gap: var(--espacio-1); }
+  .marca { display: grid; gap: var(--espacio-1); min-width: 0; }
   .titulo {
     margin: 0;
     font-size: var(--tipo-5);
     line-height: 1.1;
     letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
   }
-  .sub, .rotulo, .creditos {
+  .marca-logo { width: 48px; height: 48px; flex: none; }
+  .sub {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    color: #cfc9bf;
+    max-width: 42ch;
+    overflow-wrap: break-word;
+  }
+  .rotulo, .creditos {
     margin: 0;
     font-family: var(--mono);
     font-size: var(--tipo-1);
     color: #cfc9bf;
   }
   .rotulo { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--tipo-0); }
-  .columna { display: grid; gap: 0.35rem; align-content: start; }
+  .columna { display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
   .columna a, .creditos a {
     color: var(--papel);
     text-decoration-color: color-mix(in srgb, var(--papel) 40%, transparent);
     text-underline-offset: 0.2em;
   }
-  .columna a { font-size: var(--tipo-3); width: fit-content; min-height: 32px; display: flex; align-items: center; }
+  .columna a { font-size: var(--tipo-3); width: fit-content; max-width: 100%; min-height: 32px; display: flex; align-items: center; overflow-wrap: anywhere; }
   .columna a:hover, .creditos a:hover { text-decoration-color: var(--acento); }
-  .creditos { padding-top: var(--espacio-3); border-top: var(--plumilla-025) solid color-mix(in srgb, var(--papel) 25%, transparent); }
+  .legal {
+    display: grid;
+    gap: 0.35rem;
+    padding-top: var(--espacio-3);
+    border-top: var(--plumilla-025) solid color-mix(in srgb, var(--papel) 25%, transparent);
+  }
   @media (min-width: 768px) {
-    .contenido { grid-template-columns: 2fr 1fr 1fr; padding-top: 16rem; }
+    .contenido { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding-top: 16rem; }
     .plano { height: 21rem; }
-    .creditos { grid-column: 1 / -1; }
+    .legal { grid-column: 1 / -1; }
   }
 </style>

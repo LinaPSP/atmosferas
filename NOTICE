@@ -1,0 +1,22 @@
+Atmósferas — Aviso de licencias (NOTICE)
+
+Copyright 2026 Lina Paola Solórzano Prieto.
+
+Código: el código del sitio (fuente, scripts y configuración bajo
+`site/` y `tools/`) se distribuye bajo la licencia Apache 2.0.
+Ver el archivo `LICENSE`.
+
+Skills: el paquete de skills se distribuye bajo la licencia MIT.
+Aplica a las carpetas `site/public/skills/`,
+`site/src/content/skills/` y `site/src/data/declarar/skills/`.
+Ver el archivo `LICENSE` dentro de cada una de esas carpetas
+(por ejemplo, `site/public/skills/LICENSE`).
+
+Contenido: el contenido se distribuye bajo la licencia
+Creative Commons Atribución-NoComercial 4.0 Internacional
+(CC BY-NC 4.0): las láminas, los dibujos, las imágenes, los textos
+y el manual de lenguaje. Ver el archivo `LICENSE-CONTENIDO`.
+
+Las citas, las portadas de libros y demás material de terceros
+conservan los derechos de sus autores y no están cubiertos por
+estas licencias.

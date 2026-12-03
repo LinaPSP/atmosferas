@@ -1,13 +1,14 @@
 {
   "name": "atmosferas",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist && node scripts/verify-sobre.mjs dist && node scripts/verify-practicas.mjs dist && node scripts/verify-responsive.mjs dist && node scripts/verify-seo.mjs dist",
+    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist && node scripts/verify-sobre.mjs dist && node scripts/verify-practicas.mjs dist && node scripts/verify-responsive.mjs dist && node scripts/verify-seo.mjs dist && node scripts/verify-layout.mjs dist && node scripts/verify-repos.mjs dist && node scripts/verify-footer.mjs dist && node scripts/verify-licenses.mjs dist",
     "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {

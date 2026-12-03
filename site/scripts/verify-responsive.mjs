@@ -6,7 +6,7 @@
 // - Ninguna página de investigación fija un min-width mayor de 390 px fuera
 //   de un elemento con su propio scroll horizontal.
 // - El cajetín colapsa bajo 720 px; "Las dos capas" se apila bajo 600 px;
-//   el contenedor ancho llega a 90rem desde 1200 px.
+//   el contenedor único mide 76 rem en cada página.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -93,9 +93,12 @@ if (!/Desliza para ver el servicio completo/.test(lamina)) {
   errors.push('blueprint: falta el aviso de deslizar');
 }
 
-// 3. Contenedor ancho: hasta 90rem desde 1200 px.
-if (!/max-width:\s*90rem/.test(tras(mqMin(1200)))) {
-  errors.push('layout: ningún contenedor llega a 90rem desde 1200 px');
+// 3. Contenedor único: 76 rem compartidos por header, cuerpo y footer.
+if (!/--ancho-pagina\s*:\s*76rem/.test(css)) {
+  errors.push('layout: falta --ancho-pagina: 76rem');
+}
+if (!/main\s*\{[^}]*max-width\s*:\s*var\(--ancho-pagina\)/.test(css)) {
+  errors.push('layout: el <main> no es el contenedor de 76 rem');
 }
 
 // 4. Cajetín: compacto bajo 720 px, cuatro celdas desde 720 px.
@@ -112,6 +115,9 @@ if (!/data-label="Quién declara"/.test(lamina)) {
 }
 if (!/\.capas/.test(tras(mqMax(599)))) {
   errors.push('capas: falta el apilado bajo 600 px');
+}
+if (!/\.capas[^{]*caption[^{]*\{[^}]*display\s*:\s*block/.test(tras(mqMax(599)))) {
+  errors.push('capas: la leyenda (caption) no es un bloque bajo 600 px');
 }
 
 // 6. Ningún min-width mayor de 390 px fuera de un scroller propio.

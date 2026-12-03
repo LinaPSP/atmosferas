@@ -6,17 +6,17 @@ import Cifra from '../../../components/Cifra.astro';
 import { Image } from 'astro:assets';
 import { secciones, cifras, paneles } from '../../../data/san-bernardo/galeria';
 
-const ancha = '(max-width: 768px) 100vw, 72rem';
+const ancha = '(max-width: 768px) 100vw, 76rem';
 const SUBTITULO =
   'Propuesta de mejoramiento integral del hábitat, en territorios de profunda violencia, desplazamiento y zonas en conflicto';
 const obra = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
-  name: 'Renovación San Bernardo',
+  name: 'Revitalización San Bernardo',
   url: 'https://atmosferas.xyz/obra/san-bernardo/',
   inLanguage: 'es-CO',
   description:
-    'Renovación San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller.',
+    'Revitalización San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller.',
   author: {
     '@type': 'Person',
     name: 'Lina Paola Solórzano Prieto',
@@ -26,15 +26,15 @@ const obra = {
 };
 ---
 <Base
-  title="Renovación San Bernardo · Obra · Atmósferas"
-  description="Renovación San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller."
+  title="Revitalización San Bernardo · Obra · Atmósferas"
+  description="Revitalización San Bernardo: propuesta de mejoramiento integral del hábitat contada desde las entregas finales del taller."
   ogImage="obra"
   jsonLd={[obra]}
 >
   <div class="pagina">
     <header class="cabeza">
       <p class="kicker">Obra · Trabajo de grado · Bogotá, 2022</p>
-      <h1>Renovación San Bernardo</h1>
+      <h1>Revitalización San Bernardo</h1>
       <p class="subtitulo">{SUBTITULO}</p>
     </header>
 
@@ -136,9 +136,8 @@ const obra = {
 <style>
   .pagina {
     --lamina-max: none;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--espacio-4) var(--gutter) var(--espacio-6);
+    margin: 0;
+    padding: var(--espacio-4) 0 var(--espacio-6);
   }
   .cabeza { display: grid; gap: var(--espacio-2); padding-bottom: var(--espacio-4); }
   .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
