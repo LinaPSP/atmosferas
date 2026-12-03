@@ -32,7 +32,7 @@
   }
   .marca {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.5rem;
     font-family: var(--serif);
     font-size: var(--tipo-3);
@@ -41,11 +41,14 @@
     text-decoration: none;
   }
   .marca-simbolo {
-    /* Marca a la izquierda del nombre: 32px en móvil, 40px en desktop. */
+    /* Marca a la izquierda del nombre: 32px en móvil, 40px en desktop.
+       El círculo vive en cy=64/120 (53,33%): el translateY compensa la
+       diferencia entre el centro de la caja SVG y el centro del círculo
+       más el punto medio óptico del texto. */
     width: auto;
     height: 32px;
     flex: none;
-    align-self: center;
+    transform: translateY(-8%);
   }
   @media (min-width: 768px) {
     .marca-simbolo { height: 40px; }

@@ -120,7 +120,14 @@ if (contacto.github) {
     align-items: center;
     gap: var(--espacio-2);
   }
-  .marca-logo { width: 48px; height: 48px; flex: none; }
+  .marca-logo {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    /* El círculo vive en cy=64/120 (53,33%): compensa la caja SVG
+       contra el punto medio óptico de «Atmósferas». */
+    transform: translateY(-14%);
+  }
   .sub {
     margin: 0;
     font-family: var(--mono);
