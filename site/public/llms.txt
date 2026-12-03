@@ -7,14 +7,22 @@ la restricción también es materia de diseño.
 ## Secciones
 
 - [Inicio](https://atmosferas.xyz/): firma, obra destacada y entradas a obra, lab y sobre.
+- [Inicio (markdown)](https://atmosferas.xyz/index.md)
 - [Obra · Revitalización San Bernardo](https://atmosferas.xyz/obra/san-bernardo/): propuesta de mejoramiento integral del hábitat en Bogotá, contada en nueve figuras.
+- [Obra · Revitalización San Bernardo (markdown)](https://atmosferas.xyz/obra/san-bernardo/index.md)
 - [Lab · Arquitectura declarativa asistida por IA](https://atmosferas.xyz/lab/arquitectura-declarativa/): diseño de la investigación, de dibujar a declarar; trabajo de campo en curso.
+- [Lab · Arquitectura declarativa asistida por IA (markdown)](https://atmosferas.xyz/lab/arquitectura-declarativa/index.md)
 - [Manual de arquitectura declarativa](https://atmosferas.xyz/manual/): manual de lenguaje para declarar intenciones de diseño a un agente.
+- [Manual de arquitectura declarativa (markdown)](https://atmosferas.xyz/manual/index.md)
 - [Prompt de arranque](https://atmosferas.xyz/onboarding/): el prompt para llevar el método a cualquier IA, con botón de copia.
+- [Prompt de arranque (markdown)](https://atmosferas.xyz/onboarding/index.md)
 - [Prompt de arranque (texto plano)](https://atmosferas.xyz/onboarding.txt): el mismo prompt en texto plano, para pegar o descargar.
 - [Sesiones](https://atmosferas.xyz/sesiones/): fichas de evidencia de las sesiones de diseño declarado.
+- [Sesiones (markdown)](https://atmosferas.xyz/sesiones/index.md)
 - [Skills](https://atmosferas.xyz/skills/): cuatro skills que preparan a un agente para una sesión de diseño declarado.
+- [Skills (markdown)](https://atmosferas.xyz/skills/index.md)
 - [Sobre](https://atmosferas.xyz/sobre/): Lina Paola Solórzano Prieto, arquitecta y topógrafa, y su proyecto de grado.
+- [Sobre (markdown)](https://atmosferas.xyz/sobre/index.md)
 
 ## Skills: instalación
 

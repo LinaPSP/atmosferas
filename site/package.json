@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-md.mjs dist",
     "preview": "astro preview",
-    "test": "node scripts/verify-indexable.mjs dist && node scripts/verify-home-atmosferas.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist && node scripts/verify-sobre.mjs dist && node scripts/verify-profesion.mjs dist && node scripts/verify-practicas.mjs dist && node scripts/verify-responsive.mjs dist && node scripts/verify-seo.mjs dist && node scripts/verify-layout.mjs dist && node scripts/verify-nav.mjs dist && node scripts/verify-repos.mjs dist && node scripts/verify-footer.mjs dist && node scripts/verify-licenses.mjs dist && node scripts/verify-onboarding.mjs dist && node scripts/verify-carrusel.mjs dist && node scripts/verify-contraste.mjs dist && node scripts/verify-agentes.mjs dist",
+    "test": "node src/__tests__/markdown-negotiation.test.mjs && node scripts/verify-twins.mjs dist && node scripts/verify-indexable.mjs dist && node scripts/verify-home-atmosferas.mjs dist && node scripts/verify-declarative.mjs dist && node scripts/verify-skills.mjs dist && node scripts/verify-no-huecos.mjs dist && node scripts/verify-san-bernardo.mjs dist && node scripts/verify-sobre.mjs dist && node scripts/verify-profesion.mjs dist && node scripts/verify-practicas.mjs dist && node scripts/verify-responsive.mjs dist && node scripts/verify-seo.mjs dist && node scripts/verify-layout.mjs dist && node scripts/verify-nav.mjs dist && node scripts/verify-repos.mjs dist && node scripts/verify-footer.mjs dist && node scripts/verify-licenses.mjs dist && node scripts/verify-onboarding.mjs dist && node scripts/verify-carrusel.mjs dist && node scripts/verify-contraste.mjs dist && node scripts/verify-agentes.mjs dist",
     "sync:declarar": "node scripts/sync-declarar.mjs"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/newsreader": "^5.3.0",
     "astro": "^7.3.8",
-    "morphicons": "^1.7.1"
+    "morphicons": "^1.7.1",
+    "turndown": "^7.2.5"
   }
 }

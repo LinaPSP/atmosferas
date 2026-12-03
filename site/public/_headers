@@ -5,6 +5,7 @@
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Vary: Accept
   Link: </sitemap-index.xml>; rel="sitemap", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json", </.well-known/ai-catalog.json>; rel="describedby"; type="application/json"
 
 # El host pages.dev queda fuera de los buscadores; cualquier dominio propio
@@ -26,3 +27,9 @@ https://atmosferas-cym.pages.dev/*
 
 /skills/*/SKILL.md
   Content-Type: text/markdown; charset=utf-8
+
+# Respaldo para los gemelos cuando el middleware no corre (preview local):
+# misma ruta que sirve `functions/_middleware.ts` en el edge.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Vary: Accept
