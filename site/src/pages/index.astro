@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeroCarrusel from '../components/HeroCarrusel.astro';
 import { contacto } from '../data/contacto';
-import { NOMBRE, PROFESION, PROFESION_MIN } from '../data/identidad';
+import { NOMBRE, PROFESION } from '../data/identidad';
 const persona = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -21,19 +21,22 @@ const sitio = {
 ---
 <Base
   title="Atmósferas · Lina Paola Solórzano Prieto"
-  description={`Portafolio-laboratorio de ${NOMBRE}, ${PROFESION_MIN}.`}
+  description="Un espacio es más que materia y geometría: es una relación entre el entorno, la luz, el tiempo y quien lo habita."
   jsonLd={[persona, sitio]}
 >
   <HeroCarrusel />
-  <section class="firma">
-    <h1>Misma norma. Mismo costo. Mejor espacio.</h1>
-    <p class="bajada">La mejor versión del espacio que tu presupuesto puede pagar.</p>
+  <section class="atmosferas" aria-labelledby="habitar">
+    <h1 id="habitar">Habitar las atmósferas</h1>
+    <p>Un espacio es más que materia y geometría: es una relación entre el entorno, la luz, el tiempo y quien lo habita. Cada elemento construye una experiencia; la materialidad comunica, la proporción establece relaciones y la luz revela lo intangible.</p>
+    <p>Todo comienza con una lectura del mundo: comprender el territorio, interpretar las relaciones y descubrir nuevas maneras de imaginar el espacio.</p>
+    <p class="cierre">Porque crear es, en cierta medida, dar forma a lo intangible.</p>
+    <p class="credito">Inspirado en el pensamiento de Peter Zumthor, <em>Atmósferas. Entornos arquitectónicos. Las cosas a mi alrededor</em> (2006).</p>
   </section>
   <nav class="entradas" aria-label="Secciones">
     <a class="entrada" href="/obra/san-bernardo">
       <span class="num">01 · Obra</span>
       <span class="titulo">Revitalización San Bernardo</span>
-      <span class="nota">Nueve figuras. De la norma al espacio.</span>
+      <span class="nota">Misma norma. Mismo costo. Mejor espacio. La mejor versión del espacio que tu presupuesto puede pagar.</span>
     </a>
     <a class="entrada" href="/lab/arquitectura-declarativa/">
       <span class="num">02 · Lab</span>
@@ -50,21 +53,29 @@ const sitio = {
 </Base>
 
 <style>
-  .firma {
+  .atmosferas {
     margin: 0 auto;
     padding: var(--espacio-5) 0 0;
-    text-align: center;
     max-width: var(--medida-linea);
   }
   h1 {
-    margin: 0;
+    margin: 0 0 var(--espacio-3);
     font-weight: 400;
     font-size: clamp(2rem, 7vw, 3.5rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
+    text-transform: uppercase;
   }
-  .bajada {
-    margin: var(--espacio-2) 0 0;
+  .atmosferas p {
+    margin: 0 0 var(--espacio-2);
+  }
+  .cierre {
+    font-size: var(--tipo-4);
+    line-height: 1.4;
+  }
+  .credito {
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
     color: var(--tinta-2);
   }
   .banda-ia {
@@ -104,7 +115,7 @@ const sitio = {
   .nota {
     font-family: var(--mono);
     font-size: var(--tipo-1);
-    color: var(--tinta-3);
+    color: var(--tinta-2);
   }
   .entrada:hover .titulo,
   .entrada:focus-visible .titulo {
