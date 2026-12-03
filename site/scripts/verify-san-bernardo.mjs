@@ -24,7 +24,7 @@ const check = (ok, mensaje) => {
   if (!ok) errors.push(mensaje);
 };
 
-check(html.includes('Renovación San Bernardo'), 'falta el titulo Renovación San Bernardo');
+check(/<h1[^>]*>Revitalización San Bernardo<\/h1>/.test(html), 'falta el titulo Revitalización San Bernardo');
 check(
   html.includes('Propuesta de mejoramiento integral del hábitat, en territorios de profunda violencia'),
   'falta el subtitulo de la lamina de presentacion',
