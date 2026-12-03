@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import Lamina from '../components/Lamina.astro';
 import { Image } from 'astro:assets';
 import heroPlanta from '../assets/laminas/19-acuarela.webp';
+import { contacto } from '../data/contacto';
 const persona = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Lina Paola Solórzano Prieto',
   jobTitle: 'Arquitecta',
   url: 'https://atmosferas.xyz/',
-  sameAs: ['https://github.com/LinaPSP'],
+  sameAs: ['https://github.com/LinaPSP', ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
 };
 const sitio = {
   '@context': 'https://schema.org',

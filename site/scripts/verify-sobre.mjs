@@ -26,6 +26,8 @@ const check = (ok, mensaje) => {
 check(html.includes('href="https://wa.me/573223751502'), 'falta el enlace de WhatsApp (wa.me/573223751502)');
 check(html.includes('wa.me/573223751502?text='), 'el WhatsApp no lleva el mensaje prellenado (?text=)');
 check(html.includes('lipaso.lpsp@gmail.com'), 'falta el email lipaso.lpsp@gmail.com');
+const tira = html.split('class="tira-contacto"')[1]?.split('</div>')[0] ?? '';
+check(tira.includes('linkedin.com/in/lina-paola-sol'), 'falta el enlace de LinkedIn en la tira de contacto');
 check(html.includes('id="copiar-correo"'), 'falta el botón Copiar del correo');
 check(html.includes('aria-live="polite"'), 'falta la región aria-live del estado de copiado');
 check(html.includes('Copiado'), 'falta el estado "Copiado"');
@@ -48,4 +50,4 @@ if (errors.length) {
   console.error(`verify-sobre: FALLA\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log('verify-sobre: OK (apertura, Obra y lab, Lecturas y contacto con WhatsApp y Copiado)');
+console.log('verify-sobre: OK (apertura, Obra y lab, Lecturas y contacto con WhatsApp, LinkedIn y Copiado)');

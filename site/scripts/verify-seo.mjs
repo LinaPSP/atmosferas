@@ -175,7 +175,22 @@ for (const ruta of ['obra/san-bernardo/index.html', 'lab/arquitectura-declarativ
   }
 }
 for (const bloque of [...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]) {
-  void bloque;
+  try {
+    const doc = JSON.parse(bloque[1]);
+    const docs = Array.isArray(doc) ? doc : [doc];
+    const persona = docs.find((d) => d['@type'] === 'Person');
+    if (persona) {
+      const sameAs = Array.isArray(persona.sameAs) ? persona.sameAs.join(' ') : String(persona.sameAs ?? '');
+      if (!sameAs.includes('linkedin.com/in/lina-paola-sol')) {
+        fail('index.html: el JSON-LD Person no lista LinkedIn en sameAs');
+      }
+      if (!sameAs.includes('github.com/LinaPSP')) {
+        fail('index.html: el JSON-LD Person no lista GitHub en sameAs');
+      }
+    }
+  } catch {
+    // El parseo y su error ya se cubren en el chequeo general de JSON-LD.
+  }
 }
 const lds = pages.flatMap((page) =>
   [...readFileSync(page, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => ({ page: rel(page), cuerpo: m[1] })),

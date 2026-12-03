@@ -19,8 +19,8 @@ export interface Contacto {
 }
 
 export const contacto: Contacto = {
-  // Perfil público confirmado para el enlace del pie: ninguno por ahora.
-  linkedin: null,
+  // Perfil público de LinkedIn confirmado; se percent-encodea al renderizar.
+  linkedin: 'https://www.linkedin.com/in/lina-paola-solórzano-prieto-910ab7270',
   // Número internacional sin `+` ni espacios cuando se confirme, ej. "57300...".
   whatsapp: '573223751502',
   whatsappMensaje: 'Hola Lina, vi tu portafolio y me gustaría conversar.',

@@ -9,6 +9,7 @@ import cajonLab from '../../assets/lab/titulo-dossier.svg';
 const whatsappHref = contacto.whatsapp
   ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
   : null;
+const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
 ---
 <Base title="Sobre · Atmósferas" description="Sobre Lina Paola Solórzano Prieto, arquitecta.">
   <div class="pagina-sobre dossier">
@@ -145,6 +146,9 @@ const whatsappHref = contacto.whatsapp
         {whatsappHref && (
           <a class="boton-ladrillo" href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
         )}
+        {linkedinHref && (
+          <a class="enlace" href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
+        )}
         {contacto.email && (
           <p class="correo">
             <a id="correo-valor" href={`mailto:${contacto.email}`}>{contacto.email}</a>
@@ -245,6 +249,7 @@ boton?.addEventListener('click', async () => {
     align-items: center;
   }
   .boton-ladrillo:hover, .boton-ladrillo:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .enlace { font-family: var(--mono); font-size: var(--tipo-2); }
   .correo { margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-family: var(--mono); font-size: var(--tipo-2); }
   .correo a { color: var(--tinta); overflow-wrap: anywhere; }
   .correo button {
