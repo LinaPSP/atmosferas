@@ -46,6 +46,9 @@ const english = readHtml('en/lab/declarative-architecture/index.html');
 
 const sinCajetin = (page) => page.replace(/<nav class="titulo-dossier"[\s\S]*?<\/nav>/, '');
 const sinSubnav = (page) => page.replace(/<ol class="herramientas"[\s\S]*?<\/ol>/, '');
+// El header (Nav) marca la sección actual con su propio aria-current;
+// no es celda del cajetín y se excluye del conteo.
+const sinNav = (page) => page.replace(/<nav[^>]*aria-label="Principal"[\s\S]*?<\/nav>/, '');
 const laminas = readHtml('manual/laminas/index.html');
 const arranque = readHtml('manual/arranque/index.html');
 const practicar = readHtml('manual/practicar/index.html');
@@ -58,7 +61,7 @@ for (const [page, name] of [
   [readHtml('skills/reparar-el-malentendido/index.html'), 'reparar-el-malentendido'], [english, 'en'],
 ]) {
   // 1 celda actual del cajetín principal; las páginas 02 suman la subcelda de herramienta.
-  const corrientes = (sinSubnav(page).match(/aria-current="page"/g) ?? []).length;
+  const corrientes = (sinNav(sinSubnav(page)).match(/aria-current="page"/g) ?? []).length;
   if (corrientes !== 1) throw new Error(`declarative: ${name} debe marcar una sola celda actual (${corrientes})`);
   if (!page.includes('aria-label="Partes del dossier"')) throw new Error(`declarative: ${name} sin cajetín`);
   for (const href of ['/lab/arquitectura-declarativa/', '/manual/', '/sesiones/', '/skills/']) {

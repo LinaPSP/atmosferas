@@ -1,14 +1,29 @@
 ---
-/* Barra superior: texto plano, sin píldoras ni glass (BLUEPRINT §6.3, §6.4). */
+/* Barra superior: texto plano, sin píldoras ni glass (BLUEPRINT §6.3, §6.4).
+   Marca, nombre y menú comparten un eje vertical centrado en una sola línea.
+   La sección vigente lleva aria-current="page"; el acento va en el
+   subrayado (patrón de TituloDossier): --acento (4,35:1) no pasa AA a 14 px
+   como color de texto, igual que advierte el :hover de abajo. */
+const ruta = Astro.url.pathname;
+const seccion =
+  ruta.startsWith('/obra/') ? 'obra'
+  : ruta.startsWith('/lab/') ||
+      ruta.startsWith('/manual/') ||
+      ruta.startsWith('/sesiones/') ||
+      ruta.startsWith('/skills/')
+    ? 'lab'
+    : ruta.startsWith('/sobre/')
+      ? 'sobre'
+      : undefined;
 ---
 <nav class="nav" aria-label="Principal">
   <a class="marca" href="/" aria-label="Atmósferas, inicio"><svg class="marca-simbolo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="nav-mh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="var(--tinta)" stroke-width="1.7" /></pattern><clipPath id="nav-mc"><circle cx="60" cy="64" r="44" /></clipPath></defs><g clip-path="url(#nav-mc)"><rect x="0" y="80" width="120" height="40" fill="url(#nav-mh)" /></g><circle cx="60" cy="64" r="44" fill="none" stroke="var(--tinta)" stroke-width="2.8" /><path d="M6 80H114" stroke="var(--tinta)" stroke-width="2.8" /><path d="M60 25V118" stroke="var(--ladrillo)" stroke-width="2.2" stroke-dasharray="12 3.5 2.5 3.5" /><circle cx="60" cy="13" r="11" fill="var(--papel)" stroke="var(--ladrillo)" stroke-width="2.2" /><path d="M55.2 19L60 6.8L64.8 19M56.9 14.6H63.1" fill="none" stroke="var(--ladrillo)" stroke-width="1.9" stroke-linejoin="miter" /></svg><span>Atmósferas</span></a>
   <div class="enlaces">
-    <a href="/obra/san-bernardo">Obra</a>
-    <span aria-hidden="true">·</span>
-    <a href="/lab">Lab</a>
-    <span aria-hidden="true">·</span>
-    <a href="/sobre">Sobre</a>
+    <a href="/obra/san-bernardo/" aria-current={seccion === 'obra' ? 'page' : undefined}>Obra</a>
+    <span class="separador" aria-hidden="true">·</span>
+    <a href="/lab/" aria-current={seccion === 'lab' ? 'page' : undefined}>Lab</a>
+    <span class="separador" aria-hidden="true">·</span>
+    <a href="/sobre/" aria-current={seccion === 'sobre' ? 'page' : undefined}>Sobre</a>
   </div>
 </nav>
 
@@ -16,10 +31,10 @@
   .nav {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
-    align-items: baseline;
-    gap: var(--espacio-2);
+    align-items: center;
+    gap: 0.5rem 1rem;
     padding: var(--espacio-2) var(--gutter);
     max-width: var(--ancho-pagina);
     box-sizing: border-box;
@@ -34,41 +49,67 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    min-width: 0;
     font-family: var(--serif);
     font-size: var(--tipo-3);
     letter-spacing: -0.02em;
     color: var(--tinta);
     text-decoration: none;
   }
+  .marca span {
+    white-space: nowrap;
+  }
   .marca-simbolo {
-    /* Marca a la izquierda del nombre: 32px en móvil, 40px en desktop.
-       El círculo vive en cy=64/120 (53,33%): el translateY compensa la
-       diferencia entre el centro de la caja SVG y el centro del círculo
-       más el punto medio óptico del texto. */
+    /* Caja en bloque: el SVG ya no aporta baseline y el eje centrado
+       de .nav/.marca manda. Sin translateY: el centro geométrico
+       coincide con la línea única del header. */
+    display: block;
     width: auto;
     height: 32px;
     flex: none;
-    transform: translateY(-8%);
   }
   @media (min-width: 768px) {
     .marca-simbolo { height: 40px; }
   }
   .enlaces {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+    min-width: 0;
     color: var(--tinta-2);
   }
+  .separador {
+    flex: none;
+  }
   .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
     color: var(--tinta-2);
     text-decoration: none;
   }
-  .enlaces a:hover {
+  .enlaces a:hover,
+  .enlaces a:focus-visible {
     /* --acento (4,35:1) no pasa AA a 14px: el texto va en tinta, el acento
        en el subrayado (decoración, ≥3:1). Un solo acento (§6.4). */
     color: var(--tinta);
     text-decoration: underline;
     text-decoration-color: var(--acento);
+  }
+  .enlaces a[aria-current="page"] {
+    color: var(--tinta);
+    text-decoration: underline;
+    text-decoration-color: var(--acento);
+    text-decoration-thickness: var(--plumilla-050);
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 480px) {
+    /* Angosto (320 px): compactar antes que romper la línea. */
+    .nav { gap: 0.5rem; }
+    .marca { font-size: var(--tipo-2); gap: 0.4rem; }
+    .marca-simbolo { height: 28px; }
+    .enlaces { gap: 0.25rem; }
   }
 </style>
