@@ -13,6 +13,8 @@ export interface Contacto {
   whatsapp: string | null;
   whatsappMensaje: string;
   email: string | null;
+  github: string | null;
+  repositorio: string | null;
   foto: ImageMetadata | null;
   postura: string | null;
   cv: EntradaCV[] | null;
@@ -25,6 +27,8 @@ export const contacto: Contacto = {
   whatsapp: '573223751502',
   whatsappMensaje: 'Hola Lina, vi tu portafolio y me gustaría conversar.',
   email: 'lipaso.lpsp@gmail.com',
+  github: 'https://github.com/LinaPSP',
+  repositorio: 'https://github.com/LinaPSP/atmosferas',
   // Cuando exista: importar la imagen aquí y asignarla, ej.
   // import retrato from '../assets/retrato.webp'; foto: retrato
   foto: null,

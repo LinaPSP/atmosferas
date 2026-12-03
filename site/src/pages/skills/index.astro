@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TituloDossier from '../../components/TituloDossier.astro';
 import SeccionEditorial from '../../components/SeccionEditorial.astro';
+import { contacto } from '../../data/contacto';
 import '../../styles/skills-catalogo.css';
 
 const skills = await getCollection('skills');
@@ -16,6 +17,7 @@ const cuando = (cuerpo: string) => {
   return (m?.[1] ?? '').trim();
 };
 const orden = ['sesion-declarada', 'registro-grafico', 'corregir-sobre-el-dibujo', 'reparar-el-malentendido'];
+const fuenteSkills = contacto.repositorio ? `${contacto.repositorio}/tree/main/site/src/content/skills` : null;
 const [entrada, ...ramas] = orden.map(porSlug);
 const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'momentos de sesión'}`;
 ---
@@ -30,6 +32,9 @@ const momentos = (n: number) => `${n} ${n === 1 ? 'momento de sesión' : 'moment
       arquitecta declara su diseño por voz y por texto, sin dibujar, y el
       agente lo reconstruye.
     </p>
+    {fuenteSkills && (
+      <p class="fuente-abierta">Fuente abierta: <a href={fuenteSkills} target="_blank" rel="noopener">carpeta de los skills en el repositorio</a>.</p>
+    )}
 
     <SeccionEditorial id="flujo" titulo="El flujo">
       <ol class="flujo">

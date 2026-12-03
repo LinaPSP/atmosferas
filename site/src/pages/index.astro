@@ -10,7 +10,7 @@ const persona = {
   name: 'Lina Paola Solórzano Prieto',
   jobTitle: 'Arquitecta',
   url: 'https://atmosferas.xyz/',
-  sameAs: ['https://github.com/LinaPSP', ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
+  sameAs: [...(contacto.github ? [contacto.github] : []), ...(contacto.linkedin ? [encodeURI(contacto.linkedin)] : [])],
 };
 const sitio = {
   '@context': 'https://schema.org',

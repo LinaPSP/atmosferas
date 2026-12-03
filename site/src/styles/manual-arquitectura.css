@@ -33,6 +33,7 @@
 .kicker { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
 .lead { margin: 0; color: var(--tinta-2); }
+.fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
 
 /* Controles: escala de fases, leyenda de tipos, búsqueda. */
 .controles { display: grid; gap: var(--espacio-2); border-top: var(--plumilla-050) solid var(--tinta); border-bottom: var(--plumilla-025) solid var(--tinta-3); padding: var(--espacio-2) 0; }

@@ -9,6 +9,7 @@ import SeccionEditorial from '../../../components/SeccionEditorial.astro';
 import TablasServicio from '../../../components/TablasServicio.astro';
 import { getCollection } from 'astro:content';
 import { sesiones } from '../../../data/declarar/sesiones';
+import { contacto } from '../../../data/contacto';
 
 const entradas = await getCollection('lab', ({ data }) => data.estado === 'borrador');
 entradas.sort((a, b) => {
@@ -44,6 +45,9 @@ const investigacion = {
       <h1>Arquitectura declarativa asistida por IA</h1>
       <p class="subtitulo">de dibujar a declarar</p>
       <p>El trabajo de campo está en curso y aquí no se adelantan resultados.</p>
+      {contacto.repositorio && (
+        <p class="fuente-abierta">Fuente abierta: <a href={contacto.repositorio} target="_blank" rel="noopener">el repositorio del sitio</a>.</p>
+      )}
     </header>
 
     <SeccionEditorial id="pregunta" titulo="La pregunta">
@@ -236,6 +240,7 @@ const investigacion = {
   header { display: grid; gap: var(--espacio-2); }
   .cabeza-dossier p { max-width: var(--medida-linea); }
   .fuente { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
+  .fuente-abierta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); margin: 0; }
   blockquote { margin: 0; padding-left: var(--espacio-3); border-left: var(--plumilla-050) solid var(--acento); font-size: var(--tipo-4); line-height: 1.35; letter-spacing: -0.01em; }
   p { margin: 0; }
   table { width: 100%; border-collapse: collapse; font-size: var(--tipo-2); overflow-wrap: anywhere; }

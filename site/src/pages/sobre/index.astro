@@ -149,6 +149,9 @@ const linkedinHref = contacto.linkedin ? encodeURI(contacto.linkedin) : null;
         {linkedinHref && (
           <a class="enlace" href={linkedinHref} target="_blank" rel="noopener">LinkedIn</a>
         )}
+        {contacto.github && (
+          <a class="enlace" href={contacto.github} target="_blank" rel="noopener">GitHub</a>
+        )}
         {contacto.email && (
           <p class="correo">
             <a id="correo-valor" href={`mailto:${contacto.email}`}>{contacto.email}</a>

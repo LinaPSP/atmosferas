@@ -14,6 +14,14 @@ if (contacto.linkedin) {
   // La URL de LinkedIn lleva `ó`: se percent-encodea para un href válido.
   canales.push({ etiqueta: 'LinkedIn', href: encodeURI(contacto.linkedin) });
 }
+
+const codigo: { etiqueta: string; href: string }[] = [];
+if (contacto.repositorio) {
+  codigo.push({ etiqueta: 'Repositorio del sitio', href: contacto.repositorio });
+}
+if (contacto.github) {
+  codigo.push({ etiqueta: 'GitHub', href: contacto.github });
+}
 ---
 <footer class="colofon">
   <Image class="plano" src={piePlano} alt="" aria-hidden="true" widths={[768, 1400, 2000]} sizes="100vw" loading="lazy" decoding="async" />
@@ -35,6 +43,14 @@ if (contacto.linkedin) {
           canal.etiqueta === 'Correo'
             ? <a href={canal.href}>{canal.etiqueta}</a>
             : <a href={canal.href} target="_blank" rel="noopener">{canal.etiqueta}</a>
+        ))}
+      </div>
+    )}
+    {codigo.length > 0 && (
+      <div class="columna">
+        <p class="rotulo">Código</p>
+        {codigo.map((enlace) => (
+          <a href={enlace.href} target="_blank" rel="noopener">{enlace.etiqueta}</a>
         ))}
       </div>
     )}
@@ -95,7 +111,7 @@ if (contacto.linkedin) {
   .columna a:hover, .creditos a:hover { text-decoration-color: var(--acento); }
   .creditos { padding-top: var(--espacio-3); border-top: var(--plumilla-025) solid color-mix(in srgb, var(--papel) 25%, transparent); }
   @media (min-width: 768px) {
-    .contenido { grid-template-columns: 2fr 1fr 1fr; padding-top: 16rem; }
+    .contenido { grid-template-columns: 2fr 1fr 1fr 1fr; padding-top: 16rem; }
     .plano { height: 21rem; }
     .creditos { grid-column: 1 / -1; }
   }
