@@ -8,8 +8,7 @@ la restricción también es materia de diseño.
 
 - [Inicio](https://atmosferas.xyz/): firma, obra destacada y entradas a obra, lab y sobre.
 - [Obra · Revitalización San Bernardo](https://atmosferas.xyz/obra/san-bernardo/): propuesta de mejoramiento integral del hábitat en Bogotá, contada en nueve figuras.
-- [Lab](https://atmosferas.xyz/lab/): líneas de investigación sobre diseño y creación con IA.
-- [Arquitectura declarativa asistida por IA](https://atmosferas.xyz/lab/arquitectura-declarativa/): diseño de la investigación, de dibujar a declarar; trabajo de campo en curso.
+- [Lab · Arquitectura declarativa asistida por IA](https://atmosferas.xyz/lab/arquitectura-declarativa/): diseño de la investigación, de dibujar a declarar; trabajo de campo en curso.
 - [Manual de arquitectura declarativa](https://atmosferas.xyz/manual/): manual de lenguaje para declarar intenciones de diseño a un agente.
 - [Prompt de arranque](https://atmosferas.xyz/onboarding/): el prompt para llevar el método a cualquier IA, con botón de copia.
 - [Prompt de arranque (texto plano)](https://atmosferas.xyz/onboarding.txt): el mismo prompt en texto plano, para pegar o descargar.

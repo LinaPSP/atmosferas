@@ -59,7 +59,7 @@ const seccionDe = (rel) => {
     ruta.startsWith('/sesiones/') ||
     ruta.startsWith('/skills/')
   ) {
-    return { seccion: 'lab', href: '/lab/' };
+    return { seccion: 'lab', href: '/lab/arquitectura-declarativa/' };
   }
   if (ruta.startsWith('/sobre/')) return { seccion: 'sobre', href: '/sobre/' };
   return { seccion: undefined, href: undefined };
@@ -101,7 +101,7 @@ for (const page of pages) {
   const rel = page.replace(`${dist}/`, '').replace(/\\/g, '/');
   const nav = (body.match(/<nav[^>]*aria-label="Principal"[\s\S]*?<\/nav>/) ?? [null])[0];
   if (!nav) continue;
-  for (const href of ['/obra/san-bernardo/', '/lab/', '/sobre/']) {
+  for (const href of ['/obra/san-bernardo/', '/lab/arquitectura-declarativa/', '/sobre/']) {
     if (!nav.includes(`href="${href}"`)) {
       errors.push(`${rel}: el menú no enlaza a ${href} (trailing slash)`);
     }

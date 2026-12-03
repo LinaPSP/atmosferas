@@ -6,7 +6,6 @@ const dist = resolve(process.argv[2] ?? 'dist');
 const siteDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const entradas = JSON.parse(readFileSync(join(siteDir, 'src/data/declarar/manual.json'), 'utf8'));
 const requiredFiles = [
-  'lab/index.html',
   'lab/arquitectura-declarativa/index.html',
   'manual/index.html',
   'manual/laminas/index.html',
@@ -31,8 +30,16 @@ if (missingFiles.length) {
 }
 
 const readHtml = (file) => readFileSync(join(dist, file), 'utf8');
-const lab = readHtml('lab/index.html');
 const uno = readHtml('lab/arquitectura-declarativa/index.html');
+// /lab es un 302 temporal al dossier: la fuente se preserva sin compilar.
+for (const archivo of ['lab/index.html', 'lab.html']) {
+  if (existsSync(join(dist, archivo))) {
+    throw new Error(`declarative: dist/${archivo} existe y opacaría el _redirects 302`);
+  }
+}
+if (!existsSync(join(siteDir, 'src/pages/lab/_index.astro'))) {
+  throw new Error('declarative: falta la fuente preservada src/pages/lab/_index.astro');
+}
 const manual = readHtml('manual/index.html');
 const sesiones = readHtml('sesiones/index.html');
 const s01 = readHtml('sesiones/s01/index.html');
@@ -73,13 +80,7 @@ for (const [page, name] of [[manual, '02'], [laminas, '02/laminas'], [arranque, 
   if (herramientas.length !== 1) throw new Error(`declarative: ${name} debe marcar una sola herramienta actual (${herramientas.length})`);
   if (!page.includes('aria-label="Herramientas de 02 Practicar"')) throw new Error(`declarative: ${name} sin subnav de herramientas`);
 }
-if (lab.includes('titulo-dossier')) throw new Error('declarative: /lab/ es índice y no lleva cajetín');
-
 const assertions = [
-  [lab, 'La restricción también es materia de diseño.', 'lab principle line'],
-  [lab, 'Arquitectura declarativa', 'lab card title'],
-  [lab, 'en curso', 'lab card state'],
-  [lab, 'href="/lab/arquitectura-declarativa/"', 'lab card link'],
   [uno, '¿Qué cambia en la práctica de diseño de una arquitecta cuando deja de comenzar por el dibujo y comienza por declarar intenciones que un agente de IA traduce a código y geometría?', 'research question'],
   [uno, 'Formular una metodología de diseño arquitectónico declarativo asistido por agentes de IA', 'general objective'],
   [uno, 'Caracterizar la necesidad, el contexto y el usuario del diseño declarativo asistido.', 'specific objective 1'],
@@ -212,10 +213,27 @@ for (const [html, expected, label] of assertions) {
   if (!html.includes(expected)) throw new Error(`declarative: missing ${label} (${expected})`);
 }
 
+// El lema vive en la cabeza del dossier; la bitácora queda oculta hasta que
+// haya una entrada pública con título, y #registro lo dice en una línea.
+const cabeza = (uno.match(/<header\b[^>]*class="[^"]*\bcabeza-dossier\b[^"]*"[^>]*>[\s\S]*?<\/header>/) ?? [''])[0];
+if (!cabeza.includes('La restricción también es materia de diseño.')) {
+  throw new Error('declarative: 01 sin el lema en .cabeza-dossier');
+}
+if (uno.includes('id="bitacora"')) throw new Error('declarative: 01 muestra #bitacora sin entradas públicas');
+if (uno.includes('(sin título)')) throw new Error('declarative: 01 muestra una entrada sin título');
+if (uno.includes('plantilla vacía')) throw new Error('declarative: 01 muestra la plantilla vacía');
+const registro = (uno.match(/<section\b[^>]*aria-labelledby="registro"[^>]*>[\s\S]*?<\/section>/) ?? [''])[0];
+if (!/La bitácora de campo es privada; la evidencia pública está en <a href="\/sesiones\/"[^>]*>\/sesiones\/<\/a>\./.test(registro)) {
+  throw new Error('declarative: 01 sin la línea de bitácora privada en #registro');
+}
+
 const sinPie = (page) => page.replace(/<footer class="colofon"[\s\S]*?<\/footer>/, '');
 // El pie común (Colofon) enlaza todas las secciones en cada página por spec
 // del colofón; no es cuerpo editorial de 01 y se excluye del chequeo.
-const sinMovimientos = sinPie(sinCajetin(uno)).replace(/<section[^>]*aria-labelledby="practicar"[\s\S]*?<\/section>/, '');
+// La línea de bitácora privada en #registro también enlaza /sesiones/ por
+// spec y se excluye antes de buscar movimientos fuera del cajetín.
+const sinAvisoBitacora = (page) => page.replace(/<p class="nota-dato"[^>]*>La bitácora de campo es privada[\s\S]*?<\/p>/, '');
+const sinMovimientos = sinAvisoBitacora(sinPie(sinCajetin(uno))).replace(/<section[^>]*aria-labelledby="practicar"[\s\S]*?<\/section>/, '');
 for (const href of ['href="/manual/"', 'href="/sesiones/"', 'href="/skills/"']) {
   if (sinMovimientos.includes(href)) throw new Error(`declarative: 01 mueve fuera del cajetín (${href})`);
 }
@@ -224,18 +242,6 @@ for (const cta of ['Abrir el índice de sesiones', 'Leer el manual de lenguaje',
 }
 
 const labAbsences = [
-  [lab, 'La pregunta', 'lab question heading'],
-  [lab, 'Objetivos', 'lab objectives'],
-  [lab, 'Las dos capas', 'lab layers'],
-  [lab, 'Cómo corre la investigación', 'lab timeline section'],
-  [lab, 'Cómo se registra', 'lab pipeline section'],
-  [lab, 'La herramienta de seguimiento', 'lab tracking tool section'],
-  [lab, 'bitacora', 'lab bitacora'],
-  [lab, '¿Qué cambia en la práctica de diseño', 'lab research question'],
-  [lab, 'id="preguntas"', 'old open questions'],
-  [lab, 'Python → CAD', 'old layer wording'],
-  [lab, 'Por escribir', 'Lina placeholder'],
-  [lab, '¿Qué quieres averiguar en la especialización?', 'old lab gap'],
   [uno, '¿Cuál es la pregunta de esta investigación?', 'old research gap'],
   [uno, 'id="preguntas"', 'old open questions'],
   [uno, 'Python → CAD', 'old layer wording'],
@@ -260,7 +266,7 @@ const forbidden = [
   'lecciones-organicidad', 'pantalla-con-voz', 'audio-final', 'chat.md',
   'manifiesto', '-recap.txt', '.webm', '.mp3', '.wav',
 ];
-for (const [html, name] of [[lab, 'lab'], [uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'], [s05, 's05']]) {
+for (const [html, name] of [[uno, '01'], [sesiones, 'index'], [s01, 's01'], [s02, 's02'], [s03, 's03'], [s04, 's04'], [s05, 's05']]) {
   for (const token of forbidden) {
     if (html.includes(token)) throw new Error(`declarative: ${name} references forbidden material (${token})`);
   }

@@ -27,7 +27,9 @@ const celdas = [
 ---
 <nav class="titulo-dossier" aria-label="Partes del dossier" lang="es">
   <div class="cabecera">
-    <a class="lab" href="/lab/">← Lab</a>
+    {actual === '01'
+      ? <span class="rotulo">Lab</span>
+      : <a class="lab" href="/lab/arquitectura-declarativa/">← Lab</a>}
     <span class="rotulo">Dossier · Arquitectura declarativa</span>
     <span class="rotulo">4 partes</span>
   </div>

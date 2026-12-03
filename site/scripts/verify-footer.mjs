@@ -25,7 +25,7 @@ const descripcion =
 
 const secciones = [
   ['Obra', '/obra/san-bernardo/'],
-  ['Lab', '/lab/'],
+  ['Lab', '/lab/arquitectura-declarativa/'],
   ['Sesiones', '/sesiones/'],
   ['Manual', '/manual/'],
   ['Skills', '/skills/'],
@@ -56,12 +56,16 @@ for (const page of pages) {
       fail(`${id}: el pie no enlaza ${texto} (${ruta})`);
     }
   }
-  // Para agentes: llms.txt y sitemap.
+  // Para agentes: llms.txt, sitemap y prompt de arranque.
   if (!enlace('/llms.txt', 'llms.txt')) {
     fail(`${id}: el pie no enlaza llms.txt`);
   }
   if (!enlace('/sitemap-index.xml', 'Sitemap')) {
     fail(`${id}: el pie no enlaza el sitemap`);
+  }
+  const agentes = /<nav class="columna" aria-label="Para agentes"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+  if (!/<a href="\/onboarding\/"[^>]*>Prompt de arranque<\/a>/.test(agentes)) {
+    fail(`${id}: Para agentes no enlaza el Prompt de arranque (/onboarding/)`);
   }
   // Fila legal: copyright con el año del build, reserva, cookies, versión.
   if (!html.includes(`© ${anio} Lina Paola Solórzano Prieto`)) {

@@ -66,6 +66,22 @@ const redirects = existsSync(join(dist, '_redirects')) ? readFileSync(join(dist,
 if (!/^\/sitemap\.xml\s+\/sitemap-index\.xml\s+301\s*$/m.test(redirects)) {
   fail('_redirects no redirige /sitemap.xml a /sitemap-index.xml con 301');
 }
+// /lab es un 302 temporal al dossier: sin HTML que opaque el redirect y
+// fuera del sitemap.
+for (const archivo of ['lab/index.html', 'lab.html']) {
+  if (existsSync(join(dist, archivo))) {
+    fail(`dist/${archivo} existe y opacaría el 302 de /lab`);
+  }
+}
+for (const u of listadas) {
+  if (u === '/lab/' || u === '/lab') fail('sitemap lista /lab, que es un 302');
+}
+if (!/^\/lab\s+\/lab\/arquitectura-declarativa\/\s+302\s*$/m.test(redirects)) {
+  fail('_redirects no redirige /lab a /lab/arquitectura-declarativa/ con 302');
+}
+if (!/^\/lab\/\s+\/lab\/arquitectura-declarativa\/\s+302\s*$/m.test(redirects)) {
+  fail('_redirects no redirige /lab/ a /lab/arquitectura-declarativa/ con 302');
+}
 
 // 3. robots.txt: línea Sitemap exacta + Content-Signal exacto, sin cerrar el sitio.
 const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
@@ -84,8 +100,11 @@ if (!existsSync(llms)) {
 } else {
   const texto = readFileSync(llms, 'utf8');
   if (texto.trim().length < 200) fail('llms.txt vacío o demasiado corto');
-  for (const ruta of ['https://atmosferas.xyz/', 'https://atmosferas.xyz/obra/san-bernardo/', 'https://atmosferas.xyz/lab/']) {
+  for (const ruta of ['https://atmosferas.xyz/', 'https://atmosferas.xyz/obra/san-bernardo/', 'https://atmosferas.xyz/lab/arquitectura-declarativa/']) {
     if (!texto.includes(ruta)) fail(`llms.txt no enlaza ${ruta}`);
+  }
+  if (/https:\/\/atmosferas\.xyz\/lab\/\)/.test(texto)) {
+    fail('llms.txt aún enlaza /lab/, que es un 302');
   }
   for (const esperado of ['arquitectura-declarativa-skills', 'npx skills add LinaPSP/arquitectura-declarativa-skills']) {
     if (!texto.includes(esperado)) fail(`llms.txt no menciona el paquete de skills (${esperado})`);

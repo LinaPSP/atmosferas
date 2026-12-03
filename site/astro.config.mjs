@@ -13,7 +13,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const ruta = new URL(page).pathname;
-        return !/\/(_estilo|404)(\/|$)/.test(ruta) && !/\/onboarding\.txt$/.test(ruta);
+        return !/\/(_estilo|404)(\/|$)/.test(ruta) && !/\/onboarding\.txt$/.test(ruta) && !/^\/lab\/?$/.test(ruta);
       },
     }),
   ],
