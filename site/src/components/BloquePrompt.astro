@@ -32,3 +32,43 @@ const { id, etiqueta, texto } = Astro.props;
   import { initBotonesCopiar } from '../lib/copy-morph';
   initBotonesCopiar();
 </script>
+
+<style>
+  /* Estilos del bloque (antes vivían en sesiones.css): el componente los
+     trae consigo para no cargar esa hoja en páginas que solo copian. */
+  .prompt-bloque { display: grid; gap: var(--espacio-1); }
+  .prompt-bloque .etiqueta { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); }
+  pre.prompt {
+    margin: 0;
+    max-height: 22rem;
+    overflow: auto;
+    border: var(--plumilla-025) solid var(--tinta-2);
+    background: var(--papel-2);
+    padding: var(--espacio-2);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .copiar {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: var(--tipo-1);
+    background: none;
+    border: var(--plumilla-025) solid var(--tinta);
+    color: var(--tinta);
+    padding: 0.4rem 0.8rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .copiar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  /* El hueco del icono guarda su caja de 16 px: el morph no mueve el texto. */
+  .copiar .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
+  .copiar .copy-icon > svg, .copiar .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
+  .copiar .copy-icon[data-icon='check'] { color: var(--acento); }
+  .estado { font-family: var(--mono); font-size: var(--tipo-1); color: var(--tinta-2); min-height: 1.4em; }
+</style>
