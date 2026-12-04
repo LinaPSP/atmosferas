@@ -38,13 +38,15 @@ check(
 check(html.includes('class="copy-icon"'), 'onboarding: falta el icono SSR (.copy-icon > svg)');
 check(html.includes('aria-live="polite"'), 'onboarding: falta la región aria-live del estado de copia');
 check(
-  html.includes('entenderá el método y te pedirá el paquete de arranque'),
+  html.includes('entenderá el método, preparará el taller portable si tiene terminal y te pedirá los datos iniciales del proyecto'),
   'onboarding: falta la explicación de una línea',
 );
-for (const esperado of ['/manual/', '/skills/', 'arquitectura-declarativa-skills', 'npx skills add LinaPSP']) {
+for (const esperado of ['/manual/', '/skills/', '/lab/arquitectura-declarativa/', 'arquitectura-declarativa-skills', 'npx skills add LinaPSP', 'https://github.com/LinaPSP/arquitectura-declarativa-ambiente', './preparar.sh']) {
   check(html.includes(esperado), `onboarding: la página no menciona ${esperado}`);
 }
 check(html.includes('/onboarding.txt'), 'onboarding: la página no enlaza a /onboarding.txt');
+check(!html.includes('paquete de arranque'), 'onboarding: la página trae «paquete de arranque»');
+check(!/facet/i.test(html), 'onboarding: la página menciona facet');
 check(html.includes('propuesta'), 'onboarding: la página no marca el estado «propuesta»');
 check(!/<meta name="robots" content="[^"]*noindex/.test(html), 'onboarding: la página lleva noindex');
 check(!html.includes('Por escribir'), 'onboarding: la página trae un marcador «Por escribir»');
@@ -87,9 +89,11 @@ if (existsSync(txtRuta)) {
   const txt = readFileSync(txtRuta, 'utf8');
   check(txt.length > 500, 'onboarding: /onboarding.txt parece vacío');
   check(txt.length < 4000, `onboarding: /onboarding.txt supera 4.000 caracteres (${txt.length})`);
-  for (const ancla of ['declarar primero, dibujar después', 'sesion-declarada', 'paquete de arranque', 'propuesta']) {
+  for (const ancla of ['arquitectura-declarativa-ambiente', './preparar.sh', 'declarar primero, dibujar después', 'sesion-declarada', 'propuesta', 'datos iniciales del proyecto', '¿qué pudimos hacer mejor cada uno?', 'Arquitectura declarativa asistida por IA: de dibujar a declarar']) {
     check(txt.includes(ancla), `onboarding: /onboarding.txt no trae «${ancla}»`);
   }
+  check(!txt.includes('paquete de arranque'), 'onboarding: /onboarding.txt trae «paquete de arranque»');
+  check(!/facet/i.test(txt), 'onboarding: /onboarding.txt menciona facet');
   const pre = /<pre class="prompt"[^>]*>([\s\S]*?)<\/pre>/.exec(html)?.[1] ?? '';
   const decodificado = pre
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
