@@ -4,6 +4,10 @@
    La sección vigente lleva aria-current="page"; el acento va en el
    subrayado (patrón de TituloDossier): --acento (4,35:1) no pasa AA a 14 px
    como color de texto, igual que advierte el :hover de abajo. */
+import BotonCopiar from './BotonCopiar.astro';
+import { sparkles } from '../lib/copy-icons';
+import { ONBOARDING_PROMPT } from '../data/onboarding';
+
 const ruta = Astro.url.pathname;
 const seccion =
   ruta.startsWith('/obra/') ? 'obra'
@@ -24,6 +28,16 @@ const seccion =
     <a href="/lab/arquitectura-declarativa/" aria-current={seccion === 'lab' ? 'page' : undefined}>Lab</a>
     <span class="separador" aria-hidden="true">·</span>
     <a href="/sobre/" aria-current={seccion === 'sobre' ? 'page' : undefined}>Sobre</a>
+  </div>
+  <div class="nav-prompt" data-copy-grupo>
+    <BotonCopiar
+      texto={ONBOARDING_PROMPT}
+      etiqueta="Copiar el prompt de arranque"
+      exito="Copiado"
+      icono={sparkles}
+      fallbackHref="/onboarding/"
+      variante="header">Prompt</BotonCopiar>
+    <p class="nav-prompt-estado" aria-live="polite"></p>
   </div>
 </nav>
 
@@ -82,6 +96,24 @@ const seccion =
   .separador {
     flex: none;
   }
+  /* Grupo del botón Prompt: tercer eje de la misma línea centrada, sin
+     encoger; el estado de copia se anuncia pero no ocupa sitio. */
+  .nav-prompt {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+  .nav-prompt-estado {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
   .enlaces a {
     display: inline-flex;
     align-items: center;
@@ -105,11 +137,16 @@ const seccion =
     text-decoration-thickness: var(--plumilla-050);
     text-underline-offset: 0.2em;
   }
+  @media (max-width: 560px) {
+    /* Con el botón Prompt en la línea, compactar el aire antes que el texto. */
+    .nav { gap: 0.5rem; }
+  }
   @media (max-width: 480px) {
     /* Angosto (320 px): compactar antes que romper la línea. */
-    .nav { gap: 0.5rem; }
-    .marca { font-size: var(--tipo-2); gap: 0.4rem; }
+    .nav { gap: 0.35rem; }
+    .marca { font-size: var(--tipo-2); gap: 0.35rem; }
     .marca-simbolo { height: 28px; }
-    .enlaces { gap: 0.25rem; }
+    .enlaces { gap: 0.2rem; }
+    .separador { display: none; }
   }
 </style>

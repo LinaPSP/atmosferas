@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroCarrusel from '../components/HeroCarrusel.astro';
+import CajetinSitio from '../components/CajetinSitio.astro';
 import { contacto } from '../data/contacto';
 import { NOMBRE, PROFESION } from '../data/identidad';
 const persona = {
@@ -24,56 +24,84 @@ const sitio = {
   description="Un espacio es más que materia y geometría: es una relación entre el entorno, la luz, el tiempo y quien lo habita."
   jsonLd={[persona, sitio]}
 >
-  <HeroCarrusel />
-  <section class="atmosferas" aria-labelledby="habitar">
-    <h1 id="habitar">Habitar las atmósferas</h1>
-    <p>Un espacio es más que materia y geometría: es una relación entre el entorno, la luz, el tiempo y quien lo habita. Cada elemento construye una experiencia; la materialidad comunica, la proporción establece relaciones y la luz revela lo intangible.</p>
-    <p>Todo comienza con una lectura del mundo: comprender el territorio, interpretar las relaciones y descubrir nuevas maneras de imaginar el espacio.</p>
-    <p class="cierre">Porque crear es, en cierta medida, dar forma a lo intangible.</p>
-    <p class="credito">Inspirado en el pensamiento de Peter Zumthor, <em>Atmósferas. Entornos arquitectónicos. Las cosas a mi alrededor</em> (2006).</p>
-  </section>
-  <nav class="entradas" aria-label="Secciones">
-    <a class="entrada" href="/obra/san-bernardo">
-      <span class="num">01 · Obra</span>
-      <span class="titulo">Revitalización San Bernardo</span>
-      <span class="nota">Misma norma. Mismo costo. Mejor espacio. La mejor versión del espacio que tu presupuesto puede pagar.</span>
-    </a>
-    <a class="entrada" href="/lab/arquitectura-declarativa/">
-      <span class="num">02 · Lab</span>
-      <span class="titulo">Diseño y creación con IA</span>
-      <span class="nota">Una línea de investigación. Arquitectura declarativa.</span>
-    </a>
-    <a class="entrada" href="/sobre">
-      <span class="num">03 · Sobre</span>
-      <span class="titulo">Lina Paola Solórzano Prieto</span>
-      <span class="nota">{PROFESION}</span>
-    </a>
-  </nav>
-  <p class="banda-ia">¿Vienes con una IA? <a href="/onboarding/">Copia el prompt de arranque</a>.</p>
+  <div class="portada">
+    <CajetinSitio />
+    <section class="manifiesto-titulo" aria-labelledby="habitar">
+      <h1 id="habitar">Habitar las atmósferas</h1>
+      <p class="credito">Inspirado en el pensamiento de Peter Zumthor, <em>Atmósferas. Entornos arquitectónicos. Las cosas a mi alrededor</em> (2006).</p>
+    </section>
+    <div class="manifiesto-cuerpo">
+      <p>Un espacio es más que materia y geometría: es una relación entre el entorno, la luz, el tiempo y quien lo habita. Cada elemento construye una experiencia; la materialidad comunica, la proporción establece relaciones y la luz revela lo intangible.</p>
+      <p>Todo comienza con una lectura del mundo: comprender el territorio, interpretar las relaciones y descubrir nuevas maneras de imaginar el espacio.</p>
+      <p class="cierre">Porque crear es, en cierta medida, dar forma a lo intangible.</p>
+    </div>
+    <nav class="entradas" aria-label="Secciones">
+      <a class="entrada" href="/obra/san-bernardo">
+        <span class="num">01 · Obra</span>
+        <span class="titulo">Revitalización San Bernardo</span>
+        <span class="nota">Misma norma. Mismo costo. Mejor espacio. La mejor versión del espacio que tu presupuesto puede pagar.</span>
+      </a>
+      <a class="entrada" href="/lab/arquitectura-declarativa/">
+        <span class="num">02 · Lab</span>
+        <span class="titulo">Diseño y creación con IA</span>
+        <span class="nota">Una línea de investigación. Arquitectura declarativa.</span>
+      </a>
+      <a class="entrada" href="/sobre">
+        <span class="num">03 · Sobre</span>
+        <span class="titulo">Lina Paola Solórzano Prieto</span>
+        <span class="nota">{PROFESION}</span>
+      </a>
+    </nav>
+    <p class="banda-ia">¿Vienes con una IA? <a href="/onboarding/">Copia el prompt de arranque</a>.</p>
+  </div>
 </Base>
 
 <style>
-  .atmosferas {
-    margin: 0 auto;
-    padding: var(--espacio-5) 0 0;
-    max-width: var(--medida-linea);
+  .portada {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-4) 0;
+    padding-top: var(--espacio-4);
+    min-width: 0;
+  }
+  .manifiesto-titulo {
+    min-width: 0;
   }
   h1 {
     margin: 0 0 var(--espacio-3);
     font-weight: 400;
-    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
-    text-transform: uppercase;
   }
-  .atmosferas p {
-    margin: 0 0 var(--espacio-2);
+  h1::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    margin-top: var(--espacio-3);
+    border-top: var(--plumilla-050) solid var(--acento);
+  }
+  .manifiesto-cuerpo {
+    display: grid;
+    gap: var(--espacio-2);
+    align-content: start;
+    min-width: 0;
+  }
+  .manifiesto-cuerpo p {
+    margin: 0;
+  }
+  .manifiesto-cuerpo p:not(.cierre) {
+    font-size: 1.09375rem;
+    line-height: 1.52;
   }
   .cierre {
-    font-size: var(--tipo-4);
-    line-height: 1.4;
+    font-size: 21px;
+    line-height: 1.35;
+    border-left: var(--plumilla-050) solid var(--acento);
+    padding-left: var(--espacio-2);
   }
   .credito {
+    margin: var(--espacio-2) 0 0;
     font-family: var(--mono);
     font-size: var(--tipo-1);
     color: var(--tinta-2);
@@ -84,8 +112,14 @@ const sitio = {
     font-size: var(--tipo-1);
     color: var(--tinta-2);
   }
+  .banda-ia a {
+    color: var(--tinta);
+    text-decoration-thickness: var(--plumilla-025);
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--acento);
+  }
   .entradas {
-    margin: var(--espacio-5) 0 var(--espacio-3);
+    margin: var(--espacio-3) 0 0;
     padding: var(--espacio-3) 0;
     display: grid;
     gap: 0 var(--espacio-4);
@@ -94,6 +128,7 @@ const sitio = {
   }
   .entrada {
     display: grid;
+    align-content: start;
     gap: 0.35rem;
     padding: var(--espacio-3) 0;
     border-top: var(--plumilla-025) solid var(--tinta);
@@ -103,8 +138,7 @@ const sitio = {
   .num {
     font-family: var(--mono);
     font-size: var(--tipo-1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--tinta-2);
   }
   .titulo {
@@ -126,5 +160,32 @@ const sitio = {
   }
   @media (min-width: 768px) {
     .entradas { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .manifiesto-cuerpo p:not(.cierre) {
+      font-size: 15px;
+    }
+    .cierre {
+      font-size: 17px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .portada {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--espacio-4);
+    }
+    .manifiesto-titulo {
+      grid-column: 1 / 5;
+    }
+    .manifiesto-cuerpo {
+      grid-column: 5 / 13;
+      max-width: 64ch;
+    }
+    .entradas {
+      grid-column: 1 / -1;
+    }
+    .banda-ia {
+      grid-column: 1 / -1;
+    }
   }
 </style>

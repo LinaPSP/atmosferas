@@ -7,13 +7,23 @@
 // morphicons y lo morfea. `prefers-reduced-motion` lo respeta el propio
 // elemento (`reduced-motion="user"`): el morph se vuelve un corte.
 import { defineMorphIcon, type MorphIconElement } from 'morphicons/element';
-import { check, copy } from './copy-icons';
+import { check, copy, sparkles } from './copy-icons';
+import type { IconNode } from './icon-svg';
 
-/** Cuánto se queda el check antes de que el icono vuelva a `copy`. */
+/** Cuánto se queda el check antes de que el icono vuelva al de reposo. */
 export const COPY_DONE_MS = 1500;
 
+/** Iconos de reposo admitidos por `data-copy-icon`; por defecto `copy`. */
+const IDLES: Readonly<Record<string, IconNode>> = { copy, sparkles };
+
+/** Nombre del icono de reposo del botón (`copy` si no declara uno válido). */
+function nombreReposo(boton: HTMLButtonElement): string {
+  const nombre = boton.dataset.copyIcon;
+  return nombre !== undefined && nombre in IDLES ? nombre : 'copy';
+}
+
 /** El `<morph-icon>` dentro del `.copy-icon` de un botón, creado al usar. */
-function morphIn(host: HTMLElement): MorphIconElement {
+function morphIn(host: HTMLElement, reposo: IconNode): MorphIconElement {
   const existing = host.querySelector('morph-icon');
   if (existing !== null) {
     return existing as MorphIconElement;
@@ -26,24 +36,27 @@ function morphIn(host: HTMLElement): MorphIconElement {
   icon.setAttribute('spring', 'snappy');
   icon.setAttribute('reduced-motion', 'user');
   icon.setAttribute('aria-hidden', 'true');
-  icon.icon = copy;
+  icon.icon = reposo;
   host.replaceChildren(icon);
   return icon;
 }
 
 /**
- * Muestra `copy` o `check` en el hueco de icono de un botón. El hueco
- * conserva su caja: solo cambia el trazo dentro del SVG de 16 px, así no
- * hay salto de maquetación. Un botón sin hueco `.copy-icon` se deja igual.
+ * Muestra el icono de reposo o `check` en el hueco de icono de un botón.
+ * El hueco conserva su caja: solo cambia el trazo dentro del SVG de 16 px,
+ * así no hay salto de maquetación. Un botón sin hueco `.copy-icon` se deja
+ * igual.
  */
 export function setCopyState(button: Element, copied: boolean): void {
   const host = button.querySelector<HTMLElement>('.copy-icon');
   if (host === null) {
     return;
   }
-  const icon = morphIn(host);
-  icon.morphTo(copied ? check : copy, 'snappy');
-  host.dataset.icon = copied ? 'check' : 'copy';
+  const reposo = nombreReposo(button as HTMLButtonElement);
+  const idle = IDLES[reposo] ?? copy;
+  const icon = morphIn(host, idle);
+  icon.morphTo(copied ? check : idle, 'snappy');
+  host.dataset.icon = copied ? 'check' : reposo;
 }
 
 /** Texto a copiar de un botón: literal o tomado de un elemento por id. */
@@ -82,6 +95,17 @@ export function initBotonesCopiar(root: ParentNode = document): void {
           boton.setAttribute('aria-label', base);
         }, COPY_DONE_MS);
       } catch {
+        // Sin fuente visible que seleccionar (ej. el botón del header), el
+        // rechazo del portapapeles navega al destino declarado: el visitante
+        // nunca queda en un callejón sin salida.
+        const destino = boton.dataset.copyFallbackHref;
+        if (destino) {
+          const aviso = `Abriendo ${destino}`;
+          boton.setAttribute('aria-label', aviso);
+          if (estado) estado.textContent = aviso;
+          window.location.assign(destino);
+          return;
+        }
         if (fuente) {
           const sel = window.getSelection();
           sel?.removeAllRanges();

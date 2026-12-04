@@ -95,7 +95,27 @@ for (const page of pages) {
   }
 }
 
-// 3. Trailing slash en los tres enlaces del menú, en cada página.
+// 3. Botón Prompt del header (spec header, FR1/FR4): una línea con 44 px y
+// colapso a solo-ícono en angosto sin ocultar el botón.
+if (!/\.boton-copiar--header[^{]*\{[^}]*min-height\s*:\s*44px/.test(css)) {
+  errors.push('CSS: el botón Prompt del header no alcanza 44 px (.boton-copiar--header sin min-height: 44px)');
+}
+if (!/\.boton-copiar--header[^{]*\{[^}]*min-width\s*:\s*44px/.test(css)) {
+  errors.push('CSS: el botón Prompt del header no alcanza 44 px de ancho (.boton-copiar--header sin min-width: 44px)');
+}
+if (!/\.boton-copiar--header[^{]*\.boton-copiar-texto[^{]*\{[^}]*clip-path\s*:\s*inset\(50%\)/.test(css)) {
+  errors.push(
+    'CSS: el header no colapsa el botón Prompt a solo-ícono en angosto (falta recorte con clip en .boton-copiar-texto)',
+  );
+}
+const reglasHeader = [...css.matchAll(/\.boton-copiar--header[^{]*\{([^}]*)\}/g)].map((m) => m[1]);
+if (reglasHeader.length === 0) {
+  errors.push('CSS: falta la variante de header del botón Prompt (.boton-copiar--header)');
+} else if (reglasHeader.some((cuerpo) => /display\s*:\s*none/.test(cuerpo))) {
+  errors.push('CSS: el botón Prompt del header se oculta en algún ancho (display: none)');
+}
+
+// 4. Trailing slash en los tres enlaces del menú, en cada página.
 for (const page of pages) {
   const body = readFileSync(page, 'utf8');
   const rel = page.replace(`${dist}/`, '').replace(/\\/g, '/');
@@ -105,6 +125,11 @@ for (const page of pages) {
     if (!nav.includes(`href="${href}"`)) {
       errors.push(`${rel}: el menú no enlaza a ${href} (trailing slash)`);
     }
+  }
+  const posEnlaces = nav.indexOf('class="enlaces"');
+  const posPrompt = nav.indexOf('nav-prompt');
+  if (posEnlaces !== -1 && posPrompt !== -1 && posPrompt < posEnlaces) {
+    errors.push(`${rel}: el botón Prompt debe ir después del menú (.enlaces)`);
   }
 }
 

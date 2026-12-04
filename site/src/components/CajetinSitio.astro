@@ -1,0 +1,79 @@
+---
+/* Pliego de la home: una lámina a 12 columnas con cajetín del sitio.
+   El dibujo ocupa todo el marco sin recorte; el cajetín lleva los cuatro
+   datos del spec en mono con pestaña de acento a la izquierda. */
+import corte480 from '../assets/lamina/salitre-corte-480.webp';
+import corte960 from '../assets/lamina/salitre-corte-960.webp';
+import corte1600 from '../assets/lamina/salitre-corte-1600.webp';
+import corte2400 from '../assets/lamina/salitre-corte-2400.webp';
+
+const srcset = `${corte480.src} 480w, ${corte960.src} 960w, ${corte1600.src} 1600w, ${corte2400.src} 2400w`;
+---
+<figure class="pliego">
+  <img
+    src={corte1600.src}
+    srcset={srcset}
+    sizes="(max-width: 768px) 100vw, 76rem"
+    width={corte1600.width}
+    height={corte1600.height}
+    alt="Corte transversal de la Estación Terminal Salitre: bóveda terracota sobre dos niveles con trenes, vegetación y ejes de circulación."
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <figcaption class="cajetin">
+    <span class="celda fig">Fig. 01</span>
+    <span class="celda titulo">Corte transversal · Estación Terminal Salitre</span>
+    <span class="celda">Esc. 1:250</span>
+    <span class="celda">Taller VI · AutoCAD 2D</span>
+  </figcaption>
+</figure>
+
+<style>
+  .pliego {
+    margin: 0;
+    grid-column: 1 / -1;
+    background: var(--papel-2);
+    border: var(--plumilla-025) solid var(--tinta);
+    min-width: 0;
+  }
+  .pliego img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cajetin {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    border-top: var(--plumilla-025) solid var(--tinta);
+    border-left: 3px solid var(--acento);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+  .celda {
+    padding: 0.625rem 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .celda + .celda {
+    border-left: var(--plumilla-025) solid var(--tinta);
+  }
+  .fig {
+    color: var(--tinta);
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .cajetin {
+      grid-template-columns: auto 1fr;
+      font-size: 0.6875rem;
+    }
+    .celda:nth-child(3),
+    .celda:nth-child(4) {
+      border-top: var(--plumilla-025) solid var(--tinta);
+    }
+    .celda:nth-child(3) {
+      border-left: 0;
+    }
+  }
+</style>
