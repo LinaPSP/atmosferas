@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BloquePrompt from '../../components/BloquePrompt.astro';
-import { ONBOARDING_EXPLICACION, ONBOARDING_PROMPT } from '../../data/onboarding';
+import { ONBOARDING_EXPLICACION, ONBOARDING_PROMPT, ONBOARDING_URLS } from '../../data/onboarding';
 ---
 <Base
   title="Prompt de arranque · Lleva el método a tu IA"
-  description="Copia el prompt de arranque y pégalo en cualquier IA: entenderá el método de arquitectura declarativa y te pedirá el paquete de arranque antes de dibujar."
+  description="Copia el prompt de arranque y pégalo en cualquier IA: entenderá el método de arquitectura declarativa, clonará https://github.com/LinaPSP/arquitectura-declarativa-ambiente si tiene terminal y te pedirá los datos iniciales del proyecto antes de dibujar."
   canonicalPath="/onboarding/"
 >
   <div class="pagina dossier">
@@ -16,8 +16,9 @@ import { ONBOARDING_EXPLICACION, ONBOARDING_PROMPT } from '../../data/onboarding
     <p class="nota">
       Método en estado de «propuesta»: lo que sigue es la puerta de entrada,
       no resultados. Lee el <a href="/manual/">manual</a>, el
-      <a href="/skills/">paquete de skills</a> y el
-      <a href="/lab/arquitectura-declarativa/">dossier de la investigación</a>.
+      <a href="/skills/">paquete de skills</a>, el
+      <a href="/lab/arquitectura-declarativa/">dossier de la investigación</a>
+      o el <a href={ONBOARDING_URLS.ambiente} target="_blank" rel="noopener">repositorio del ambiente portable</a>.
       Texto plano en <a href="/onboarding.txt">/onboarding.txt</a>.
     </p>
   </div>
