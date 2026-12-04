@@ -7,7 +7,7 @@ dependencies = [
   "numpy>=2",
   "shapely>=2.2",
   "skia-python>=138",
-  "Pillow>=10.1",
+  "Pillow>=13.0.0",
   "pymupdf>=1.24",
 ]
 
