@@ -1,8 +1,9 @@
 // Verifica el bloque «Habitar las atmósferas» en la home compilada:
-// texto literal completo y en orden, h1 único con el título, crédito
-// después del cuerpo con el libro en cursiva, meta description con la
-// primera oración, lema reubicado como nota de San Bernardo (no como
-// encabezado) y reglas tipográficas del bloque.
+// texto literal completo y en orden, h1 único con el título en oración
+// (sin versales), crédito bajo el h1 con el libro en cursiva, meta
+// description con la primera oración, lema reubicado como nota de San
+// Bernardo (no como encabezado), rejilla 1–4 / 5–12 y reglas
+// tipográficas del bloque.
 // Uso: node scripts/verify-home-atmosferas.mjs dist
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,12 +44,12 @@ check(
   'los párrafos no están en orden',
 );
 
-// 3. Crédito literal después del cuerpo, libro en cursiva.
+// 3. Crédito literal bajo el h1 y antes del cuerpo, libro en cursiva.
 const posCierre = main.indexOf(cuerpo[2]);
 const creditoPlano = 'Inspirado en el pensamiento de Peter Zumthor,';
 const libro = 'Atmósferas. Entornos arquitectónicos. Las cosas a mi alrededor';
 check(main.includes(creditoPlano), 'falta la línea de crédito');
-check(main.indexOf(creditoPlano) > posCierre, 'el crédito debe ir después del cuerpo');
+check(main.indexOf(creditoPlano) < main.indexOf(cuerpo[0]), 'el crédito debe ir antes del cuerpo, bajo el h1');
 check(new RegExp(`${libro.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</em> \\(2006\\)\\.`).test(main), 'falta el cierre del crédito con el año');
 check(new RegExp(`<em[^>]*>${libro.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</em>`).test(main), 'el título del libro debe ir en <em>');
 check(!new RegExp(`<em>[^<]*${creditoPlano.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(main), 'la fórmula de atribución no debe ir en cursiva');
@@ -70,7 +71,7 @@ check(notaSB.includes('La mejor versión del espacio que tu presupuesto puede pa
 // 6. Reglas tipográficas del bloque en su CSS con alcance de componente.
 // Se busca la regla del propio ámbito de la portada para que otra página
 // no pueda satisfacer la comprobación por accidente.
-const bloque = main.slice(main.indexOf('<section class="atmosferas"'));
+const bloque = main.slice(main.indexOf('<section class="manifiesto-titulo"'));
 const scope = bloque.match(/data-astro-cid-[a-z0-9]+/)?.[0] ?? 'data-astro-cid-inexistente';
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -83,15 +84,22 @@ const css = walk(dist)
   .join('\n') + html;
 const regla = (selector) => {
   const escapado = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?:^|[},])\\s*${escapado}\\[${scope}\\]\\{([^}]*)\\}`).exec(css)?.[1] ?? '';
+  return [...css.matchAll(new RegExp(`(?:^|[},{])\\s*${escapado}\\[${scope}\\]\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join('\n');
 };
-const atmosferas = regla('.atmosferas');
+const titulo = regla('.manifiesto-titulo');
+const cuerpoCss = regla('.manifiesto-cuerpo');
+const cuerpoParrafo = regla('.manifiesto-cuerpo p');
 const h1 = regla('h1');
 const cierre = regla('.cierre');
 const credito = regla('.credito');
-check(/max-width:\s*var\(--medida-linea\)/.test(atmosferas), 'el bloque debe usar la medida de línea del sitio');
-check(/text-transform:\s*uppercase/.test(h1), 'el h1 debe mostrarse en versales');
-check(/font-size:\s*var\(--tipo-4\)/.test(cierre), 'el cierre debe ir un paso sobre el cuerpo (--tipo-4)');
+check(/grid-column:\s*1\s*\/\s*5/.test(titulo), 'el título debe ocupar las columnas 1–4');
+check(/grid-column:\s*5\s*\/\s*13/.test(cuerpoCss), 'el cuerpo debe ocupar las columnas 5–12');
+check(/max-width:\s*64ch/.test(cuerpoCss), 'el cuerpo debe medirse a 64ch');
+check(!/font-size\s*:/.test(cuerpoParrafo), '.manifiesto-cuerpo p no debe pisar el tamaño de .cierre por especificidad');
+check(!/text-transform/.test(h1), 'el h1 va en oración, sin versales');
+check(/font-size:\s*clamp\(1\.875rem,\s*3vw,\s*2\.75rem\)/.test(h1), 'el h1 debe usar clamp(1.875rem, 3vw, 2.75rem)');
+check(/font-size:\s*21px/.test(cierre), 'el cierre debe ir un paso sobre el cuerpo (21px)');
+check(/border-left:[^;]*var\(--acento\)/.test(cierre), 'el cierre debe llevar barra de acento a la izquierda');
 check(/font-family:\s*var\(--mono\)/.test(credito), 'el crédito debe ir en mono');
 check(/font-size:\s*var\(--tipo-1\)/.test(credito), 'el crédito debe ir en pequeño (--tipo-1)');
 check(/color:\s*var\(--tinta-2\)/.test(credito), 'el crédito debe pasar contraste AA (--tinta-2)');

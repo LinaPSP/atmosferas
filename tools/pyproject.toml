@@ -8,6 +8,7 @@ dependencies = [
   "shapely>=2.2",
   "skia-python>=138",
   "Pillow>=10.1",
+  "pymupdf>=1.24",
 ]
 
 [dependency-groups]
