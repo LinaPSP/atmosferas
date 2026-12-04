@@ -3,8 +3,8 @@
    etiqueta accesible que anuncia la copia y mensaje si el portapapeles
    se niega. El texto a copiar llega literal (`texto`) o por id (`objetivo`);
    el estado aria-live lo busca el enganche compartido en el grupo padre. */
-import { iconSvg } from '../lib/icon-svg';
-import { copy } from '../lib/copy-icons';
+import { iconSvg, type IconNode } from '../lib/icon-svg';
+import { copy, sparkles } from '../lib/copy-icons';
 
 interface Props {
   texto?: string;
@@ -13,6 +13,12 @@ interface Props {
   exito?: string;
   fallo?: string;
   id?: string;
+  /** Icono de reposo (por defecto `copy`); el éxito siempre morfea a check. */
+  icono?: IconNode;
+  /** Si el portapapeles se niega, navega a este href en vez de seleccionar. */
+  fallbackHref?: string;
+  /** `header`: sin borde de bloque, tinta en reposo y acento en hover. */
+  variante?: 'bloque' | 'header';
 }
 const {
   texto,
@@ -21,20 +27,30 @@ const {
   exito = 'Copiado.',
   fallo = 'No se pudo copiar; selecciona el texto a mano.',
   id,
+  icono = copy,
+  fallbackHref,
+  variante = 'bloque',
 } = Astro.props;
+// El enganche resuelve `data-copy-icon` a su IconNode; solo se pinta cuando
+// no es el reposo por defecto, para no cambiar el HTML de los botones que ya
+// existen.
+const nombreIcono = icono === sparkles ? 'sparkles' : undefined;
+const clase = variante === 'header' ? 'boton-copiar boton-copiar--header' : 'boton-copiar';
 ---
 <button
   type="button"
   id={id}
-  class="boton-copiar"
+  class={clase}
   data-copy-text={texto}
   data-copy-target={objetivo}
   data-copy-label={etiqueta}
   data-copy-done={exito}
   data-copy-fail={fallo}
+  data-copy-icon={nombreIcono}
+  data-copy-fallback-href={fallbackHref}
   aria-label={etiqueta}
 >
-  <span class="copy-icon" data-icon="copy" aria-hidden="true" set:html={iconSvg(copy)} />
+  <span class="copy-icon" data-icon={nombreIcono ?? 'copy'} aria-hidden="true" set:html={iconSvg(icono)} />
   <span class="boton-copiar-texto"><slot /></span>
 </button>
 
@@ -62,4 +78,38 @@ const {
   .boton-copiar .copy-icon { display: inline-flex; width: 16px; height: 16px; line-height: 0; }
   .boton-copiar .copy-icon > svg, .boton-copiar .copy-icon morph-icon { width: 16px; height: 16px; display: block; }
   .boton-copiar .copy-icon[data-icon='check'] { color: var(--acento); }
+  /* Variante de header: cromo mínimo (sin borde de bloque), misma altura y
+     tinta en reposo; el acento va al subrayado en hover/focus, como .enlaces
+     (§6.3–§6.4: un solo acento, sin píldoras). */
+  .boton-copiar--header {
+    position: relative;
+    border: none;
+    padding: 0 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .boton-copiar--header:hover,
+  .boton-copiar--header:focus-visible {
+    color: var(--tinta);
+    text-decoration: underline;
+    text-decoration-color: var(--acento);
+  }
+  @media (max-width: 560px) {
+    /* Angosto: el botón colapsa a solo-ícono (44×44). El texto se recorta
+       con clip, no con display:none: el botón y su aria-label siguen
+       intactos para tecnología de asistencia. */
+    .boton-copiar--header { padding: 0; }
+    .boton-copiar--header .boton-copiar-texto {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
 </style>

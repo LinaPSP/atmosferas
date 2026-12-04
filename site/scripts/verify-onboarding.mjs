@@ -2,7 +2,7 @@
 // /onboarding/ trae el bloque del prompt con botón de copiar, /onboarding.txt
 // publica el mismo texto en plano y llms.txt lista ambas rutas. Sin nuevas
 // dependencias: solo node:fs/path.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
@@ -10,6 +10,21 @@ const errors = [];
 const check = (ok, mensaje) => {
   if (!ok) errors.push(mensaje);
 };
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+
+const decodificar = (valor) =>
+  valor
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
 
 const pagina = join(dist, 'onboarding', 'index.html');
 check(existsSync(pagina), 'onboarding: falta dist/onboarding/index.html');
@@ -98,8 +113,48 @@ if (existsSync(llmsRuta)) {
   check(llms.includes('/onboarding.txt'), 'onboarding: llms.txt no lista /onboarding.txt');
 }
 
+// Botón Prompt en el header de cada página (spec header, req. 1-3): icono
+// sparkles con etiqueta «Prompt», nombre accesible, fallback a /onboarding/
+// y el mismo texto de /onboarding.txt en data-copy-text.
+const paginas = walk(dist).filter((p) => p.endsWith('.html'));
+const txtPlano = existsSync(join(dist, 'onboarding.txt')) ? readFileSync(join(dist, 'onboarding.txt'), 'utf8') : null;
+let paginasConBoton = 0;
+for (const page of paginas) {
+  const body = readFileSync(page, 'utf8');
+  const rel = page.replace(`${dist}/`, '').replace(/\\/g, '/');
+  const nav = (body.match(/<nav[^>]*aria-label="Principal"[\s\S]*?<\/nav>/) ?? [null])[0];
+  if (!nav) {
+    errors.push(`${rel}: falta el header (<nav aria-label="Principal">)`);
+    continue;
+  }
+  check(nav.includes('class="copy-icon"'), `${rel}: el header no trae el icono SSR (.copy-icon)`);
+  check(/class="copy-icon"[^>]*>[\s\S]*?<svg/.test(nav), `${rel}: el header no trae el SVG inline del icono`);
+  check(nav.includes('>Prompt<'), `${rel}: el header no trae la etiqueta «Prompt»`);
+  check(
+    nav.includes('aria-label="Copiar el prompt de arranque"'),
+    `${rel}: el header no trae el nombre accesible «Copiar el prompt de arranque»`,
+  );
+  check(
+    nav.includes('data-copy-fallback-href="/onboarding/"'),
+    `${rel}: el header no trae el fallback a /onboarding/`,
+  );
+  check(nav.includes('aria-live="polite"'), `${rel}: el header no trae la región aria-live del estado de copia`);
+  check(nav.includes('data-copy-icon="sparkles"'), `${rel}: el header no declara el icono sparkles`);
+  check(nav.includes('data-copy-done="Copiado"'), `${rel}: el header no anuncia «Copiado» al terminar`);
+  const copiado = /data-copy-text="([^"]*)"/.exec(nav)?.[1];
+  check(copiado !== undefined, `${rel}: el header no trae el prompt en data-copy-text`);
+  if (copiado !== undefined && txtPlano !== null) {
+    check(
+      decodificar(copiado).trim() === txtPlano.trim(),
+      `${rel}: el data-copy-text del header no coincide con /onboarding.txt`,
+    );
+  }
+  paginasConBoton += 1;
+}
+check(paginasConBoton > 0, 'onboarding: ninguna página trae el botón Prompt en el header');
+
 if (errors.length > 0) {
   console.error(`verify-onboarding: ${errors.length} fallo(s)\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
-console.log('verify-onboarding: ok');
+console.log(`verify-onboarding: ok (${paginasConBoton} páginas con botón Prompt en el header)`);
