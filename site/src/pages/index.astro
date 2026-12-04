@@ -112,6 +112,12 @@ const sitio = {
     font-size: var(--tipo-1);
     color: var(--tinta-2);
   }
+  .banda-ia a {
+    color: var(--tinta);
+    text-decoration-thickness: var(--plumilla-025);
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--acento);
+  }
   .entradas {
     margin: var(--espacio-3) 0 0;
     padding: var(--espacio-3) 0;
@@ -122,6 +128,7 @@ const sitio = {
   }
   .entrada {
     display: grid;
+    align-content: start;
     gap: 0.35rem;
     padding: var(--espacio-3) 0;
     border-top: var(--plumilla-025) solid var(--tinta);
@@ -131,8 +138,7 @@ const sitio = {
   .num {
     font-family: var(--mono);
     font-size: var(--tipo-1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--tinta-2);
   }
   .titulo {
